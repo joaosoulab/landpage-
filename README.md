@@ -6,6 +6,8 @@ Arquivo único: `index.html` (HTML + CSS + JS, sem dependências). Abra no naveg
 
 ## Antes de publicar
 - Substituir os números da seção "Soulab em números" pelos dados reais
-- Substituir os depoimentos de exemplo por depoimentos reais de alunos
+- Substituir os depoimentos de exemplo (array `T` no script) por depoimentos reais de alunos
+- Substituir os cards de professores por fotos e nomes reais
+- Ajustar o "+ de 5 mil alunos formados" do topo
 - Conectar o formulário (`#lead`) ao CRM/webhook
 - Ajustar links do WhatsApp e redes sociais

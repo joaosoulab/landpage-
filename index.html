@@ -4,218 +4,255 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soulab Digital — Escola de Música Digital</title>
+<meta name="description" content="Soulab Digital: a escola de música digital para quem quer produzir, mixar e lançar música com método. Música • Arte • Experiência.">
 <meta property="og:image" content="assets/logo-soulab.png">
 <link rel="icon" href="assets/logo-soulab.png">
-<meta name="description" content="Soulab Digital: a escola de música digital para quem quer produzir, mixar e lançar música com método e mercado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000; --bg-2:#0b0b0b; --card:#131313; --line:#242424;
-  --text:#f4f4f6; --muted:#a3a3b0;
-  --accent:#ff4d0d; --accent-2:#ff7a2e; --accent-glow:rgba(255,77,13,.32);
-  --radius:18px; --max:1200px;
+  --orange:#ff4d0d; --orange-2:#ff7a2e; --orange-dark:#8a2200;
+  --black:#000; --ink:#111; --gray:#6b6b6b; --line:#e7e7e7; --soft:#f6f6f6;
+  --white:#fff; --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+button{font:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em}
-h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;text-transform:uppercase}
-.grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:18px}
-.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
-.lead{color:var(--muted);font-size:1.1rem;max-width:620px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:500}
+h2 em,h1 em{font-style:normal;color:var(--orange)}
 section{padding:110px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 30px;border-radius:999px;font-weight:700;font-family:Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
-.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 40px var(--accent-glow)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px var(--accent-glow)}
-.btn-ghost{border:1px solid var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:var(--accent)}
+.kicker{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:.88rem;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-cta{background:var(--orange);color:#fff;box-shadow:0 8px 28px rgba(255,77,13,.35)}
+.btn-cta:hover{transform:translateY(-2px);background:#ff5f24}
+.btn-cta .arr{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--orange);display:grid;place-items:center;font-size:.9rem}
+.btn-line{border:1px solid currentColor;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+
+/* Wave logo */
+.wave{display:flex;align-items:center;gap:var(--g,3px)}
+.wave i{width:var(--w,3px);border-radius:99px;background:#fff}
+.wave i.o{background:var(--orange)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.3em;font-size:1rem;color:#fff}
+.brand b{font-weight:500;color:var(--orange)}
 
 /* NAV */
-header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{display:flex;align-items:center;gap:12px;font-family:Montserrat;font-weight:500;font-size:1.25rem;letter-spacing:.32em}
-.logo b{font-weight:500;color:var(--accent)}
-.logo small{font-size:.62rem;letter-spacing:.3em;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;margin-left:-2px;font-weight:600}
-.wave{display:flex;align-items:center;gap:3px;height:26px}
-.wave i{width:3px;border-radius:3px;background:#fff}
-.wave i.o{background:var(--accent)}
-.tagline{font-family:Montserrat;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--text)}
-.tagline em{font-style:normal;color:var(--accent);margin:0 .6em}
-.menu{display:flex;gap:32px;font-size:.92rem;color:var(--muted)}
-.menu a:hover{color:var(--text)}
-.nav .btn{padding:12px 22px;font-size:.8rem}
-.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+.nav{position:fixed;top:16px;left:0;right:0;z-index:50;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.nav .brand,.nav .pill,.nav .btn{pointer-events:auto}
+.pill{display:flex;gap:4px;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);padding:6px;border-radius:999px}
+.pill a{color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:9px 16px;border-radius:999px;transition:background .2s}
+.pill a:hover{background:rgba(255,255,255,.12)}
+.nav .brand{opacity:0;transition:opacity .3s;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);padding:10px 16px;border-radius:999px}
+.nav.scrolled .brand{opacity:1}
+.burger{display:none;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.15);width:46px;height:46px;border-radius:50%;font-size:1.2rem;cursor:pointer;pointer-events:auto}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(circle,var(--accent-glow),transparent 65%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;position:relative}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:900;text-transform:uppercase;margin-bottom:26px}
-.hero .lead{margin-bottom:38px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-proof{display:flex;gap:16px;align-items:center;margin-top:40px;color:var(--muted);font-size:.9rem}
+.hero{min-height:100vh;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px;
+  background:radial-gradient(120% 90% at 50% 10%,#ff6a1f 0%,#e83d00 35%,#7a1d00 75%,#2a0a00 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px);pointer-events:none}
+.hero-logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
+.hero-logo .wave{--g:clamp(10px,1.6vw,18px);--w:clamp(14px,2vw,24px);height:clamp(150px,24vw,280px)}
+.hero-logo .wave i{animation:pulse 1.3s ease-in-out infinite alternate;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.hero-logo .wave i.o{background:#111}
+@keyframes pulse{from{transform:scaleY(.75)}to{transform:scaleY(1)}}
+.hero-logo .word{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:400;letter-spacing:.32em;margin-right:-.32em}
+.hero-logo .word b{font-weight:400;color:#111}
+.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.proof{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;margin-bottom:14px}
 .avatars{display:flex}
-.avatars span{width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;background:linear-gradient(135deg,#333,#555)}
+.avatars span{width:28px;height:28px;border-radius:50%;border:2px solid #c83400;margin-left:-8px;background:linear-gradient(135deg,#fff,#bbb)}
 .avatars span:first-child{margin-left:0}
-.avatars span:nth-child(2){background:linear-gradient(135deg,var(--accent),#6a1e05)}
-.avatars span:nth-child(3){background:linear-gradient(135deg,#fff,#777)}
-.avatars span:nth-child(4){background:linear-gradient(135deg,#ff7a3c,#702a10)}
-.visual{aspect-ratio:1;border-radius:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.eq{display:flex;align-items:center;justify-content:center;gap:10px;height:60%;position:absolute;left:28px;right:28px;top:28px}
-.eq i{flex:1;max-width:16px;border-radius:99px;background:#fff;animation:eq 1.2s ease-in-out infinite alternate;transform-origin:center}
-.eq i.o{background:var(--accent);box-shadow:0 0 30px var(--accent-glow)}
-@keyframes eq{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
-.player{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px}
-.play{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex-shrink:0}
-.player b{display:block;font-size:.95rem}
-.player small{color:var(--muted)}
-.bar{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
-.bar::after{content:"";display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.avatars span:nth-child(2){background:linear-gradient(135deg,#222,#555)}
+.avatars span:nth-child(3){background:linear-gradient(135deg,#ffb48a,#ff6a1f)}
+.hero h1{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:600;max-width:560px}
+.hero h1 em{color:#ffb48a}
+.hero-right{max-width:340px}
+.hero-right p{font-size:1rem;margin-bottom:18px}
+.hero-right p b{font-weight:800}
+.hero-right .btns{display:flex;gap:10px;flex-wrap:wrap}
 
-/* MARQUEE */
-.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--bg-2)}
-.track{display:flex;gap:64px;width:max-content;animation:scroll 32s linear infinite}
-.track span{font-family:Montserrat;font-weight:800;font-size:1.4rem;text-transform:uppercase;color:#55556a;white-space:nowrap;display:flex;align-items:center;gap:64px}
-.track span::after{content:"✦";color:var(--accent)}
-@keyframes scroll{to{transform:translateX(-50%)}}
+/* COURSES accordion */
+.courses-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:24px 0;cursor:pointer;text-align:left;color:var(--ink)}
+.acc-btn h3{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:500;display:flex;align-items:center;gap:16px}
+.acc-btn h3 small{font-size:.75rem;color:var(--orange);font-weight:700}
+.acc-btn .plus{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s,color .3s;flex-shrink:0}
+.acc-item.open .plus{transform:rotate(45deg);background:var(--orange);color:#fff;border-color:var(--orange)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body > div{overflow:hidden}
+.acc-inner{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:0 0 28px}
+.acc-inner p{color:var(--gray)}
+.acc-inner ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.acc-inner li{font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft)}
+
+/* PROFILES */
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.plist{list-style:none;margin:30px 0}
+.plist li{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);color:#b5b5b5;font-weight:500;cursor:pointer;transition:color .2s}
+.plist li span{font-size:.75rem;margin-right:14px}
+.plist li::after{content:"↗";opacity:.4}
+.plist li.on,.plist li:hover{color:var(--ink)}
+.plist li.on::after{color:var(--orange);opacity:1}
+.genres{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:520px;overflow:hidden;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.gcol{display:flex;flex-direction:column;gap:12px;animation:up 22s linear infinite}
+.gcol:nth-child(2){animation-direction:reverse}
+@keyframes up{to{transform:translateY(-50%)}}
+.genre{height:120px;border-radius:12px;background:radial-gradient(120% 120% at 20% 0%,#3a1305,#120804);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:1.05rem;position:relative;overflow:hidden}
+.genre::before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--orange)}
 
 /* NUMBERS */
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:60px}
-.num{background:var(--bg);padding:40px 28px}
-.num strong{display:block;font-family:Montserrat;font-weight:900;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1;margin-bottom:10px}
-.num span{color:var(--muted);font-size:.95rem}
+.numbers{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+.ngrid{display:grid;grid-template-columns:1fr 1fr}
+.n{padding:30px 0;border-bottom:1px solid var(--line)}
+.n:nth-child(odd){padding-right:30px;border-right:1px solid var(--line)}
+.n:nth-child(even){padding-left:30px}
+.n:nth-child(n+3){border-bottom:0}
+.n strong{display:flex;align-items:flex-start;font-size:clamp(2.6rem,5vw,4rem);font-weight:500;line-height:1;letter-spacing:-.03em}
+.n strong sup{color:var(--orange);font-size:.45em;margin-left:4px}
+.n strong .pre{font-size:.45em;margin-right:4px}
+.n > span{display:block;color:var(--gray);font-size:.82rem;margin-top:8px}
+.ntext p{color:var(--gray);margin-top:16px;max-width:360px}
 
-/* PROBLEM */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
-.pains{display:grid;gap:14px}
-.pain{display:flex;gap:16px;padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.pain .x{color:var(--accent);font-weight:900;font-size:1.2rem;line-height:1.4}
-.pain p{color:var(--muted)}
-.pain b{color:var(--text);display:block}
+/* STEPS */
+.steps-sec{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:46px 0 40px}
+.step{background:#fff;border-radius:16px;padding:28px;border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-4px);border-color:var(--orange)}
+.step b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#111;color:#fff;font-size:.85rem;margin-bottom:40px}
+.step:hover b{background:var(--orange)}
+.step p{font-weight:600}
+.center{text-align:center}
 
-/* COURSES */
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-6px);border-color:var(--accent)}
-.card .icon{width:54px;height:54px;border-radius:14px;background:rgba(255,77,13,.12);display:grid;place-items:center;font-size:1.6rem;margin-bottom:24px}
-.card h3{font-size:1.35rem;font-weight:800;margin-bottom:10px}
-.card p{color:var(--muted);font-size:.96rem;margin-bottom:20px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-size:.75rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+/* BIG MARQUEE */
+.big{overflow:hidden;padding:60px 0}
+.big .track{display:flex;width:max-content;animation:slide 30s linear infinite}
+.big span{font-size:clamp(5rem,14vw,12rem);font-weight:800;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px #e2e2e2;white-space:nowrap;padding-right:.5em;line-height:1}
+.big span:nth-child(even){-webkit-text-stroke-color:var(--orange)}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* METHOD */
-.method{background:var(--bg-2)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.step{padding:34px 28px;border-top:3px solid var(--line);position:relative;transition:border-color .3s}
-.step:hover{border-color:var(--accent)}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:Montserrat;font-weight:900;font-size:4rem;line-height:1;color:transparent;-webkit-text-stroke:1px #3a3a4a;display:block;margin-bottom:18px}
-.step:hover::before{-webkit-text-stroke-color:var(--accent)}
-.step h3{font-size:1.25rem;font-weight:800;text-transform:uppercase;margin-bottom:10px}
-.step p{color:var(--muted);font-size:.95rem}
-
-/* AUDIENCE */
-.audience{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.aud{padding:40px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--card),var(--bg))}
-.aud h3{font-size:1.6rem;font-weight:900;text-transform:uppercase;margin-bottom:14px}
-.aud ul{list-style:none;display:grid;gap:10px;color:var(--muted)}
-.aud li::before{content:"→ ";color:var(--accent-2);font-weight:700}
+/* TEACHERS */
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.teacher{flex:0 0 270px;height:360px;border-radius:16px;scroll-snap-align:start;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
+  background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%),radial-gradient(120% 80% at 50% 20%,#4a4a4a,#151515)}
+.teacher .ph{position:absolute;top:50px;left:50%;transform:translateX(-50%);width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#666,#333);display:grid;place-items:center;font-size:2.6rem;opacity:.7}
+.teacher b{font-size:1rem}
+.teacher small{display:block;opacity:.75;font-size:.75rem}
+.teacher em{font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.2em;color:var(--orange);margin-top:10px;display:block}
+.car-nav{display:flex;gap:8px}
+.car-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem}
+.car-nav button:hover{background:#111;color:#fff}
 
 /* TESTIMONIALS */
-.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.test{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.test p{font-size:1.02rem}
-.test .who{display:flex;align-items:center;gap:12px}
-.test .who i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-.test .who b{display:block;font-size:.95rem}
-.test .who small{color:var(--muted)}
-.stars{color:#ffc94a;letter-spacing:2px}
+.tests{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:10px 0}
+.tests .track{display:flex;gap:18px;width:max-content;animation:slide 50s linear infinite}
+.tests:hover .track{animation-play-state:paused}
+.test{width:340px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.test .stars{color:var(--orange);letter-spacing:2px;font-size:.85rem}
+.test h4{color:var(--orange);font-size:1.05rem;font-weight:600;margin:8px 0}
+.test p{color:var(--gray);font-size:.9rem}
+.who{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.who i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#7a1d00)}
+.who b{font-size:.85rem;display:block}
+.who small{color:var(--gray);font-size:.72rem}
+.hint{text-align:center;color:#aaa;font-size:.75rem;margin-top:16px}
 
 /* FORM */
-.cta{position:relative;overflow:hidden}
-.cta-box{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:64px;border-radius:28px;background:linear-gradient(135deg,#2a0f04,#0b0b0b 60%);border:1px solid #3a1a0c;position:relative}
-.cta-box::after{content:"";position:absolute;width:500px;height:500px;left:-150px;bottom:-250px;background:radial-gradient(circle,var(--accent-glow),transparent 65%);pointer-events:none}
-.cta-box > *{position:relative;z-index:1}
-form{display:grid;gap:14px}
-.field{display:grid;gap:6px}
-label{font-size:.82rem;color:var(--muted);font-weight:500}
-input,select{width:100%;padding:16px 18px;border-radius:12px;background:rgba(0,0,0,.4);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.98rem;outline:none;transition:border-color .2s}
-input:focus,select:focus{border-color:var(--accent)}
-select option{background:var(--bg-2)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .btn{width:100%;margin-top:6px}
-.note{font-size:.78rem;color:var(--muted);text-align:center}
-.ok{display:none;padding:18px;border-radius:12px;background:rgba(60,255,150,.08);border:1px solid rgba(60,255,150,.3);text-align:center}
+.form-sec{background:#0b0b0b;color:#fff;position:relative;overflow:hidden}
+.form-sec::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-250px;background:radial-gradient(circle,rgba(255,77,13,.35),transparent 65%)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.form-grid .kicker{color:#aaa;border-color:#333}
+.form-grid > div > p{color:#aaa;margin-top:16px;max-width:420px}
+form{display:grid;gap:12px;background:#151515;border:1px solid #262626;border-radius:20px;padding:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.72rem;color:#999;font-weight:600;display:block;margin-bottom:6px}
+input,select{width:100%;padding:14px 16px;border-radius:10px;background:#0b0b0b;border:1px solid #2a2a2a;color:#fff;font:inherit;font-size:.92rem;outline:none}
+input:focus,select:focus{border-color:var(--orange)}
+form .btn{justify-content:center;width:100%;margin-top:6px;padding:16px}
+.note{font-size:.72rem;color:#777;text-align:center}
+.ok{display:none;padding:24px;border-radius:16px;background:#151515;border:1px solid var(--orange);text-align:center}
 
 /* FAQ */
-.faq{max-width:860px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:24px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:Montserrat;font-weight:700;font-size:1.15rem}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:600}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent-2);font-size:1.5rem;line-height:1;transition:transform .2s}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--orange);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);margin-top:14px;max-width:720px}
+details p{color:var(--gray);margin-top:12px;font-size:.95rem}
 
 /* FOOTER */
-footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);font-size:.9rem}
-.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
-.foot h4{color:var(--text);font-family:Montserrat;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em;margin-bottom:16px}
-.foot ul{list-style:none;display:grid;gap:10px}
-.foot a:hover{color:var(--text)}
-.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:30px;border-top:1px solid var(--line)}
+footer{color:#fff;padding:80px 0 30px;background:radial-gradient(120% 120% at 0% 100%,#ff5a14 0%,#c63200 40%,#3a0e00 100%)}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px;margin-bottom:60px}
+.foot h5{font-size:.68rem;letter-spacing:.2em;opacity:.7;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:9px;font-size:.85rem}
+.foot a:hover{text-decoration:underline}
+.foot .tag{font-size:.65rem;letter-spacing:.3em;margin-top:16px;font-weight:600}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:24px;font-size:.75rem;opacity:.85}
+.social{display:flex;gap:8px}
+.social a{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.25);font-weight:600}
 
-.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
-.wa:hover{transform:scale(1.08)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,77,13,.45)}
 
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:960px){
-  .menu,.nav .btn{display:none}
+  .pill{display:none;position:absolute;top:60px;left:16px;right:16px;flex-direction:column;border-radius:20px;padding:10px}
+  .pill.open{display:flex}
+  .pill a{padding:14px}
   .burger{display:block}
-  .menu.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:24px;border-bottom:1px solid var(--line);gap:20px}
-  .hero-grid,.split,.cta-box{grid-template-columns:1fr}
-  .visual{max-width:440px}
-  .numbers{grid-template-columns:repeat(2,1fr)}
-  .cards,.tests{grid-template-columns:1fr 1fr}
+  .nav .btn{display:none}
+  .nav .brand{opacity:1}
+  .profiles,.numbers,.form-grid,.faq-grid{grid-template-columns:1fr;gap:40px}
   .steps{grid-template-columns:1fr 1fr}
   .foot{grid-template-columns:1fr 1fr}
-  .cta-box{padding:40px 28px}
+  .acc-inner{grid-template-columns:1fr;gap:16px}
+  .genres{height:380px}
 }
 @media (max-width:620px){
   .wrap{padding:0 16px}
   section{padding:80px 0}
-  .cards,.tests,.steps,.audience,.row{grid-template-columns:1fr}
-  .numbers{grid-template-columns:1fr 1fr}
-  .num{padding:28px 18px}
-  .aud{padding:28px}
-  .cta-box{padding:32px 20px}
-  .foot{grid-template-columns:1fr}
-  .hero-ctas .btn{width:100%}
+  .hero-logo{top:36%}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px}
+  .steps,.row{grid-template-columns:1fr}
+  .n:nth-child(odd){padding-right:16px}
+  .n:nth-child(even){padding-left:16px}
+  .test{width:280px}
+  .teacher{flex-basis:230px;height:320px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header id="top">
-  <div class="wrap nav">
-    <a href="#" class="logo"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i class="o" style="height:26px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:6px"></i></span><span>SOUL<b>AB</b></span><small>DIGITAL</small></a>
-    <nav class="menu" id="menu">
-      <a href="#cursos">Cursos</a>
-      <a href="#metodo">Método</a>
-      <a href="#para-quem">Para quem é</a>
-      <a href="#depoimentos">Alunos</a>
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Soulab Digital — início">
+      <span class="wave" style="height:20px" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:15px"></i><i class="o" style="height:20px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:5px"></i></span>
+      <span>SOUL<b>AB</b></span>
+    </a>
+    <nav class="pill" id="menu">
+      <a href="#">HOME</a>
+      <a href="#cursos">CURSOS</a>
+      <a href="#metodo">COMO FUNCIONA</a>
+      <a href="#professores">PROFESSORES</a>
+      <a href="#depoimentos">ALUNOS</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#matricula" class="btn btn-primary">Quero estudar</a>
+    <a href="#matricula" class="btn btn-cta">Quero estudar <span class="arr">↗</span></a>
     <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
   </div>
 </header>
@@ -223,71 +260,21 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);f
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="hero-logo" aria-hidden="true">
+    <div class="wave" id="heroWave"></div>
+    <div class="word">SOUL<b>AB</b></div>
+  </div>
+  <div class="wrap hero-bottom">
     <div>
-      <span class="eyebrow">Soulab Digital · Escola de música digital</span>
-      <h1>Transforme sua <span class="grad">música</span> em carreira.</h1>
-      <p class="lead">Na Soulab Digital você aprende produção musical, mixagem, masterização e o mercado da música com um método prático, do primeiro beat ao lançamento nas plataformas.</p>
-      <p class="tagline" style="margin:-18px 0 34px">Música<em>•</em>Arte<em>•</em>Experiência</p>
-      <div class="hero-ctas">
-        <a href="#matricula" class="btn btn-primary">Quero começar agora →</a>
-        <a href="#cursos" class="btn btn-ghost">Conhecer os cursos</a>
+      <div class="proof"><div class="avatars"><span></span><span></span><span></span></div>+ de 5 mil alunos formados</div>
+      <h1>Música, arte e experiência para a sua <em>carreira decolar</em></h1>
+    </div>
+    <div class="hero-right">
+      <p>A escola de música digital para quem quer <b>viver de música</b>.</p>
+      <div class="btns">
+        <a href="#matricula" class="btn btn-cta" style="background:#111;box-shadow:none">Quero estudar <span class="arr">↗</span></a>
+        <a href="#cursos" class="btn btn-line">Cursos ↓</a>
       </div>
-      <div class="hero-proof">
-        <div class="avatars"><span></span><span></span><span></span><span></span></div>
-        <div><span class="stars">★★★★★</span><br>Uma comunidade de alunos produzindo e lançando</div>
-      </div>
-    </div>
-    <div class="visual" aria-hidden="true">
-      <div class="eq" id="eq"></div>
-      <div class="player">
-        <div class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></div>
-        <div style="flex:1">
-          <b>Meu primeiro single</b>
-          <small>Projeto final · Módulo 04</small>
-          <div class="bar"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Produção musical</span><span>Mixagem</span><span>Masterização</span><span>Beatmaking</span><span>Sound design</span><span>Ableton Live</span><span>FL Studio</span><span>Home studio</span><span>Lançamento digital</span>
-    <span>Produção musical</span><span>Mixagem</span><span>Masterização</span><span>Beatmaking</span><span>Sound design</span><span>Ableton Live</span><span>FL Studio</span><span>Home studio</span><span>Lançamento digital</span>
-  </div>
-</div>
-
-<!-- NUMBERS -->
-<section style="padding-bottom:40px">
-  <div class="wrap">
-    <span class="eyebrow">Soulab em números</span>
-    <h2>Não é só curso.<br><span class="grad">É método.</span></h2>
-    <!-- Substitua pelos números reais da Soulab -->
-    <div class="numbers reveal">
-      <div class="num"><strong data-count="5000" data-suffix="+">0</strong><span>alunos formados</span></div>
-      <div class="num"><strong data-count="120" data-suffix="h">0</strong><span>de conteúdo prático</span></div>
-      <div class="num"><strong data-count="12" data-suffix="">0</strong><span>trilhas de aprendizado</span></div>
-      <div class="num"><strong data-count="98" data-suffix="%">0</strong><span>de satisfação dos alunos</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROBLEM -->
-<section>
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">O problema</span>
-      <h2>Talento sem método vira <span class="grad">projeto parado.</span></h2>
-      <p class="lead" style="margin-top:22px">A maioria dos produtores para no meio do caminho por falta de direção, não por falta de talento. A Soulab Digital existe para encurtar esse caminho.</p>
-    </div>
-    <div class="pains reveal">
-      <div class="pain"><span class="x">✕</span><p><b>Pastas cheias de loops de 8 compassos</b>Você começa muitas ideias e não termina nenhuma música.</p></div>
-      <div class="pain"><span class="x">✕</span><p><b>Mix que não soa profissional</b>No fone fica bom, no carro e no celular desanda.</p></div>
-      <div class="pain"><span class="x">✕</span><p><b>Tutoriais soltos no YouTube</b>Muita informação, nenhuma sequência lógica de aprendizado.</p></div>
-      <div class="pain"><span class="x">✕</span><p><b>Não sabe como lançar e divulgar</b>A música fica pronta e ninguém ouve.</p></div>
     </div>
   </div>
 </section>
@@ -295,124 +282,150 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);f
 <!-- COURSES -->
 <section id="cursos">
   <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="eyebrow">Cursos</span>
-        <h2>Trilhas para cada<br><span class="grad">fase da sua jornada</span></h2>
-      </div>
-      <p class="lead">Do zero ao avançado, 100% online, com aulas gravadas, mentorias ao vivo e feedback nos seus projetos.</p>
+    <div class="courses-head">
+      <h2 class="reveal">Trilhas completas para você<br>produzir, mixar e <em>lançar</em><br>a sua música</h2>
+      <a href="#matricula" class="btn btn-line" style="color:var(--ink)">Falar com um especialista ↗</a>
     </div>
-    <div class="cards">
-      <article class="card reveal"><div class="icon">🎛️</div><h3>Produção Musical</h3><p>Aprenda a criar faixas completas: harmonia, ritmo, arranjo e estrutura de música do início ao fim.</p><div class="tags"><span>Iniciante</span><span>Ableton</span><span>FL Studio</span></div></article>
-      <article class="card reveal"><div class="icon">🎚️</div><h3>Mixagem & Master</h3><p>EQ, compressão, espacialização e loudness para sua música soar pronta em qualquer sistema de som.</p><div class="tags"><span>Intermediário</span><span>Plugins</span></div></article>
-      <article class="card reveal"><div class="icon">🥁</div><h3>Beatmaking</h3><p>Trap, funk, R&B e lo-fi: crie beats autorais, monte seu kit e venda licenças para artistas.</p><div class="tags"><span>Iniciante</span><span>Drums</span><span>Sampling</span></div></article>
-      <article class="card reveal"><div class="icon">🔊</div><h3>Sound Design</h3><p>Síntese, design de timbres e criação de presets para ter uma assinatura sonora única.</p><div class="tags"><span>Avançado</span><span>Sintetizadores</span></div></article>
-      <article class="card reveal"><div class="icon">🎤</div><h3>Home Studio & Voz</h3><p>Monte seu estúdio em casa, grave vozes com qualidade e faça edição e tuning profissional.</p><div class="tags"><span>Todos os níveis</span><span>Gravação</span></div></article>
-      <article class="card reveal"><div class="icon">🚀</div><h3>Carreira & Lançamento</h3><p>Distribuição, Spotify for Artists, direitos autorais, marketing e construção de público.</p><div class="tags"><span>Negócios</span><span>Marketing</span></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- METHOD -->
-<section id="metodo" class="method">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="eyebrow">Método Soulab</span>
-        <h2>Do primeiro beat<br><span class="grad">ao lançamento</span></h2>
-      </div>
-      <p class="lead">Um processo em quatro etapas para você sair do “eu queria produzir” para “minha música está no ar”.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Fundamentos</h3><p>Teoria aplicada, domínio da DAW e o fluxo de trabalho certo desde o primeiro dia.</p></div>
-      <div class="step reveal"><h3>Criação</h3><p>Exercícios práticos semanais para você terminar faixas, não apenas começar.</p></div>
-      <div class="step reveal"><h3>Refinamento</h3><p>Mixagem, master e feedback individual dos professores nos seus projetos.</p></div>
-      <div class="step reveal"><h3>Lançamento</h3><p>Distribuição, estratégia de divulgação e posicionamento como artista ou produtor.</p></div>
+    <div class="acc" id="acc">
+      <div class="acc-item open"><button class="acc-btn"><h3><small>01</small>Produção Musical</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>Do zero à faixa completa: harmonia, ritmo, arranjo e estrutura. Você aprende a terminar músicas, não apenas começar ideias.</p><ul><li>Iniciante</li><li>Ableton Live</li><li>FL Studio</li><li>Teoria aplicada</li></ul></div></div></div></div>
+      <div class="acc-item"><button class="acc-btn"><h3><small>02</small>Mixagem & Masterização</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>EQ, compressão, espacialização e loudness para sua música soar profissional no fone, no carro e nas plataformas.</p><ul><li>Intermediário</li><li>Plugins</li><li>Referências</li></ul></div></div></div></div>
+      <div class="acc-item"><button class="acc-btn"><h3><small>03</small>Beatmaking</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>Trap, funk, R&B e lo-fi. Crie beats autorais, monte seus kits e aprenda a vender licenças para artistas.</p><ul><li>Drums</li><li>Sampling</li><li>Venda de beats</li></ul></div></div></div></div>
+      <div class="acc-item"><button class="acc-btn"><h3><small>04</small>Sound Design</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>Síntese, design de timbres e criação de presets para construir uma assinatura sonora única.</p><ul><li>Avançado</li><li>Sintetizadores</li><li>Presets</li></ul></div></div></div></div>
+      <div class="acc-item"><button class="acc-btn"><h3><small>05</small>Home Studio & Voz</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>Monte seu estúdio em casa, grave vozes com qualidade e domine edição e afinação.</p><ul><li>Gravação</li><li>Edição</li><li>Tuning</li></ul></div></div></div></div>
+      <div class="acc-item"><button class="acc-btn"><h3><small>06</small>Carreira & Lançamento</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>Distribuição, Spotify for Artists, direitos autorais, marketing e construção de público para a sua música ser ouvida.</p><ul><li>Distribuição</li><li>Marketing</li><li>Direitos</li></ul></div></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- AUDIENCE -->
-<section id="para-quem">
-  <div class="wrap">
-    <span class="eyebrow">Para quem é</span>
-    <h2 style="margin-bottom:56px">Feito para quem leva<br><span class="grad">a música a sério</span></h2>
-    <div class="audience">
-      <div class="aud reveal">
-        <h3>Você está começando</h3>
-        <ul>
-          <li>Nunca abriu uma DAW ou se sente perdido nela</li>
-          <li>Quer um caminho claro, sem perder tempo</li>
-          <li>Sonha em lançar a primeira música</li>
-        </ul>
-      </div>
-      <div class="aud reveal">
-        <h3>Você já produz</h3>
-        <ul>
-          <li>Quer elevar a qualidade da mix e da master</li>
-          <li>Busca feedback profissional e networking</li>
-          <li>Quer transformar música em fonte de renda</li>
-        </ul>
-      </div>
+<!-- PROFILES -->
+<section style="padding-top:20px">
+  <div class="wrap profiles">
+    <div class="reveal">
+      <span class="kicker">Para quem é</span>
+      <h2>Artistas de diferentes estilos e níveis <em>evoluem com a Soulab</em></h2>
+      <ul class="plist" id="plist">
+        <li class="on"><div><span>01</span>Iniciantes na produção</div></li>
+        <li><div><span>02</span>Beatmakers</div></li>
+        <li><div><span>03</span>Cantores e compositores</div></li>
+        <li><div><span>04</span>DJs</div></li>
+        <li><div><span>05</span>Produtores que querem se profissionalizar</div></li>
+        <li><div><span>06</span>Artistas independentes</div></li>
+      </ul>
+      <a href="#matricula" class="btn btn-line" style="color:var(--ink)">Encontrar minha trilha ↗</a>
+    </div>
+    <div class="genres" aria-hidden="true">
+      <div class="gcol"><div class="genre">Trap</div><div class="genre">Funk</div><div class="genre">Pop</div><div class="genre">Lo-fi</div><div class="genre">Trap</div><div class="genre">Funk</div><div class="genre">Pop</div><div class="genre">Lo-fi</div></div>
+      <div class="gcol"><div class="genre">Eletrônica</div><div class="genre">R&amp;B</div><div class="genre">MPB</div><div class="genre">Rock</div><div class="genre">Eletrônica</div><div class="genre">R&amp;B</div><div class="genre">MPB</div><div class="genre">Rock</div></div>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section id="depoimentos" style="background:var(--bg-2)">
-  <div class="wrap">
-    <span class="eyebrow">Alunos Soulab</span>
-    <h2 style="margin-bottom:56px">Quem estuda,<br><span class="grad">lança.</span></h2>
-    <!-- Substitua pelos depoimentos reais de alunos -->
-    <div class="tests">
-      <div class="test reveal"><div><div class="stars">★★★★★</div><p style="margin-top:14px">“[Depoimento do aluno] Conte aqui como a Soulab mudou a forma de produzir e o que ele conquistou.”</p></div><div class="who"><i></i><div><b>Nome do aluno</b><small>Produtor · Curso de Produção</small></div></div></div>
-      <div class="test reveal"><div><div class="stars">★★★★★</div><p style="margin-top:14px">“[Depoimento do aluno] Destaque um resultado concreto: primeiro lançamento, número de plays, beats vendidos.”</p></div><div class="who"><i></i><div><b>Nome do aluno</b><small>Beatmaker · Curso de Beatmaking</small></div></div></div>
-      <div class="test reveal"><div><div class="stars">★★★★★</div><p style="margin-top:14px">“[Depoimento do aluno] Fale sobre o suporte dos professores, a comunidade e o método.”</p></div><div class="who"><i></i><div><b>Nome do aluno</b><small>Artista · Mixagem & Master</small></div></div></div>
+<!-- NUMBERS (substitua pelos números reais) -->
+<section style="padding-top:40px">
+  <div class="wrap numbers">
+    <div class="ngrid reveal">
+      <div class="n"><strong data-count="10">0</strong><span>Anos de música</span></div>
+      <div class="n"><strong><span data-count="5">0</span>mil<sup>+</sup></strong><span>Alunos formados</span></div>
+      <div class="n"><strong data-count="120" data-suf="h">0</strong><span>De conteúdo prático</span></div>
+      <div class="n"><strong><span data-count="1000">0</span><sup>+</sup></strong><span>Músicas lançadas por alunos</span></div>
+    </div>
+    <div class="ntext reveal">
+      <h2>Os números da <em>Soulab</em><br>até aqui</h2>
+      <p>Anos transformando paixão por música em carreira, com método, prática e uma comunidade que vive de som.</p>
     </div>
   </div>
 </section>
 
-<!-- FORM CTA -->
-<section id="matricula" class="cta">
+<!-- STEPS -->
+<section id="metodo" class="steps-sec">
+  <div class="wrap center">
+    <h2 class="reveal">Dê o próximo passo<br>na sua <em>música</em></h2>
+    <div class="steps" style="text-align:left">
+      <div class="step reveal"><b>01</b><p>Clique em qualquer botão laranja da página</p></div>
+      <div class="step reveal"><b>02</b><p>Preencha o formulário com seu nível e interesse</p></div>
+      <div class="step reveal"><b>03</b><p>Converse com um especialista da Soulab</p></div>
+      <div class="step reveal"><b>04</b><p>Comece sua trilha com aula experimental gratuita</p></div>
+    </div>
+    <a href="#matricula" class="btn btn-cta">Quero estudar <span class="arr">↗</span></a>
+  </div>
+</section>
+
+<!-- BIG MARQUEE -->
+<div class="big" aria-hidden="true"><div class="track">
+  <span>SOULAB DIGITAL</span><span>MÚSICA • ARTE • EXPERIÊNCIA</span><span>SOULAB DIGITAL</span><span>MÚSICA • ARTE • EXPERIÊNCIA</span>
+</div></div>
+
+<!-- TEACHERS (substitua por fotos e nomes reais) -->
+<section id="professores" style="padding-top:20px">
   <div class="wrap">
-    <div class="cta-box">
-      <div>
-        <span class="eyebrow">Matrículas abertas</span>
-        <h2>Pronto para<br><span class="grad">soltar o som?</span></h2>
-        <p class="lead" style="margin-top:20px">Preencha o formulário e um especialista da Soulab vai montar com você a trilha ideal para o seu objetivo.</p>
-      </div>
-      <div>
-        <form id="lead">
-          <div class="field"><label for="nome">Nome completo</label><input id="nome" name="nome" required placeholder="Seu nome"></div>
-          <div class="row">
-            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required placeholder="voce@email.com"></div>
-            <div class="field"><label for="whats">WhatsApp</label><input id="whats" name="whats" type="tel" required placeholder="(11) 99999-9999"></div>
-          </div>
-          <div class="row">
-            <div class="field"><label for="nivel">Seu nível</label>
-              <select id="nivel" name="nivel" required><option value="">Selecione</option><option>Nunca produzi</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
-            <div class="field"><label for="interesse">Interesse</label>
-              <select id="interesse" name="interesse" required><option value="">Selecione</option><option>Produção Musical</option><option>Mixagem & Master</option><option>Beatmaking</option><option>Sound Design</option><option>Home Studio & Voz</option><option>Carreira & Lançamento</option></select></div>
-          </div>
-          <button class="btn btn-primary" type="submit">Quero minha vaga →</button>
-          <p class="note">Seus dados estão seguros. Não enviamos spam.</p>
-        </form>
-        <div class="ok" id="ok">🎉 Recebemos seus dados! Em breve nossa equipe entra em contato.</div>
-      </div>
+    <div class="courses-head">
+      <div><span class="kicker">Quem ensina na Soulab</span><h2>Professores que <em>vivem de música</em></h2></div>
+      <div class="car-nav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Próximo">→</button></div>
+    </div>
+    <div class="carousel" id="car">
+      <div class="teacher"><div class="ph">🎛️</div><b>Nome do professor</b><small>Produção Musical</small><em>PROFESSOR SOULAB</em></div>
+      <div class="teacher"><div class="ph">🎚️</div><b>Nome do professor</b><small>Mixagem & Master</small><em>PROFESSOR SOULAB</em></div>
+      <div class="teacher"><div class="ph">🥁</div><b>Nome do professor</b><small>Beatmaking</small><em>PROFESSOR SOULAB</em></div>
+      <div class="teacher"><div class="ph">🔊</div><b>Nome do professor</b><small>Sound Design</small><em>PROFESSOR SOULAB</em></div>
+      <div class="teacher"><div class="ph">🎤</div><b>Nome do professor</b><small>Home Studio & Voz</small><em>PROFESSOR SOULAB</em></div>
+      <div class="teacher"><div class="ph">🚀</div><b>Nome do professor</b><small>Carreira & Lançamento</small><em>PROFESSOR SOULAB</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (substitua por depoimentos reais) -->
+<section id="depoimentos" style="padding-top:40px">
+  <div class="wrap center" style="margin-bottom:40px">
+    <span class="kicker">Depoimentos</span>
+    <h2>O que dizem sobre a <em>Soulab?</em></h2>
+  </div>
+  <div class="tests"><div class="track" id="tests"></div></div>
+  <p class="hint">Passe o mouse para pausar</p>
+</section>
+
+<!-- FORM -->
+<section id="matricula" class="form-sec">
+  <div class="wrap form-grid">
+    <div>
+      <span class="kicker">Matrículas abertas</span>
+      <h2>Pronto para <em>soltar o som?</em></h2>
+      <p>Preencha o formulário e um especialista da Soulab vai montar com você a trilha ideal para o seu objetivo.</p>
+    </div>
+    <div>
+      <form id="lead">
+        <div><label for="nome">Nome completo</label><input id="nome" required placeholder="Seu nome"></div>
+        <div class="row">
+          <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="voce@email.com"></div>
+          <div><label for="whats">WhatsApp</label><input id="whats" type="tel" required placeholder="(11) 99999-9999"></div>
+        </div>
+        <div class="row">
+          <div><label for="nivel">Seu nível</label><select id="nivel" required><option value="">Selecione</option><option>Nunca produzi</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
+          <div><label for="int">Interesse</label><select id="int" required><option value="">Selecione</option><option>Produção Musical</option><option>Mixagem & Master</option><option>Beatmaking</option><option>Sound Design</option><option>Home Studio & Voz</option><option>Carreira & Lançamento</option></select></div>
+        </div>
+        <button class="btn btn-cta" type="submit">Quero minha vaga ↗</button>
+        <p class="note">Seus dados estão seguros. Não enviamos spam.</p>
+      </form>
+      <div class="ok" id="ok">🎧 Recebemos seus dados! Em breve nossa equipe entra em contato.</div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" style="padding-top:40px">
-  <div class="wrap">
-    <div style="text-align:center;margin-bottom:50px"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-    <div class="faq">
-      <details><summary>Preciso saber tocar algum instrumento?</summary><p>Não. Os cursos partem do zero e ensinam a teoria necessária de forma aplicada à produção. Saber tocar ajuda, mas não é pré-requisito.</p></details>
-      <details><summary>Quais equipamentos eu preciso?</summary><p>Para começar, um computador e um fone de ouvido já bastam. Ao longo do curso orientamos você a montar seu home studio conforme o seu orçamento.</p></details>
-      <details><summary>As aulas são ao vivo ou gravadas?</summary><p>As duas coisas: aulas gravadas para você estudar no seu ritmo e encontros ao vivo para tirar dúvidas e receber feedback dos professores.</p></details>
-      <details><summary>Recebo certificado?</summary><p>Sim. Ao concluir cada trilha você recebe um certificado digital de conclusão da Soulab Digital.</p></details>
-      <details><summary>Por quanto tempo tenho acesso?</summary><p>O período de acesso varia conforme o plano escolhido. Nosso time apresenta todas as opções no atendimento.</p></details>
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div><span class="kicker">Perguntas frequentes</span><h2>O que perguntam<br>sobre a <em>Soulab</em></h2></div>
+    <div>
+      <details open><summary>O que é a Soulab Digital?</summary><p>A Soulab Digital é a escola de música digital da Soulab. Ensinamos produção musical, mixagem, masterização, beatmaking, sound design e carreira, com aulas online, mentorias ao vivo e feedback nos seus projetos.</p></details>
+      <details><summary>Preciso saber tocar algum instrumento?</summary><p>Não. As trilhas partem do zero e ensinam a teoria necessária de forma aplicada à produção.</p></details>
+      <details><summary>Quais equipamentos eu preciso?</summary><p>Para começar, um computador e um fone de ouvido. Ao longo do curso orientamos você a montar seu home studio conforme o seu orçamento.</p></details>
+      <details><summary>As aulas são ao vivo ou gravadas?</summary><p>As duas coisas: aulas gravadas para estudar no seu ritmo e encontros ao vivo para tirar dúvidas e receber feedback.</p></details>
+      <details><summary>Recebo certificado?</summary><p>Sim. Ao concluir cada trilha você recebe um certificado digital da Soulab Digital.</p></details>
     </div>
   </div>
 </section>
@@ -422,39 +435,67 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);f
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#" class="logo" style="margin-bottom:16px"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i class="o" style="height:26px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:6px"></i></span><span>SOUL<b>AB</b></span><small>DIGITAL</small></a>
-        <p class="tagline" style="margin-bottom:14px">Música<em>•</em>Arte<em>•</em>Experiência</p>
-        <p style="max-width:320px">A escola de música digital da Soulab. Método, comunidade e mercado para quem quer viver de música.</p>
+        <a href="#" class="brand" style="font-size:1.3rem">
+          <span class="wave" style="height:30px;--g:4px;--w:4px" aria-hidden="true"><i style="height:8px"></i><i style="height:15px"></i><i style="height:22px"></i><i class="o" style="height:30px;background:#111"></i><i style="height:22px"></i><i style="height:15px"></i><i style="height:8px"></i></span>
+          <span>SOUL<b style="color:#111">AB</b></span>
+        </a>
+        <p class="tag">MÚSICA • ARTE • EXPERIÊNCIA</p>
       </div>
-      <div><h4>Cursos</h4><ul><li><a href="#cursos">Produção Musical</a></li><li><a href="#cursos">Mixagem & Master</a></li><li><a href="#cursos">Beatmaking</a></li><li><a href="#cursos">Sound Design</a></li></ul></div>
-      <div><h4>Soulab</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#depoimentos">Alunos</a></li><li><a href="#faq">FAQ</a></li><li><a href="#matricula">Matrícula</a></li></ul></div>
-      <div><h4>Redes</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">TikTok</a></li><li><a href="#">Spotify</a></li></ul></div>
+      <div><h5>CURSOS</h5><ul><li><a href="#cursos">Produção Musical</a></li><li><a href="#cursos">Mixagem & Master</a></li><li><a href="#cursos">Beatmaking</a></li><li><a href="#cursos">Sound Design</a></li></ul></div>
+      <div><h5>ESCOLA</h5><ul><li><a href="#metodo">Como funciona</a></li><li><a href="#professores">Professores</a></li><li><a href="#depoimentos">Alunos</a></li></ul></div>
+      <div><h5>SUPORTE</h5><ul><li><a href="#matricula">Atendimento</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>PRIVACIDADE</h5><ul><li><a href="#">Política de Privacidade</a></li><li><a href="#">Termos de Uso</a></li></ul></div>
     </div>
-    <div class="copy"><span>© <span id="y"></span> Soulab Digital. Todos os direitos reservados.</span><span>Feito com 🎧 para quem vive de som.</span></div>
+    <div class="copy">
+      <span>© <span id="y"></span> Soulab Digital. Todos os direitos reservados.</span>
+      <div class="social"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a></div>
+    </div>
   </div>
 </footer>
 
-<a class="wa" href="#matricula" aria-label="Fale conosco no WhatsApp">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+<a class="fab" href="#matricula" aria-label="Fale conosco">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
 <script>
-// Header on scroll
-const header=document.getElementById('top');
-addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>20),{passive:true});
-// Mobile menu
-const menu=document.getElementById('menu');
+// Nav
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>innerHeight*.6),{passive:true});
 document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
-// Equalizer bars
-const eq=document.getElementById('eq');
-[.3,.5,.72,1,.72,.5,.3].forEach((h,i)=>{const b=document.createElement('i');if(i===3)b.className='o';b.style.height=(h*100)+'%';b.style.animationDelay=(-Math.abs(i-3)*.18)+'s';b.style.animationDuration='.9s';eq.appendChild(b)})
+
+// Hero wave (forma da logo)
+const hw=document.getElementById('heroWave');
+[.22,.45,.72,1,.72,.45,.22].forEach((h,i)=>{const b=document.createElement('i');if(i===3)b.className='o';b.style.height=h*100+'%';b.style.animationDelay=-Math.abs(i-3)*.2+'s';hw.appendChild(b)});
+
+// Accordion
+document.querySelectorAll('.acc-btn').forEach(btn=>btn.onclick=()=>{const it=btn.parentElement,open=it.classList.contains('open');document.querySelectorAll('.acc-item').forEach(x=>x.classList.remove('open'));if(!open)it.classList.add('open')});
+
+// Profiles hover
+document.querySelectorAll('#plist li').forEach(li=>li.onmouseenter=()=>{document.querySelectorAll('#plist li').forEach(x=>x.classList.remove('on'));li.classList.add('on')});
+
+// Carousel
+const car=document.getElementById('car');
+document.getElementById('next').onclick=()=>car.scrollBy({left:290,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>car.scrollBy({left:-290,behavior:'smooth'});
+
+// Testimonials (exemplos — substitua por depoimentos reais)
+const T=[
+ ['Terminei minha primeira música','[Depoimento do aluno] Conte como a Soulab ajudou a sair das ideias soltas para uma faixa completa.','Nome do aluno','Produção Musical'],
+ ['Mix com som profissional','[Depoimento do aluno] Destaque a evolução da mixagem depois do curso.','Nome do aluno','Mixagem & Master'],
+ ['Primeiros beats vendidos','[Depoimento do aluno] Fale sobre o primeiro resultado financeiro com música.','Nome do aluno','Beatmaking'],
+ ['Lançamento nas plataformas','[Depoimento do aluno] Conte sobre o primeiro single lançado e os resultados.','Nome do aluno','Carreira & Lançamento'],
+ ['Comunidade que apoia','[Depoimento do aluno] Fale sobre os professores, a comunidade e o feedback.','Nome do aluno','Home Studio & Voz'],
+];
+const tt=document.getElementById('tests');
+[...T,...T].forEach(([h,p,n,c])=>{tt.insertAdjacentHTML('beforeend',`<div class="test"><div><div class="stars">★★★★★</div><h4>${h}</h4><p>“${p}”</p></div><div class="who"><i></i><div><b>${n}</b><small>Aluno · ${c}</small></div></div></div>`)});
+
 // Reveal + counters
-const count=el=>{const t=+el.dataset.count,s=el.dataset.suffix||'',d=1600,st=performance.now();
-  const f=n=>{const p=Math.min((n-st)/d,1),v=Math.floor(t*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('pt-BR')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=el=>{const t=+el.dataset.count,s=el.dataset.suf||'',st=performance.now();const f=n=>{const p=Math.min((n-st)/1500,1);el.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString('pt-BR')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// Form (conecte ao seu CRM / webhook aqui)
+
+// Form — conecte ao seu CRM/webhook aqui
 document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();e.target.style.display='none';document.getElementById('ok').style.display='block'});
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
