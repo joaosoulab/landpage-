@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soulab Digital — Escola de Música Digital</title>
+<meta property="og:image" content="assets/logo-soulab.png">
+<link rel="icon" href="assets/logo-soulab.png">
 <meta name="description" content="Soulab Digital: a escola de música digital para quem quer produzir, mixar e lançar música com método e mercado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07070a; --bg-2:#0f0f14; --card:#15151c; --line:#24242e;
+  --bg:#000; --bg-2:#0b0b0b; --card:#131313; --line:#242424;
   --text:#f4f4f6; --muted:#a3a3b0;
-  --accent:#7b3cff; --accent-2:#c13cff; --accent-glow:rgba(123,60,255,.35);
+  --accent:#ff4d0d; --accent-2:#ff7a2e; --accent-glow:rgba(255,77,13,.32);
   --radius:18px; --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,14 +23,14 @@ body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-ser
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em}
 h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;text-transform:uppercase}
 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:18px}
 .eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
 .lead{color:var(--muted);font-size:1.1rem;max-width:620px}
 section{padding:110px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 30px;border-radius:999px;font-weight:700;font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 30px;border-radius:999px;font-weight:700;font-family:Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
 .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 10px 40px var(--accent-glow)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px var(--accent-glow)}
 .btn-ghost{border:1px solid var(--line);color:var(--text)}
@@ -36,11 +38,16 @@ section{padding:110px 0}
 
 /* NAV */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-color:var(--line)}
+header.scrolled{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{font-family:Archivo;font-weight:900;font-size:1.4rem;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center}
-.logo small{font-weight:500;color:var(--muted);font-size:.85rem;margin-left:2px}
+.logo{display:flex;align-items:center;gap:12px;font-family:Montserrat;font-weight:500;font-size:1.25rem;letter-spacing:.32em}
+.logo b{font-weight:500;color:var(--accent)}
+.logo small{font-size:.62rem;letter-spacing:.3em;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;margin-left:-2px;font-weight:600}
+.wave{display:flex;align-items:center;gap:3px;height:26px}
+.wave i{width:3px;border-radius:3px;background:#fff}
+.wave i.o{background:var(--accent)}
+.tagline{font-family:Montserrat;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--text)}
+.tagline em{font-style:normal;color:var(--accent);margin:0 .6em}
 .menu{display:flex;gap:32px;font-size:.92rem;color:var(--muted)}
 .menu a:hover{color:var(--text)}
 .nav .btn{padding:12px 22px;font-size:.8rem}
@@ -57,15 +64,16 @@ header.scrolled{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-co
 .avatars{display:flex}
 .avatars span{width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);margin-left:-10px;background:linear-gradient(135deg,#333,#555)}
 .avatars span:first-child{margin-left:0}
-.avatars span:nth-child(2){background:linear-gradient(135deg,var(--accent),#3a1a80)}
-.avatars span:nth-child(3){background:linear-gradient(135deg,var(--accent-2),#5a1a70)}
+.avatars span:nth-child(2){background:linear-gradient(135deg,var(--accent),#6a1e05)}
+.avatars span:nth-child(3){background:linear-gradient(135deg,#fff,#777)}
 .avatars span:nth-child(4){background:linear-gradient(135deg,#ff7a3c,#702a10)}
 .visual{aspect-ratio:1;border-radius:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
-.eq{display:flex;align-items:flex-end;gap:6px;height:55%;position:absolute;left:28px;right:28px;top:28px}
-.eq i{flex:1;height:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,var(--accent),var(--accent-2));animation:eq 1.2s ease-in-out infinite alternate;transform-origin:bottom}
-@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.eq{display:flex;align-items:center;justify-content:center;gap:10px;height:60%;position:absolute;left:28px;right:28px;top:28px}
+.eq i{flex:1;max-width:16px;border-radius:99px;background:#fff;animation:eq 1.2s ease-in-out infinite alternate;transform-origin:center}
+.eq i.o{background:var(--accent);box-shadow:0 0 30px var(--accent-glow)}
+@keyframes eq{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
 .player{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px}
-.play{width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex-shrink:0}
+.play{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex-shrink:0}
 .player b{display:block;font-size:.95rem}
 .player small{color:var(--muted)}
 .bar{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
@@ -74,21 +82,21 @@ header.scrolled{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-co
 /* MARQUEE */
 .marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:var(--bg-2)}
 .track{display:flex;gap:64px;width:max-content;animation:scroll 32s linear infinite}
-.track span{font-family:Archivo;font-weight:800;font-size:1.4rem;text-transform:uppercase;color:#55556a;white-space:nowrap;display:flex;align-items:center;gap:64px}
+.track span{font-family:Montserrat;font-weight:800;font-size:1.4rem;text-transform:uppercase;color:#55556a;white-space:nowrap;display:flex;align-items:center;gap:64px}
 .track span::after{content:"✦";color:var(--accent)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* NUMBERS */
 .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:60px}
 .num{background:var(--bg);padding:40px 28px}
-.num strong{display:block;font-family:Archivo;font-weight:900;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1;margin-bottom:10px}
+.num strong{display:block;font-family:Montserrat;font-weight:900;font-size:clamp(2.4rem,4.4vw,3.6rem);line-height:1;margin-bottom:10px}
 .num span{color:var(--muted);font-size:.95rem}
 
 /* PROBLEM */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .pains{display:grid;gap:14px}
 .pain{display:flex;gap:16px;padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.pain .x{color:#ff5470;font-weight:900;font-size:1.2rem;line-height:1.4}
+.pain .x{color:var(--accent);font-weight:900;font-size:1.2rem;line-height:1.4}
 .pain p{color:var(--muted)}
 .pain b{color:var(--text);display:block}
 
@@ -97,7 +105,7 @@ header.scrolled{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-co
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-6px);border-color:var(--accent)}
-.card .icon{width:54px;height:54px;border-radius:14px;background:rgba(123,60,255,.12);display:grid;place-items:center;font-size:1.6rem;margin-bottom:24px}
+.card .icon{width:54px;height:54px;border-radius:14px;background:rgba(255,77,13,.12);display:grid;place-items:center;font-size:1.6rem;margin-bottom:24px}
 .card h3{font-size:1.35rem;font-weight:800;margin-bottom:10px}
 .card p{color:var(--muted);font-size:.96rem;margin-bottom:20px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -108,7 +116,7 @@ header.scrolled{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-co
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
 .step{padding:34px 28px;border-top:3px solid var(--line);position:relative;transition:border-color .3s}
 .step:hover{border-color:var(--accent)}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:Archivo;font-weight:900;font-size:4rem;line-height:1;color:transparent;-webkit-text-stroke:1px #3a3a4a;display:block;margin-bottom:18px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Montserrat;font-weight:900;font-size:4rem;line-height:1;color:transparent;-webkit-text-stroke:1px #3a3a4a;display:block;margin-bottom:18px}
 .step:hover::before{-webkit-text-stroke-color:var(--accent)}
 .step h3{font-size:1.25rem;font-weight:800;text-transform:uppercase;margin-bottom:10px}
 .step p{color:var(--muted);font-size:.95rem}
@@ -132,7 +140,7 @@ header.scrolled{background:rgba(7,7,10,.85);backdrop-filter:blur(12px);border-co
 
 /* FORM */
 .cta{position:relative;overflow:hidden}
-.cta-box{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:64px;border-radius:28px;background:linear-gradient(135deg,#1a0d3a,#0f0f14 60%);border:1px solid #2e2250;position:relative}
+.cta-box{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:64px;border-radius:28px;background:linear-gradient(135deg,#2a0f04,#0b0b0b 60%);border:1px solid #3a1a0c;position:relative}
 .cta-box::after{content:"";position:absolute;width:500px;height:500px;left:-150px;bottom:-250px;background:radial-gradient(circle,var(--accent-glow),transparent 65%);pointer-events:none}
 .cta-box > *{position:relative;z-index:1}
 form{display:grid;gap:14px}
@@ -149,7 +157,7 @@ form .btn{width:100%;margin-top:6px}
 /* FAQ */
 .faq{max-width:860px;margin:0 auto}
 details{border-bottom:1px solid var(--line);padding:24px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:Archivo;font-weight:700;font-size:1.15rem}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:Montserrat;font-weight:700;font-size:1.15rem}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--accent-2);font-size:1.5rem;line-height:1;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
@@ -158,7 +166,7 @@ details p{color:var(--muted);margin-top:14px;max-width:720px}
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);font-size:.9rem}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
-.foot h4{color:var(--text);font-family:Archivo;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em;margin-bottom:16px}
+.foot h4{color:var(--text);font-family:Montserrat;text-transform:uppercase;font-size:.85rem;letter-spacing:.08em;margin-bottom:16px}
 .foot ul{list-style:none;display:grid;gap:10px}
 .foot a:hover{color:var(--text)}
 .copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:30px;border-top:1px solid var(--line)}
@@ -199,9 +207,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);f
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#" class="logo"><span class="logo-mark">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-    </span>Soulab<small>digital</small></a>
+    <a href="#" class="logo"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i class="o" style="height:26px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:6px"></i></span><span>SOUL<b>AB</b></span><small>DIGITAL</small></a>
     <nav class="menu" id="menu">
       <a href="#cursos">Cursos</a>
       <a href="#metodo">Método</a>
@@ -219,9 +225,10 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);f
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Escola de música digital</span>
+      <span class="eyebrow">Soulab Digital · Escola de música digital</span>
       <h1>Transforme sua <span class="grad">música</span> em carreira.</h1>
       <p class="lead">Na Soulab Digital você aprende produção musical, mixagem, masterização e o mercado da música com um método prático, do primeiro beat ao lançamento nas plataformas.</p>
+      <p class="tagline" style="margin:-18px 0 34px">Música<em>•</em>Arte<em>•</em>Experiência</p>
       <div class="hero-ctas">
         <a href="#matricula" class="btn btn-primary">Quero começar agora →</a>
         <a href="#cursos" class="btn btn-ghost">Conhecer os cursos</a>
@@ -415,7 +422,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 40px;color:var(--muted);f
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#" class="logo" style="margin-bottom:16px"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Soulab<small>digital</small></a>
+        <a href="#" class="logo" style="margin-bottom:16px"><span class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i class="o" style="height:26px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:6px"></i></span><span>SOUL<b>AB</b></span><small>DIGITAL</small></a>
+        <p class="tagline" style="margin-bottom:14px">Música<em>•</em>Arte<em>•</em>Experiência</p>
         <p style="max-width:320px">A escola de música digital da Soulab. Método, comunidade e mercado para quem quer viver de música.</p>
       </div>
       <div><h4>Cursos</h4><ul><li><a href="#cursos">Produção Musical</a></li><li><a href="#cursos">Mixagem & Master</a></li><li><a href="#cursos">Beatmaking</a></li><li><a href="#cursos">Sound Design</a></li></ul></div>
@@ -440,7 +448,7 @@ document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
 // Equalizer bars
 const eq=document.getElementById('eq');
-for(let i=0;i<18;i++){const b=document.createElement('i');b.style.animationDelay=(Math.random()*-1.2)+'s';b.style.animationDuration=(.6+Math.random()*.9)+'s';eq.appendChild(b)}
+[.3,.5,.72,1,.72,.5,.3].forEach((h,i)=>{const b=document.createElement('i');if(i===3)b.className='o';b.style.height=(h*100)+'%';b.style.animationDelay=(-Math.abs(i-3)*.18)+'s';b.style.animationDuration='.9s';eq.appendChild(b)})
 // Reveal + counters
 const count=el=>{const t=+el.dataset.count,s=el.dataset.suffix||'',d=1600,st=performance.now();
   const f=n=>{const p=Math.min((n-st)/d,1),v=Math.floor(t*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('pt-BR')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
