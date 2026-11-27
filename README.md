@@ -1,13 +1,19 @@
 # Soulab Digital — Landing Page
 
-Landing page da Soulab Digital — sua escola de música online.
+Landing page da Soulab Digital — sua escola de música online. Endereço: https://soulab.com.br
 
-Arquivo único: `index.html` (HTML + CSS + JS, sem dependências). Abra no navegador ou publique em qualquer hospedagem estática (Vercel, Netlify, GitHub Pages).
+## Onde está cada coisa
+- `site/index.html` — a página inteira (HTML, CSS e JS, sem dependências).
+- `site/assets/` — imagens (logo).
+- `wrangler.jsonc` — publicação no Cloudflare (Workers com arquivos estáticos). Só a pasta `site` vai para o ar.
 
-## Antes de publicar
+## Publicação
+O Cloudflare publica automaticamente a cada mudança na branch `main` deste repositório (projeto `soulab-site`).
+
+## Formulário → CRM
+O formulário (`#lead`) grava na aba Interessados do CRM SOULAB pela função `receber_interessado_do_site` do Supabase (projeto crm-soulab). A chave usada na página é a chave pública (publishable) do Supabase: ela só permite essa função.
+
+## Antes de divulgar
 - Substituir os números da seção "Soulab em números" pelos dados reais
-- Substituir os depoimentos de exemplo (array `T` no script) por depoimentos reais de alunos
-- Substituir os cards de professores por fotos e nomes reais
-- Confirmar a lista de cursos (violão, teclado, bateria, canto, guitarra, flauta doce) e o público da seção "Para quem é"
-- Formulário (`#lead`) já ligado ao CRM SOULAB: grava na aba Interessados pela função `receber_interessado_do_site` do Supabase (projeto crm-soulab). Funciona no domínio próprio; dentro do link do Claude (Artifact) o envio é bloqueado.
-- Ajustar links do WhatsApp e redes sociais
+- Substituir os depoimentos de exemplo (array `T` no script) e os cards de professores por dados reais
+- Ajustar links do WhatsApp e das redes sociais

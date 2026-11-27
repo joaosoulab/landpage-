@@ -1,0 +1,9 @@
+// Publicação do site da SOULAB Digital no Cloudflare (Workers com arquivos estáticos).
+// Só a pasta "site" vai para o ar. Domínio: soulab.com.br (configurado no painel do Cloudflare).
+{
+  "name": "soulab-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
