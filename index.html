@@ -132,11 +132,19 @@ section{padding:110px 0}
 .step p{font-weight:600}
 .center{text-align:center}
 
-/* BIG MARQUEE */
-.big{overflow:hidden;padding:60px 0}
-.big .track{display:flex;width:max-content;animation:slide 30s linear infinite}
-.big span{font-size:clamp(5rem,14vw,12rem);font-weight:800;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px #e2e2e2;white-space:nowrap;padding-right:.5em;line-height:1}
-.big span:nth-child(even){-webkit-text-stroke-color:var(--orange)}
+/* BIG MARQUEE — faixa escura com logo passando */
+.big{position:relative;overflow:hidden;padding:clamp(50px,8vw,90px) 0;background:radial-gradient(70% 160% at 50% 50%,#3d1200 0%,#140500 50%,#000 100%);color:#fff}
+.big::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 120px);pointer-events:none}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,transparent 12%,transparent 88%,#000 100%);pointer-events:none}
+.big .track{position:relative;display:flex;align-items:center;width:max-content;animation:slide 36s linear infinite}
+.big .t{font-size:clamp(4rem,12vw,10rem);font-weight:800;letter-spacing:.04em;color:#1a0600;-webkit-text-stroke:3px rgba(255,255,255,.85);paint-order:stroke fill;white-space:nowrap;line-height:1;padding:0 .3em}
+.big .t.o{-webkit-text-stroke-color:var(--orange)}
+.big .lk{display:flex;flex-direction:column;align-items:center;gap:.14em;font-size:clamp(4rem,12vw,10rem);padding:0 .25em;flex-shrink:0}
+.big .lk .bars{display:flex;align-items:center;gap:.07em;height:.62em}
+.big .lk .bars i{width:.075em;border-radius:99px;background:#fff;animation:pulse 1.3s ease-in-out infinite alternate}
+.big .lk .bars i.o{background:var(--orange);box-shadow:0 0 .25em rgba(255,77,13,.7)}
+.big .lk b{font-size:.15em;font-weight:400;letter-spacing:.32em;margin-right:-.32em;line-height:1;white-space:nowrap}
+.big .lk b em{font-style:normal;color:var(--orange)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* TEACHERS */
@@ -466,7 +474,8 @@ body.pre #heroTitle{visibility:hidden}
 
 <!-- BIG MARQUEE -->
 <div class="big" aria-hidden="true"><div class="track">
-  <span>SOULAB DIGITAL</span><span>MÚSICA • ARTE • EXPERIÊNCIA</span><span>SOULAB DIGITAL</span><span>MÚSICA • ARTE • EXPERIÊNCIA</span>
+  <span class="lk"><span class="bars"><i style="height:30%;animation-delay:-0.6s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:75%;animation-delay:-0.2s"></i><i class="o" style="height:100%;animation-delay:-0.0s"></i><i style="height:75%;animation-delay:-0.2s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:30%;animation-delay:-0.6s"></i></span><b>SOUL<em>AB</em></b></span><span class="t">SOULAB DIGITAL</span><span class="lk"><span class="bars"><i style="height:30%;animation-delay:-0.6s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:75%;animation-delay:-0.2s"></i><i class="o" style="height:100%;animation-delay:-0.0s"></i><i style="height:75%;animation-delay:-0.2s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:30%;animation-delay:-0.6s"></i></span><b>SOUL<em>AB</em></b></span><span class="t o">MÚSICA • ARTE • EXPERIÊNCIA</span>
+  <span class="lk"><span class="bars"><i style="height:30%;animation-delay:-0.6s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:75%;animation-delay:-0.2s"></i><i class="o" style="height:100%;animation-delay:-0.0s"></i><i style="height:75%;animation-delay:-0.2s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:30%;animation-delay:-0.6s"></i></span><b>SOUL<em>AB</em></b></span><span class="t">SOULAB DIGITAL</span><span class="lk"><span class="bars"><i style="height:30%;animation-delay:-0.6s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:75%;animation-delay:-0.2s"></i><i class="o" style="height:100%;animation-delay:-0.0s"></i><i style="height:75%;animation-delay:-0.2s"></i><i style="height:50%;animation-delay:-0.4s"></i><i style="height:30%;animation-delay:-0.6s"></i></span><b>SOUL<em>AB</em></b></span><span class="t o">MÚSICA • ARTE • EXPERIÊNCIA</span>
 </div></div>
 
 <!-- TEACHERS (substitua por fotos e nomes reais) -->
