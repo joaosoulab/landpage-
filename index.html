@@ -263,6 +263,22 @@ body.pre #heroTitle{visibility:hidden}
 .hero{position:sticky;top:0;z-index:0}
 .sheet{position:relative;z-index:1;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.25)}
 
+/* Sons dos cursos */
+.eqm{display:inline-flex;align-items:flex-end;gap:3px;height:16px;margin-left:4px;opacity:0;transition:opacity .2s}
+.eqm i{width:3px;height:100%;border-radius:2px;background:var(--orange);transform-origin:bottom;transform:scaleY(.3)}
+.acc-item.playing .eqm{opacity:1}
+.acc-item.playing .eqm i{animation:eqm .5s ease-in-out infinite alternate}
+.acc-item.playing .eqm i:nth-child(2){animation-delay:-.2s}.acc-item.playing .eqm i:nth-child(3){animation-delay:-.35s}.acc-item.playing .eqm i:nth-child(4){animation-delay:-.1s}
+@keyframes eqm{to{transform:scaleY(1)}}
+.acc-item.playing .acc-btn h3{color:var(--orange)}
+.acc-btn h3{transition:color .2s}
+.sound-chip{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.sound-chip:hover{border-color:var(--orange)}
+.sound-chip.on{background:#fff4ef;border-color:var(--orange);color:var(--orange)}
+.sound-chip.nudge{animation:nudge .6s ease 2}
+@keyframes nudge{50%{transform:scale(1.07);border-color:var(--orange)}}
+.head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
 @media (max-width:960px){
   .pill{display:none;position:absolute;top:60px;left:16px;right:16px;flex-direction:column;border-radius:20px;padding:10px}
   .pill.open{display:flex}
@@ -344,7 +360,7 @@ body.pre #heroTitle{visibility:hidden}
       <h1 id="heroTitle">Música, arte e experiência para você <em>aprender a tocar</em></h1>
     </div>
     <div class="hero-right">
-      <p>Sua escola de música online para aprender <b>no seu ritmo</b>, de onde estiver.</p>
+      <p>Sua escola de música online com <b>aulas ao vivo</b>, de onde você estiver.</p>
       <div class="btns">
         <a href="#matricula" class="btn btn-cta" style="background:#111;box-shadow:none">Quero estudar <span class="arr">↗</span></a>
         <a href="#cursos" class="btn btn-line">Cursos ↓</a>
@@ -359,20 +375,23 @@ body.pre #heroTitle{visibility:hidden}
   <div class="wrap">
     <div class="courses-head">
       <h2 class="reveal">Aulas completas para você<br>aprender, praticar e <em>tocar</em><br>a música que ama</h2>
-      <a href="#matricula" class="btn btn-line" style="color:var(--ink)">Falar com um especialista ↗</a>
+      <div class="head-actions">
+        <button class="sound-chip" id="soundChip" type="button" aria-pressed="false">🔊 Ativar sons dos instrumentos</button>
+        <a href="#matricula" class="btn btn-line" style="color:var(--ink)">Falar com um especialista ↗</a>
+      </div>
     </div>
     <div class="acc" id="acc">
-      <div class="acc-item open"><button class="acc-btn"><h3><small>01</small>Violão</h3><span class="plus">+</span></button>
+      <div class="acc-item open" data-sound="violao"><button class="acc-btn"><h3><small>01</small>Violão<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Dos primeiros acordes às músicas que você ama: postura, ritmos, dedilhados e harmonia, passo a passo.</p><ul><li>Iniciante ao avançado</li><li>Acordes</li><li>Ritmos</li><li>Dedilhado</li></ul></div></div></div></div>
-      <div class="acc-item"><button class="acc-btn"><h3><small>02</small>Teclado</h3><span class="plus">+</span></button>
+      <div class="acc-item" data-sound="teclado"><button class="acc-btn"><h3><small>02</small>Teclado<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Coordenação das duas mãos, acordes, leitura e acompanhamento para tocar suas músicas favoritas.</p><ul><li>Coordenação</li><li>Acordes</li><li>Leitura</li><li>Repertório</li></ul></div></div></div></div>
-      <div class="acc-item"><button class="acc-btn"><h3><small>03</small>Bateria</h3><span class="plus">+</span></button>
+      <div class="acc-item" data-sound="bateria"><button class="acc-btn"><h3><small>03</small>Bateria<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Coordenação, levadas, viradas e leitura rítmica para tocar com groove em qualquer estilo.</p><ul><li>Coordenação</li><li>Levadas</li><li>Leitura rítmica</li></ul></div></div></div></div>
-      <div class="acc-item"><button class="acc-btn"><h3><small>04</small>Canto</h3><span class="plus">+</span></button>
+      <div class="acc-item" data-sound="canto"><button class="acc-btn"><h3><small>04</small>Canto<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Respiração, afinação, extensão e interpretação para cantar com segurança e cuidar da sua voz.</p><ul><li>Respiração</li><li>Afinação</li><li>Técnica vocal</li></ul></div></div></div></div>
-      <div class="acc-item"><button class="acc-btn"><h3><small>05</small>Guitarra</h3><span class="plus">+</span></button>
+      <div class="acc-item" data-sound="guitarra"><button class="acc-btn"><h3><small>05</small>Guitarra<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Técnica, escalas, riffs e solos para tocar com confiança os estilos que você mais gosta.</p><ul><li>Técnica</li><li>Escalas</li><li>Riffs</li><li>Solos</li></ul></div></div></div></div>
-      <div class="acc-item"><button class="acc-btn"><h3><small>06</small>Flauta Doce</h3><span class="plus">+</span></button>
+      <div class="acc-item" data-sound="flauta"><button class="acc-btn"><h3><small>06</small>Flauta Doce<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Respiração, dedilhado e leitura de partitura de um jeito leve e divertido. Uma ótima porta de entrada para a música.</p><ul><li>Iniciante</li><li>Respiração</li><li>Leitura de partitura</li></ul></div></div></div></div>
     </div>
   </div>
@@ -407,7 +426,7 @@ body.pre #heroTitle{visibility:hidden}
     <div class="ngrid reveal">
       <div class="n"><strong data-count="10">0</strong><span>Anos de música</span></div>
       <div class="n"><strong><span data-count="250">0</span><sup>+</sup></strong><span>Alunos</span></div>
-      <div class="n"><strong data-count="120" data-suf="h">0</strong><span>De aulas gravadas</span></div>
+      <div class="n"><strong data-count="100" data-suf="%">0</strong><span>Aulas ao vivo com professor</span></div>
       <div class="n"><strong data-count="6">0</strong><span>Cursos de instrumento e canto</span></div>
     </div>
     <div class="ntext reveal">
@@ -499,7 +518,7 @@ body.pre #heroTitle{visibility:hidden}
       <details open><summary>O que é a Soulab Digital?</summary><p>A Soulab Digital é a sua escola de música online. Oferecemos aulas de violão, teclado, bateria, canto, guitarra e flauta doce, com professores que acompanham a sua evolução de perto.</p></details>
       <details><summary>Preciso já saber tocar?</summary><p>Não. Os cursos partem do zero e evoluem no seu ritmo. Se você já toca, montamos um plano a partir do seu nível.</p></details>
       <details><summary>O que eu preciso para as aulas?</summary><p>Seu instrumento e um celular, tablet ou computador com internet. Se ainda não tem instrumento, nossa equipe ajuda você a escolher o ideal.</p></details>
-      <details><summary>As aulas são ao vivo ou gravadas?</summary><p>As duas coisas: aulas gravadas para praticar no seu ritmo e encontros ao vivo com o professor para tirar dúvidas e corrigir a técnica.</p></details>
+      <details><summary>As aulas são gravadas?</summary><p>Não. Todas as aulas são ao vivo e online, com o professor acompanhando você em tempo real, corrigindo a técnica e tirando dúvidas na hora.</p></details>
       <details><summary>Recebo certificado?</summary><p>Sim. Ao concluir cada curso você recebe um certificado digital da Soulab Digital.</p></details>
     </div>
   </div>
@@ -595,6 +614,89 @@ menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'
 const hw=document.getElementById('heroWave');
 [.22,.45,.72,1,.72,.45,.22].forEach((h,i)=>{const b=document.createElement('i');if(i===3)b.className='o';b.style.height=h*100+'%';b.style.animationDelay=-Math.abs(i-3)*.2+'s';hw.appendChild(b)});
 
+
+// ===== SONS DOS INSTRUMENTOS (síntese Web Audio, sem arquivos) =====
+const Sound=(()=>{
+  let ctx=null,master=null,bus=null,enabled=true,noiseBuf=null;const cache={};
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const unlock=()=>{if(!AC||!enabled)return false;
+    if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.8;const c=ctx.createDynamicsCompressor();master.connect(c);c.connect(ctx.destination)}
+    if(ctx.state==='suspended')ctx.resume();return true};
+  const ready=()=>ctx&&ctx.state==='running'&&enabled;
+  const newBus=()=>{const t=ctx.currentTime;if(bus){const old=bus;old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.linearRampToValueAtTime(0,t+.12);setTimeout(()=>old.disconnect(),400)}
+    bus=ctx.createGain();bus.connect(master);return bus};
+  const noise=()=>{if(noiseBuf)return noiseBuf;const len=ctx.sampleRate*2;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;return noiseBuf};
+  // Karplus-Strong: corda dedilhada
+  const string=(f,dur,damp,soft)=>{const k=f+'|'+dur+'|'+damp+'|'+soft;if(cache[k])return cache[k];
+    const sr=ctx.sampleRate,N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*dur),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0),r=new Float32Array(N);
+    let prev=0;for(let i=0;i<N;i++){const x=Math.random()*2-1;prev=soft?prev*.6+x*.4:x;r[i]=prev}
+    let j=0;for(let i=0;i<len;i++){const n=(j+1)%N,v=r[j];r[j]=(v+r[n])*.5*damp;d[i]=v;j=n}
+    return cache[k]=b};
+  const play=(buf,t,dest,gain=1)=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;g.gain.value=gain;s.connect(g);g.connect(dest);s.start(t);return g};
+  const env=(g,t,a,peak,d,sus=0)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(sus,.0001),t+a+d)};
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+
+  const I={
+    violao(o,t){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.connect(o);
+      [43,47,50,55,59,67].forEach((m,i)=>play(string(hz(m),2.6,.996,true),t+i*.028,lp,.42));
+      [43,47,50,55,59,67].reverse().forEach((m,i)=>play(string(hz(m),2.2,.996,true),t+.62+i*.022,lp,.3))},
+    guitarra(o,t){const ws=ctx.createWaveShaper(),n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=Math.tanh(x*9)}ws.curve=c;
+      const pre=ctx.createGain();pre.gain.value=1.6;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const post=ctx.createGain();post.gain.value=.22;
+      pre.connect(ws);ws.connect(lp);lp.connect(post);post.connect(o);
+      const chord=[40,47,52];
+      [0,.2].forEach(dt=>chord.forEach((m,i)=>{const g=play(string(hz(m),.25,.995,false),t+dt+i*.008,pre,.8)}));
+      chord.concat([55]).forEach((m,i)=>play(string(hz(m),2.2,.9985,false),t+.42+i*.012,pre,.8))},
+    teclado(o,t){[[60,0],[64,.14],[67,.28],[72,.42],[60,.7],[64,.7],[67,.7],[72,.7]].forEach(([m,dt])=>{const g=ctx.createGain();g.connect(o);
+        [[1,'sine',.5],[2,'sine',.18],[3,'triangle',.06]].forEach(([mul,type,a])=>{const os=ctx.createOscillator(),og=ctx.createGain();os.type=type;os.frequency.value=hz(m)*mul;og.gain.value=a;os.connect(og);og.connect(g);os.start(t+dt);os.stop(t+dt+2.2)});
+        env(g,t+dt,.006,dt>=.7?.32:.4,dt>=.7?1.9:.5)})},
+    bateria(o,t){const step=.2;
+      const kick=tt=>{const os=ctx.createOscillator(),g=ctx.createGain();os.frequency.setValueAtTime(150,tt);os.frequency.exponentialRampToValueAtTime(42,tt+.12);g.gain.setValueAtTime(1,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.38);os.connect(g);g.connect(o);os.start(tt);os.stop(tt+.4)};
+      const snare=tt=>{const s=ctx.createBufferSource();s.buffer=noise();const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1400;const g=ctx.createGain();g.gain.setValueAtTime(.55,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.2);s.connect(hp);hp.connect(g);g.connect(o);s.start(tt,Math.random());s.stop(tt+.22);
+        const os=ctx.createOscillator(),og=ctx.createGain();os.type='triangle';os.frequency.value=190;og.gain.setValueAtTime(.4,tt);og.gain.exponentialRampToValueAtTime(.001,tt+.1);os.connect(og);og.connect(o);os.start(tt);os.stop(tt+.12)};
+      const hat=(tt,len=.05,v=.22)=>{const s=ctx.createBufferSource();s.buffer=noise();const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=7500;const g=ctx.createGain();g.gain.setValueAtTime(v,tt);g.gain.exponentialRampToValueAtTime(.001,tt+len);s.connect(hp);hp.connect(g);g.connect(o);s.start(tt,Math.random());s.stop(tt+len+.02)};
+      const pat=['kh','h','sh','h','kh','kh','sh','h','kh','h','sh','h','kh','kh','s','s'];
+      pat.forEach((p,i)=>{const tt=t+(i<14?i*step:14*step+(i-14)*step*.5);if(p.includes('k'))kick(tt);if(p.includes('s'))snare(tt);if(p.includes('h'))hat(tt)});
+      hat(t+15*step,1.2,.3);kick(t+15*step)},
+    canto(o,t){const os=ctx.createOscillator();os.type='sawtooth';const vib=ctx.createOscillator(),vg=ctx.createGain();vib.frequency.value=5.4;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(5,t+.9);vib.connect(vg);vg.connect(os.frequency);
+      const notes=[[67,0],[69,.45],[72,.9]];notes.forEach(([m,dt],i)=>i?os.frequency.setTargetAtTime(hz(m),t+dt,.035):os.frequency.setValueAtTime(hz(m),t));
+      const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.12);g.gain.setValueAtTime(.5,t+1.9);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);
+      const sum=ctx.createGain();sum.gain.value=.9;
+      [[800,9,1],[1150,10,.55],[2900,12,.22],[3300,14,.12]].forEach(([f,q,a])=>{const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const ag=ctx.createGain();ag.gain.value=a*3;os.connect(bp);bp.connect(ag);ag.connect(sum)});
+      sum.connect(g);g.connect(o);os.start(t);vib.start(t);os.stop(t+2.6);vib.stop(t+2.6)},
+    flauta(o,t){[[72,0,.22],[76,.25,.22],[79,.5,.22],[84,.75,1.1]].forEach(([m,dt,len])=>{const tt=t+dt,f=hz(m);
+        const os=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();os.type='sine';o2.type='sine';os.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.08;
+        const vib=ctx.createOscillator(),vg=ctx.createGain();vib.frequency.value=5;vg.gain.value=len>.5?f*.006:0;vib.connect(vg);vg.connect(os.frequency);
+        os.connect(g);o2.connect(g2);g2.connect(g);
+        g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(.32,tt+.04);g.gain.setValueAtTime(.32,tt+len-.06);g.gain.exponentialRampToValueAtTime(.0001,tt+len+.08);g.connect(o);
+        const n=ctx.createBufferSource();n.buffer=noise();const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.5;bp.Q.value=1.2;const ng=ctx.createGain();ng.gain.setValueAtTime(.12,tt);ng.gain.exponentialRampToValueAtTime(.015,tt+.06);ng.gain.setValueAtTime(.015,tt+len-.05);ng.gain.exponentialRampToValueAtTime(.0001,tt+len+.05);n.connect(bp);bp.connect(ng);ng.connect(o);
+        [os,o2,vib].forEach(x=>{x.start(tt);x.stop(tt+len+.1)});n.start(tt,Math.random());n.stop(tt+len+.1)})}
+  };
+  const DUR={violao:2.6,guitarra:2.6,teclado:2.5,bateria:3.4,canto:2.6,flauta:1.9};
+  let last='',lastAt=0,timer;
+  const trigger=(key,item)=>{if(!ready()||!I[key])return false;const now=performance.now();if(key===last&&now-lastAt<900)return true;last=key;lastAt=now;
+    const o=newBus();o.gain.value=1;I[key](o,ctx.currentTime+.02);
+    document.querySelectorAll('.acc-item.playing').forEach(x=>x.classList.remove('playing'));item&&item.classList.add('playing');
+    clearTimeout(timer);timer=setTimeout(()=>item&&item.classList.remove('playing'),DUR[key]*1000);return true};
+  const stop=()=>{if(bus&&ctx){const t=ctx.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setValueAtTime(bus.gain.value,t);bus.gain.linearRampToValueAtTime(0,t+.15)}document.querySelectorAll('.acc-item.playing').forEach(x=>x.classList.remove('playing'));last=''};
+  return {unlock,ready,trigger,stop,get enabled(){return enabled},set enabled(v){enabled=v;if(!v)stop()},supported:!!AC};
+})();
+(function(){
+  const chip=document.getElementById('soundChip');
+  const paint=()=>{const on=Sound.enabled&&Sound.ready();chip.classList.toggle('on',on);chip.setAttribute('aria-pressed',on);
+    chip.textContent=!Sound.enabled?'🔇 Sons desligados':on?'🔊 Som ligado · passe o mouse nos cursos':'🔊 Ativar sons dos instrumentos'};
+  if(!Sound.supported){chip.hidden=true;return}
+  chip.onclick=()=>{if(Sound.enabled&&Sound.ready()){Sound.enabled=false}else{Sound.enabled=true;Sound.unlock()}setTimeout(paint,80)};
+  // qualquer primeiro toque/clique/tecla libera o áudio
+  const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#soundChip'))return;if(Sound.enabled)Sound.unlock();setTimeout(paint,120)};
+  ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,first,{passive:true}));
+  document.querySelectorAll('.acc-item[data-sound]').forEach(item=>{
+    const btn=item.querySelector('.acc-btn'),key=item.dataset.sound;
+    btn.addEventListener('mouseenter',e=>{if(!Sound.trigger(key,item)&&Sound.enabled){chip.classList.remove('nudge');void chip.offsetWidth;chip.classList.add('nudge')}});
+    btn.addEventListener('click',()=>{Sound.unlock();setTimeout(()=>{Sound.trigger(key,item);paint()},40)});
+  });
+  paint();
+})();
+
 // Accordion
 document.querySelectorAll('.acc-btn').forEach(btn=>btn.onclick=()=>{const it=btn.parentElement,open=it.classList.contains('open');document.querySelectorAll('.acc-item').forEach(x=>x.classList.remove('open'));if(!open)it.classList.add('open')});
 
@@ -609,7 +711,7 @@ document.getElementById('prev').onclick=()=>car.scrollBy({left:-290,behavior:'sm
 // Testimonials (exemplos — substitua por depoimentos reais)
 const T=[
  ['Toquei minha primeira música','[Depoimento do aluno] Conte a emoção de tocar a primeira música completa no instrumento.','Nome do aluno','Violão'],
- ['Aprendi no meu ritmo','[Depoimento do aluno] Fale sobre a flexibilidade de estudar online, de onde estiver.','Nome do aluno','Teclado'],
+ ['Aula ao vivo sem sair de casa','[Depoimento do aluno] Fale sobre a praticidade de ter aula ao vivo com o professor, de onde estiver.','Nome do aluno','Teclado'],
  ['Minha voz mudou','[Depoimento do aluno] Destaque a evolução na afinação e na confiança para cantar.','Nome do aluno','Canto'],
  ['Professores atenciosos','[Depoimento do aluno] Fale sobre o acompanhamento e a paciência dos professores.','Nome do aluno','Guitarra'],
  ['Realizei um sonho antigo','[Depoimento do aluno] Conte como foi finalmente aprender o instrumento que sempre quis.','Nome do aluno','Bateria'],
