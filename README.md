@@ -8,6 +8,6 @@ Arquivo único: `index.html` (HTML + CSS + JS, sem dependências). Abra no naveg
 - Substituir os números da seção "Soulab em números" pelos dados reais
 - Substituir os depoimentos de exemplo (array `T` no script) por depoimentos reais de alunos
 - Substituir os cards de professores por fotos e nomes reais
-- Confirmar a lista de cursos (violão, guitarra, piano & teclado, canto, bateria, teoria) e o público da seção "Para quem é"
+- Confirmar a lista de cursos (violão, teclado, bateria, canto, guitarra, flauta doce) e o público da seção "Para quem é"
 - Conectar o formulário (`#lead`) ao CRM/webhook
 - Ajustar links do WhatsApp e redes sociais
