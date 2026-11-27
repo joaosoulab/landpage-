@@ -76,24 +76,24 @@ section{padding:110px 0}
 
 /* HERO */
 .hero{min-height:100vh;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px;
-  background:radial-gradient(120% 90% at 50% 10%,#ff6a1f 0%,#e83d00 35%,#7a1d00 75%,#2a0a00 100%)}
+  background:radial-gradient(55% 55% at 50% 36%,rgba(255,77,13,.42) 0%,rgba(255,77,13,.12) 45%,transparent 75%),radial-gradient(130% 100% at 50% 0%,#2b0c00 0%,#0d0300 55%,#000 100%)}
 .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px);pointer-events:none}
 .hero-logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
 .hero-logo .wave{--g:clamp(10px,1.6vw,18px);--w:clamp(14px,2vw,24px);height:clamp(150px,24vw,280px)}
 .hero-logo .wave i{animation:pulse 1.3s ease-in-out infinite alternate;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-.hero-logo .wave i.o{background:#111}
+.hero-logo .wave i.o{background:var(--orange);box-shadow:0 0 40px rgba(255,77,13,.75),0 10px 40px rgba(0,0,0,.25)}
 @keyframes pulse{from{transform:scaleY(.75)}to{transform:scaleY(1)}}
 .hero-logo .word{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:400;letter-spacing:.32em;margin-right:-.32em}
-.hero-logo .word b{font-weight:400;color:#111}
+.hero-logo .word b{font-weight:400;color:var(--orange)}
 .hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .proof{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;margin-bottom:14px}
 .avatars{display:flex}
-.avatars span{width:28px;height:28px;border-radius:50%;border:2px solid #c83400;margin-left:-8px;background:linear-gradient(135deg,#fff,#bbb)}
+.avatars span{width:28px;height:28px;border-radius:50%;border:2px solid #1a0700;margin-left:-8px;background:linear-gradient(135deg,#fff,#bbb)}
 .avatars span:first-child{margin-left:0}
 .avatars span:nth-child(2){background:linear-gradient(135deg,#222,#555)}
 .avatars span:nth-child(3){background:linear-gradient(135deg,#ffb48a,#ff6a1f)}
 .hero h1{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:600;max-width:560px}
-.hero h1 em{color:#ffb48a}
+.hero h1 em{color:var(--orange)}
 .hero-right{max-width:340px}
 .hero-right p{font-size:1rem;margin-bottom:18px}
 .hero-right p b{font-weight:800}
@@ -345,7 +345,8 @@ body.pre #heroTitle{visibility:hidden}
 @media (max-width:620px){
   .wrap{padding:0 16px}
   section{padding:80px 0}
-  .hero-logo{top:36%}
+  .hero-logo{top:34%}
+  .hero{padding-bottom:104px}
   .i-frame{inset:-36px -22px}
   #intro.p2 .i-frame{inset:-26px -14px}
   .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px}
@@ -413,7 +414,7 @@ body.pre #heroTitle{visibility:hidden}
     <div class="hero-right">
       <p>Sua escola de música online com <b>aulas ao vivo</b>, de onde você estiver.</p>
       <div class="btns">
-        <a href="#matricula" class="btn btn-cta" style="background:#111;box-shadow:none">Quero estudar <span class="arr">↗</span></a>
+        <a href="#matricula" class="btn btn-cta">Quero estudar <span class="arr">↗</span></a>
         <a href="#cursos" class="btn btn-line">Cursos ↓</a>
       </div>
     </div>
