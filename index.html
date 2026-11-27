@@ -557,10 +557,7 @@ body.pre #heroTitle{visibility:hidden}
           <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="voce@email.com"></div>
           <div><label for="whats">WhatsApp</label><input id="whats" type="tel" required placeholder="(11) 99999-9999"></div>
         </div>
-        <div class="row">
-          <div><label for="nivel">Seu nível</label><select id="nivel" required><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
-          <div><label for="int">Interesse</label><select id="int" required><option value="">Selecione</option><option>Violão</option><option>Teclado</option><option>Bateria</option><option>Canto</option><option>Guitarra</option><option>Flauta Doce</option></select></div>
-        </div>
+        <div><label for="int">Interesse</label><select id="int" required><option value="">Selecione</option><option>Violão</option><option>Teclado</option><option>Bateria</option><option>Canto</option><option>Guitarra</option><option>Flauta Doce</option></select></div>
         <div class="hp" aria-hidden="true"><input id="site" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn btn-cta" type="submit" id="enviar">Quero minha vaga ↗</button>
@@ -912,7 +909,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     const whats=$('whats').value.replace(/\D/g,'');
     if(whats.length<10||whats.length>13){show('Confira o WhatsApp: use o DDD e o número, por exemplo (11) 99999-9999.');$('whats').focus();return}
     const corpo={p_nome:$('nome').value.trim(),p_whatsapp:whats,p_email:$('email').value.trim()||null,p_para_si:true,
-      p_curso:$('int').value,p_nivel:$('nivel').value,p_armadilha:$('site').value||null};
+      p_curso:$('int').value,p_armadilha:$('site').value||null};
     btn.disabled=true;
     try{
       const r=await fetch(CRM_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:CRM_CHAVE},body:JSON.stringify(corpo)});
