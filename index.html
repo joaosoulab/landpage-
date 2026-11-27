@@ -207,6 +207,13 @@ input,select{width:100%;padding:14px 16px;border-radius:10px;background:#0b0b0b;
 input:focus,select:focus{border-color:var(--orange)}
 form .btn{justify-content:center;width:100%;margin-top:6px;padding:16px}
 .note{font-size:.72rem;color:#777;text-align:center}
+[hidden]{display:none!important}
+.opt{font-weight:500;color:#666}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{font-size:.85rem;color:#ffb48a;background:rgba(255,77,13,.1);border:1px solid rgba(255,77,13,.4);border-radius:10px;padding:10px 14px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--orange)}
+form .btn[disabled]{opacity:.7;cursor:wait}
+form{position:relative}
 .ok{display:none;padding:24px;border-radius:16px;background:#151515;border:1px solid var(--orange);text-align:center}
 
 /* FAQ */
@@ -545,20 +552,27 @@ body.pre #heroTitle{visibility:hidden}
       <p>Preencha o formulário e um especialista da Soulab vai montar com você o plano de aulas ideal para o seu objetivo.</p>
     </div>
     <div>
-      <form id="lead">
-        <div><label for="nome">Nome completo</label><input id="nome" required placeholder="Seu nome"></div>
+      <form id="lead" novalidate>
+        <div><label for="nome">Seu nome</label><input id="nome" name="nome" required maxlength="120" autocomplete="name" placeholder="Seu nome completo"></div>
         <div class="row">
-          <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="voce@email.com"></div>
-          <div><label for="whats">WhatsApp</label><input id="whats" type="tel" required placeholder="(11) 99999-9999"></div>
+          <div><label for="whats">WhatsApp com DDD</label><input id="whats" name="whats" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999"></div>
+          <div><label for="email">E-mail <span class="opt">(opcional)</span></label><input id="email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="voce@email.com"></div>
+        </div>
+        <div><label for="para">As aulas são para quem?</label><select id="para" name="para" required><option value="si">Para mim</option><option value="outro">Para outra pessoa</option></select></div>
+        <div class="row" id="alunoRow" hidden>
+          <div><label for="alunoNome">Nome do aluno</label><input id="alunoNome" name="alunoNome" maxlength="120" placeholder="Nome de quem vai estudar"></div>
+          <div><label for="alunoIdade">Idade do aluno</label><input id="alunoIdade" name="alunoIdade" type="number" min="1" max="120" inputmode="numeric" placeholder="Ex.: 9"></div>
         </div>
         <div class="row">
-          <div><label for="nivel">Seu nível</label><select id="nivel" required><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
-          <div><label for="int">Interesse</label><select id="int" required><option value="">Selecione</option><option>Violão</option><option>Teclado</option><option>Bateria</option><option>Canto</option><option>Guitarra</option><option>Flauta Doce</option></select></div>
+          <div><label for="nivel">Nível</label><select id="nivel" name="nivel" required><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div>
+          <div><label for="int">Curso de interesse</label><select id="int" name="curso" required><option value="">Selecione</option><option>Violão</option><option>Teclado</option><option>Bateria</option><option>Canto</option><option>Guitarra</option><option>Flauta Doce</option></select></div>
         </div>
-        <button class="btn btn-cta" type="submit">Quero minha vaga ↗</button>
-        <p class="note">Seus dados estão seguros. Não enviamos spam.</p>
+        <div class="hp" aria-hidden="true"><label for="site">Deixe em branco</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn btn-cta" type="submit" id="enviar">Quero minha vaga ↗</button>
+        <p class="note">Seus dados vão direto para a nossa equipe e são usados só para falar com você sobre as aulas.</p>
       </form>
-      <div class="ok" id="ok">🎧 Recebemos seus dados! Em breve nossa equipe entra em contato.</div>
+      <div class="ok" id="ok" tabindex="-1">🎧 Recebemos seus dados! Em breve a nossa equipe fala com você pelo WhatsApp.</div>
     </div>
   </div>
 </section>
@@ -892,7 +906,43 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // Form — conecte ao seu CRM/webhook aqui
-document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();e.target.style.display='none';document.getElementById('ok').style.display='block'});
+// ===== FORMULÁRIO → CRM SOULAB (aba Interessados) =====
+// A chave abaixo é a chave PÚBLICA do Supabase (feita para ficar no site). Ela só permite chamar a função
+// receber_interessado_do_site, que cadastra um interessado novo e não lê nem altera nada no CRM.
+(function(){
+  const CRM_URL='https://hchhnxixcgsgmgkmdhap.supabase.co/rest/v1/rpc/receber_interessado_do_site';
+  const CRM_CHAVE='sb_publishable_EyMgPWqlMH1-wQ8kgvmA0A_dAeEZdC_';
+  const f=document.getElementById('lead'),err=document.getElementById('err'),btn=document.getElementById('enviar'),ok=document.getElementById('ok');
+  const $=id=>document.getElementById(id);
+  const para=$('para'),alunoRow=$('alunoRow');
+  para.addEventListener('change',()=>{alunoRow.hidden=para.value!=='outro'});
+  // máscara simples do WhatsApp: (11) 99999-9999
+  $('whats').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(d.startsWith('55')&&d.length>11)d=d.slice(2);d=d.slice(0,11);
+    e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+  const show=(msg,campo)=>{err.textContent=msg;err.hidden=false;f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(campo){campo.setAttribute('aria-invalid','true');campo.focus()}};
+  const MSG={whatsapp_invalido:['Confira o WhatsApp: use o DDD e o número, por exemplo (11) 99999-9999.','whats'],nome_invalido:['Escreva o seu nome.','nome'],
+    email_invalido:['Confira o e-mail ou deixe em branco.','email'],idade_invalida:['Confira a idade do aluno.','alunoIdade'],
+    muitos_cadastros:['Recebemos muitos cadastros agora. Tente de novo em alguns minutos.',null]};
+  f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;
+    const nome=$('nome').value.trim(),whats=$('whats').value.replace(/\D/g,''),email=$('email').value.trim(),paraSi=para.value!=='outro';
+    if(!nome)return show('Escreva o seu nome.',$('nome'));
+    if(whats.length<10||whats.length>13)return show(MSG.whatsapp_invalido[0],$('whats'));
+    if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return show(MSG.email_invalido[0],$('email'));
+    if(!paraSi&&!$('alunoNome').value.trim())return show('Escreva o nome de quem vai estudar.',$('alunoNome'));
+    if(!$('nivel').value)return show('Escolha o nível.',$('nivel'));
+    if(!$('int').value)return show('Escolha o curso de interesse.',$('int'));
+    const idade=parseInt($('alunoIdade').value,10);
+    const corpo={p_nome:nome,p_whatsapp:whats,p_email:email||null,p_para_si:paraSi,p_aluno_nome:paraSi?null:$('alunoNome').value.trim(),
+      p_aluno_idade:!paraSi&&Number.isFinite(idade)?idade:null,p_curso:$('int').value,p_nivel:$('nivel').value,p_armadilha:$('site').value||null};
+    btn.disabled=true;const txt=btn.innerHTML;btn.textContent='Enviando…';
+    try{
+      const r=await fetch(CRM_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:CRM_CHAVE},body:JSON.stringify(corpo)});
+      if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(_){}const k=MSG[m];show(k?k[0]:'Não conseguimos enviar agora. Tente de novo em instantes.',k&&k[1]?$(k[1]):null);return}
+      f.style.display='none';ok.style.display='block';ok.focus&&ok.focus();
+    }catch(_){show('Não conseguimos enviar agora. Confira sua internet e tente de novo.',null)}
+    finally{btn.disabled=false;if(btn.textContent==='Enviando…')btn.innerHTML=txt}
+  });
+})();
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
