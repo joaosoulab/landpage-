@@ -674,9 +674,20 @@ const hw=document.getElementById('heroWave');
 const Sound=(()=>{
   let ctx=null,master=null,bus=null,enabled=true,noiseBuf=null;const cache={};
   const AC=window.AudioContext||window.webkitAudioContext;
-  const unlock=()=>{if(!AC)return false;
+  // <audio> silencioso em loop: no iPhone faz o som sair mesmo com a chave do silencioso ligada
+  let silentEl=null;
+  const silentSrc=()=>{const sr=8000,n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+    w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+    let bin='';const u=new Uint8Array(b);for(let i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);return 'data:audio/wav;base64,'+btoa(bin)};
+  // precisa ser chamado dentro de um toque/clique; devolve uma promessa que diz se o áudio ficou liberado
+  const unlock=()=>{if(!AC)return Promise.resolve(false);
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
     if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.8;const c=ctx.createDynamicsCompressor();master.connect(c);c.connect(ctx.destination)}
-    if(ctx.state==='suspended')ctx.resume();return true};
+    try{if(!silentEl){silentEl=new Audio(silentSrc());silentEl.loop=true;silentEl.setAttribute('playsinline','')}if(silentEl.paused){const pr=silentEl.play();pr&&pr.catch&&pr.catch(()=>{})}}catch(e){}
+    try{const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0)}catch(e){}
+    if(ctx.state==='running')return Promise.resolve(true);
+    let r;try{r=ctx.resume()}catch(e){}
+    return Promise.resolve(r).then(()=>ctx.state==='running',()=>false)};
   const ready=()=>ctx&&ctx.state==='running'&&enabled;
   const newBus=()=>{const t=ctx.currentTime;if(bus){const old=bus;old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.linearRampToValueAtTime(0,t+.12);setTimeout(()=>old.disconnect(),400)}
     bus=ctx.createGain();bus.connect(master);return bus};
@@ -733,21 +744,22 @@ const Sound=(()=>{
     document.querySelectorAll('.acc-item.playing').forEach(x=>x.classList.remove('playing'));item&&item.classList.add('playing');
     clearTimeout(timer);timer=setTimeout(()=>item&&item.classList.remove('playing'),DUR[key]*1000);return true};
   const stop=()=>{if(bus&&ctx){const t=ctx.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setValueAtTime(bus.gain.value,t);bus.gain.linearRampToValueAtTime(0,t+.15)}document.querySelectorAll('.acc-item.playing').forEach(x=>x.classList.remove('playing'));last=''};
-  return {get ctx(){return ctx},get master(){return master},unlock,ready,trigger,stop,get enabled(){return enabled},set enabled(v){enabled=v;if(!v)stop()},supported:!!AC};
+  return {get ctx(){return ctx},get master(){return master},get silent(){return silentEl},unlock,ready,trigger,stop,get enabled(){return enabled},set enabled(v){enabled=v;if(!v)stop()},supported:!!AC};
 })();
 (function(){
   const chip=document.getElementById('soundChip');
   const paint=()=>{const on=Sound.enabled&&Sound.ready();chip.classList.toggle('on',on);chip.setAttribute('aria-pressed',on);
     chip.textContent=!Sound.enabled?'🔇 Sons desligados':on?'🔊 Som ligado · passe o mouse nos cursos':'🔊 Ativar sons dos instrumentos'};
   if(!Sound.supported){chip.hidden=true;return}
-  chip.onclick=()=>{if(Sound.enabled&&Sound.ready()){Sound.enabled=false}else{Sound.enabled=true;Sound.unlock()}setTimeout(paint,80)};
+  chip.onclick=()=>{if(Sound.enabled&&Sound.ready()){Sound.enabled=false;paint()}else{Sound.enabled=true;Sound.unlock().then(paint)}};
   // qualquer primeiro toque/clique/tecla libera o áudio
-  const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#soundChip'))return;if(Sound.enabled)Sound.unlock();setTimeout(paint,120)};
-  ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,first,{passive:true}));
+  // no celular o áudio só é liberado quando o dedo sai da tela (touchend/click), não ao encostar
+  const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#soundChip'))return;if(Sound.enabled&&!Sound.ready())Sound.unlock().then(paint)};
+  ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,first,{passive:true}));
   document.querySelectorAll('.acc-item[data-sound]').forEach(item=>{
     const btn=item.querySelector('.acc-btn'),key=item.dataset.sound;
     btn.addEventListener('mouseenter',e=>{if(!Sound.trigger(key,item)&&Sound.enabled){chip.classList.remove('nudge');void chip.offsetWidth;chip.classList.add('nudge')}});
-    btn.addEventListener('click',()=>{Sound.unlock();setTimeout(()=>{Sound.trigger(key,item);paint()},40)});
+    btn.addEventListener('click',()=>{if(!Sound.enabled)return;Sound.unlock().then(ok=>{if(ok)Sound.trigger(key,item);paint()})});
   });
   paint();
 })();
@@ -766,7 +778,7 @@ window.BGM=(()=>{
     [40,[50,55,59,62,66],[67,71,74,76,79]],
     [38,[53,57,60,64,65],[69,72,74,77,76]],
     [36,[52,55,59,62,64],[67,71,72,76,79]]];
-  const setup=()=>{if(ctx)return true;if(!Sound.unlock())return false;ctx=Sound.ctx;
+  const setup=()=>{if(ctx)return true;if(!Sound.supported)return false;Sound.unlock();ctx=Sound.ctx;if(!ctx)return false;
     out=ctx.createGain();out.gain.value=0;out.connect(Sound.master);
     // tudo passa por um filtro "abafado" de lo-fi
     sum=ctx.createGain();const lofi=ctx.createBiquadFilter();lofi.type='lowpass';lofi.frequency.value=3800;lofi.Q.value=.6;
@@ -830,16 +842,21 @@ window.BGM=(()=>{
       nextBar+=BAR;bar++}};
   const fade=(v,sec)=>{const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(v,t+sec)};
   const LEVEL=.6;
-  const start=()=>{if(on||!setup())return;on=true;bar=0;nextBar=ctx.currentTime+.15;if(!crackle)crackle=vinyl();schedule();timer=setInterval(schedule,250);fade(LEVEL,2.5);paint()};
+  const start=()=>{if(on||!setup())return;Sound.unlock().then(ok=>{if(!ok||on||mutedByUser)return;on=true;bar=0;nextBar=ctx.currentTime+.15;if(!crackle)crackle=vinyl();clearInterval(timer);schedule();timer=setInterval(schedule,250);fade(LEVEL,2.5);paint()})};
   const stop=()=>{if(!on)return;on=false;fade(0,1);setTimeout(()=>{if(!on){clearInterval(timer);timer=null}},1100);paint()};
   const duck=sec=>{if(!on)return;const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(LEVEL*.25,t+.15);out.gain.setValueAtTime(LEVEL*.25,t+sec);out.gain.linearRampToValueAtTime(LEVEL,t+sec+1.5)};
   const btn=document.getElementById('music');
   const paint=()=>{btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on)};
   btn.onclick=()=>{if(on){stop();mutedByUser=true}else{mutedByUser=false;start()}try{localStorage.setItem('soulabMusic',mutedByUser?'off':'on')}catch(e){}};
   // começa no primeiro toque/clique/tecla (exigência dos navegadores), a menos que a pessoa tenha desligado
-  const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#music'))return;['pointerdown','keydown','touchstart'].forEach(n=>removeEventListener(n,first));
-    const hint=document.getElementById('iSound');if(hint)hint.remove();if(!mutedByUser)start()};
-  ['pointerdown','keydown','touchstart'].forEach(n=>addEventListener(n,first,{passive:true}));
+  // no celular só um toque completo (dedo saindo da tela) libera o áudio; seguimos ouvindo até conseguir
+  const EV=['pointerdown','touchend','click','keydown'];
+  const done=()=>EV.forEach(n=>removeEventListener(n,first));
+  const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#music'))return;
+    const hint=document.getElementById('iSound');if(hint)hint.remove();
+    if(mutedByUser||on){done();return}
+    Sound.unlock().then(ok=>{if(ok){done();start()}})};
+  EV.forEach(n=>addEventListener(n,first,{passive:true}));
   document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?fade(0,.4):fade(LEVEL,1.5)});
   if(!window.AudioContext&&!window.webkitAudioContext)btn.hidden=true;
   paint();
