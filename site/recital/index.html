@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recital SOULAB — Confirmação</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Confirme a presença no recital da SOULAB e informe os seus convidados.">
+<meta property="og:title" content="Recital SOULAB — confirme a sua presença">
+<meta property="og:description" content="Diga se vai participar e o nome dos seus convidados.">
+<meta property="og:image" content="https://soulab.com.br/assets/logo-soulab.png">
+<link rel="icon" href="../assets/logo-soulab.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Página única, celular primeiro: cabeçalho escuro com a marca + cartão branco com o passo atual */
+:root{
+  --orange:#ff4d0d; --orange-dark:#b83600; --ink:#111; --gray:#5f5f5f; --line:#e4e4e4; --soft:#f6f6f6; --bg:#0b0b0b; --ok:#12804a;
+  --font:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{position:relative;overflow:hidden;color:#fff;padding:max(28px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 86px max(20px,env(safe-area-inset-left,0px));
+  background:radial-gradient(70% 120% at 50% 0%,rgba(255,77,13,.4),rgba(255,77,13,.08) 45%,transparent 75%),#000}
+.top-in{max-width:560px;margin:0 auto;text-align:center}
+.wave{display:inline-flex;align-items:center;gap:6px;height:64px;margin-bottom:14px}
+.wave i{width:8px;border-radius:99px;background:#fff;animation:pulse 1.2s ease-in-out infinite alternate}
+.wave i.o{background:var(--orange);box-shadow:0 0 22px rgba(255,77,13,.75)}
+@keyframes pulse{from{transform:scaleY(.6)}to{transform:scaleY(1)}}
+.brand{font-size:.8rem;letter-spacing:.38em;margin-right:-.38em;font-weight:500}
+.brand b{font-weight:500;color:var(--orange)}
+.top h1{font-size:clamp(1.6rem,7vw,2.2rem);line-height:1.15;font-weight:700;margin:14px 0 10px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.meta span{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.recado{margin:14px auto 0;max-width:460px;color:#d4d4d4;font-size:.9rem}
+.prazo{margin-top:12px;font-size:.75rem;color:#ffb48a;font-weight:700;letter-spacing:.04em}
+main{position:relative;max-width:560px;margin:-60px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.card{background:#fff;border-radius:22px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.step-tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.2em;color:var(--orange-dark);margin-bottom:6px}
+.card h2{font-size:1.25rem;line-height:1.25;font-weight:700;margin-bottom:6px}
+.card p.sub{color:var(--gray);font-size:.9rem;margin-bottom:18px}
+label{display:block;font-size:.8rem;font-weight:700;margin:14px 0 6px}
+label small{font-weight:500;color:var(--gray)}
+input,textarea{width:100%;font:inherit;font-size:1rem;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);outline:none;transition:border-color .15s,background .15s}
+input:focus,textarea:focus{border-color:var(--orange);background:#fff}
+textarea{min-height:96px;resize:vertical}
+.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:16px 20px;border:0;border-radius:999px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;background:var(--orange);color:#000;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:700}
+.err{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff1eb;border:1px solid #ffc8b0;color:#8a2a00;font-size:.88rem}
+.who{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--soft);margin-bottom:6px}
+.who .av{width:42px;height:42px;border-radius:50%;background:var(--orange);color:#000;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.who b{display:block}
+.who small{color:var(--gray);font-size:.8rem}
+.who button{margin-left:auto;background:none;border:0;color:var(--orange-dark);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;padding:6px}
+.pick{display:grid;gap:10px;margin-top:8px}
+.pick button{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.choice button{padding:18px 10px;border-radius:16px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .15s,background .15s}
+.choice button span{font-size:1.6rem;line-height:1}
+.choice button[aria-pressed="true"].sim{border-color:var(--orange);background:#fff4ef}
+.choice button[aria-pressed="true"].nao{border-color:#111;background:var(--soft)}
+.guests{display:grid;gap:10px}
+.guest{display:flex;align-items:center;gap:10px}
+.guest em{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:.75rem;font-weight:800;color:var(--gray);flex-shrink:0}
+.note{font-size:.78rem;color:var(--gray);margin-top:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center}
+.done .big{font-size:3rem;line-height:1;margin-bottom:10px}
+.resumo{text-align:left;margin-top:16px;padding:16px;border-radius:14px;background:var(--soft);font-size:.92rem}
+.resumo li{margin-left:18px}
+.ok-badge{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:800;font-size:.8rem;margin-bottom:8px}
+footer{text-align:center;color:#8a8a8a;font-size:.75rem;margin-top:22px}
+footer a{color:#bdbdbd}
+[hidden]{display:none!important}
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gray);font-weight:600;padding:20px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 0.8s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="wave" aria-hidden="true"><i style="height:30%"></i><i style="height:52%"></i><i style="height:76%"></i><i class="o" style="height:100%"></i><i style="height:76%"></i><i style="height:52%"></i><i style="height:30%"></i></div>
+    <div class="brand">SOUL<b>AB</b></div>
+    <h1 id="titulo">Recital SOULAB</h1>
+    <div class="meta" id="meta"></div>
+    <p class="recado" id="recado" hidden></p>
+    <p class="prazo" id="prazo" hidden></p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-live="polite">
+    <!-- carregando -->
+    <div id="passoCarregando" class="loading"><span class="dot"></span> Carregando o recital…</div>
+
+    <!-- sem recital aberto -->
+    <div id="passoFechado" hidden>
+      <h2>As respostas estão fechadas</h2>
+      <p class="sub">No momento não há um recital aberto para confirmação. Em caso de dúvida, fale com a gente no WhatsApp.</p>
+      <a class="btn" href="https://wa.me/5511972464632" target="_blank" rel="noopener">Falar com a SOULAB</a>
+    </div>
+
+    <!-- passo 1: identificar o aluno -->
+    <form id="passoAluno" hidden novalidate>
+      <span class="step-tag">PASSO 1 DE 2</span>
+      <h2>Quem vai tocar no recital?</h2>
+      <p class="sub">Digite o primeiro nome do aluno e o WhatsApp do responsável cadastrado na SOULAB.</p>
+      <label for="nomeAluno">Primeiro nome do aluno</label>
+      <input id="nomeAluno" autocomplete="off" autocapitalize="words" maxlength="40" placeholder="Ex.: Ana" required>
+      <label for="whats">WhatsApp do responsável <small>(com DDD)</small></label>
+      <input id="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" required>
+      <p class="err" id="errAluno" role="alert" hidden></p>
+      <button class="btn" id="btnAluno" type="submit">Continuar →</button>
+    </form>
+
+    <!-- passo 1b: mais de um aluno com o mesmo nome na família -->
+    <div id="passoEscolher" hidden>
+      <span class="step-tag">PASSO 1 DE 2</span>
+      <h2>Qual aluno?</h2>
+      <p class="sub">Encontramos mais de um aluno com esse nome. Toque no certo.</p>
+      <div class="pick" id="listaAlunos"></div>
+    </div>
+
+    <!-- passo 2: resposta -->
+    <form id="passoResposta" hidden novalidate>
+      <span class="step-tag">PASSO 2 DE 2</span>
+      <div class="who"><div class="av" id="avAluno">A</div><div><b id="nomeEscolhido">Aluno</b><small id="jaRespondeu">Aluno SOULAB</small></div><button type="button" id="trocar">Trocar</button></div>
+      <label>Vai participar do recital?</label>
+      <div class="choice" role="group" aria-label="Vai participar do recital?">
+        <button type="button" class="sim" id="btnSim" aria-pressed="false"><span>🎶</span>Sim, vou!</button>
+        <button type="button" class="nao" id="btnNao" aria-pressed="false"><span>🙁</span>Não vou</button>
+      </div>
+      <div id="blocoConvidados" hidden>
+        <label>Convidados <small id="limiteTxt">(até 4 pessoas)</small></label>
+        <div class="guests" id="convidados"></div>
+        <p class="note">Escreva o nome completo de quem vai assistir. Deixe em branco se tiver menos convidados.</p>
+      </div>
+      <label for="obs">Observações <small>(opcional)</small></label>
+      <textarea id="obs" maxlength="500" placeholder="Algo que a gente precisa saber? Ex.: vamos chegar um pouco depois, alguém precisa de acessibilidade…"></textarea>
+      <div class="hp" aria-hidden="true"><input id="site" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="errResp" role="alert" hidden></p>
+      <button class="btn" id="btnEnviar" type="submit">Enviar resposta</button>
+    </form>
+
+    <!-- enviado -->
+    <div id="passoFeito" class="done" hidden>
+      <div class="big">🎉</div>
+      <span class="ok-badge">✔ Resposta enviada</span>
+      <h2 id="feitoTitulo">Obrigado!</h2>
+      <p class="sub" id="feitoTexto">A equipe da SOULAB já recebeu a sua resposta.</p>
+      <div class="resumo" id="resumo"></div>
+      <button class="btn" type="button" id="btnEditar">Mudar a resposta</button>
+      <button class="btn ghost" type="button" id="btnOutro">Responder por outro aluno</button>
+    </div>
+  </section>
+  <footer>SOULAB · Música • Arte • Experiência<br><a href="../privacidade.html">Política de Privacidade</a></footer>
+</main>
+
+<script>
+(function(){
+  // Chave PÚBLICA do Supabase (feita para ficar em páginas). Ela só permite chamar as funções do recital pelo link,
+  // que mostram o recital aberto, confirmam um aluno por nome + WhatsApp e gravam a resposta.
+  const API='https://hchhnxixcgsgmgkmdhap.supabase.co/rest/v1/rpc/';
+  const CHAVE='sb_publishable_EyMgPWqlMH1-wQ8kgvmA0A_dAeEZdC_';
+  const $=id=>document.getElementById(id);
+  const rpc=async(fn,body)=>{const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CHAVE},body:JSON.stringify(body||{})});
+    let data=null;try{data=await r.json()}catch(_){}
+    if(!r.ok){const e=new Error((data&&data.message)||'erro');e.code=(data&&data.message)||'erro';throw e}return data};
+  const PASSOS=['passoCarregando','passoFechado','passoAluno','passoEscolher','passoResposta','passoFeito'];
+  const mostrar=id=>{PASSOS.forEach(p=>$(p).hidden=p!==id);window.scrollTo({top:0,behavior:'smooth'})};
+  const MSG={whatsapp_invalido:'Confira o WhatsApp: use o DDD e o número, por exemplo (11) 99999-9999.',
+    nome_invalido:'Escreva o primeiro nome do aluno.',
+    nao_encontrado:'Não encontramos esse aluno com esse WhatsApp. Confira o primeiro nome e use o WhatsApp do responsável cadastrado na SOULAB. Se não der certo, fale com a gente.',
+    muitas_tentativas:'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
+    sem_recital:'As respostas para o recital estão fechadas.',recital_fechado:'As respostas para o recital já foram encerradas.',
+    sem_acesso:'Não conseguimos confirmar esse aluno. Volte e confira o nome e o WhatsApp.',
+    convidados_demais:'Você colocou mais convidados do que o permitido.',texto_longo:'A observação ficou muito longa.'};
+  const erro=(el,e)=>{el.textContent=MSG[e&&e.code]||'Não conseguimos enviar agora. Confira a internet e tente de novo.';el.hidden=false};
+
+  let REC=null,ALUNO=null,VAI=null,WHATS='';
+  const fmtData=(d,h)=>{const [y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);
+    let s=dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});s=s.charAt(0).toUpperCase()+s.slice(1);
+    if(h){const [hh,mm]=h.split(':');s+=' · '+Number(hh)+'h'+(mm!=='00'?mm:'')}return s};
+  const curta=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m};
+
+  // máscara do WhatsApp
+  $('whats').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(d.startsWith('55')&&d.length>11)d=d.slice(2);d=d.slice(0,11);
+    e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d});
+
+  // convidados
+  const montarConvidados=(lista)=>{const box=$('convidados');box.innerHTML='';const n=REC.max_convidados;
+    $('limiteTxt').textContent=n===1?'(até 1 pessoa)':`(até ${n} pessoas)`;
+    for(let i=0;i<n;i++){const row=document.createElement('div');row.className='guest';
+      row.innerHTML=`<em>${i+1}</em><input maxlength="80" autocomplete="off" autocapitalize="words" aria-label="Nome do convidado ${i+1}" placeholder="Nome do convidado ${i+1}">`;
+      row.querySelector('input').value=(lista&&lista[i])||'';box.appendChild(row)}};
+  const marcar=v=>{VAI=v;if(v!==null)$('errResp').hidden=true;$('btnSim').setAttribute('aria-pressed',v===true);$('btnNao').setAttribute('aria-pressed',v===false);$('blocoConvidados').hidden=v!==true};
+  $('btnSim').onclick=()=>marcar(true);$('btnNao').onclick=()=>marcar(false);
+
+  const abrirResposta=a=>{ALUNO=a;$('nomeEscolhido').textContent=a.nome;$('avAluno').textContent=a.nome.charAt(0).toUpperCase();
+    const r=a.resposta;$('jaRespondeu').textContent=r?'Você já respondeu. Pode mudar até o prazo.':'Aluno SOULAB';
+    montarConvidados(r?r.convidados:[]);$('obs').value=r&&r.observacao||'';marcar(r?r.vai:null);$('errResp').hidden=true;mostrar('passoResposta')};
+
+  $('trocar').onclick=()=>mostrar('passoAluno');
+
+  $('passoAluno').addEventListener('submit',async e=>{e.preventDefault();$('errAluno').hidden=true;
+    const nome=$('nomeAluno').value.trim();WHATS=$('whats').value.replace(/\D/g,'');
+    if(nome.length<2)return erro($('errAluno'),{code:'nome_invalido'});
+    if(WHATS.length<10||WHATS.length>13)return erro($('errAluno'),{code:'whatsapp_invalido'});
+    const b=$('btnAluno');b.disabled=true;b.textContent='Procurando…';
+    try{const d=await rpc('recital_encontrar_aluno',{p_primeiro_nome:nome,p_whatsapp:WHATS});const lista=d.alunos||[];
+      if(lista.length===1)abrirResposta(lista[0]);
+      else{const box=$('listaAlunos');box.innerHTML='';lista.forEach(a=>{const bt=document.createElement('button');bt.type='button';
+        bt.innerHTML=`<span class="av" style="width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center">${a.nome.charAt(0)}</span>${a.nome}`;
+        bt.onclick=()=>abrirResposta(a);box.appendChild(bt)});mostrar('passoEscolher')}
+    }catch(err){erro($('errAluno'),err)}finally{b.disabled=false;b.textContent='Continuar →'}});
+
+  $('passoResposta').addEventListener('submit',async e=>{e.preventDefault();$('errResp').hidden=true;
+    if(VAI===null){$('errResp').textContent='Escolha se vai participar: "Sim, vou!" ou "Não vou".';$('errResp').hidden=false;return}
+    const convidados=VAI?[...$('convidados').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean):[];
+    const obs=$('obs').value.trim();const b=$('btnEnviar');b.disabled=true;b.textContent='Enviando…';
+    try{await rpc('recital_responder_pelo_link',{p_recital:REC.id,p_aluno:ALUNO.aluno_id,p_whatsapp:WHATS,p_vai:VAI,p_convidados:convidados,p_observacao:obs||null,p_armadilha:$('site').value||null});
+      ALUNO.resposta={vai:VAI,convidados,observacao:obs||null};
+      $('feitoTitulo').textContent=VAI?`Até o recital, ${ALUNO.nome.split(' ')[0]}! 🎶`:'Resposta registrada';
+      $('feitoTexto').textContent=VAI?'A equipe da SOULAB já recebeu a sua confirmação.':'Que pena! A equipe da SOULAB já recebeu a sua resposta.';
+      let h=`<p><b>${ALUNO.nome}</b>: ${VAI?'vai participar':'não vai participar'}</p>`;
+      if(VAI)h+=convidados.length?`<p style="margin-top:8px"><b>Convidados:</b></p><ul>${convidados.map(c=>`<li>${c.replace(/[<>&]/g,'')}</li>`).join('')}</ul>`:'<p style="margin-top:8px">Sem convidados.</p>';
+      if(obs)h+=`<p style="margin-top:8px"><b>Observações:</b> ${obs.replace(/[<>&]/g,'')}</p>`;
+      $('resumo').innerHTML=h;mostrar('passoFeito');
+    }catch(err){erro($('errResp'),err);if(err.code==='recital_fechado')setTimeout(()=>mostrar('passoFechado'),2500)}
+    finally{b.disabled=false;b.textContent='Enviar resposta'}});
+
+  $('btnEditar').onclick=()=>abrirResposta(ALUNO);
+  $('btnOutro').onclick=()=>{$('nomeAluno').value='';mostrar('passoAluno');$('nomeAluno').focus()};
+
+  // começo: busca o recital aberto
+  (async()=>{try{REC=await rpc('recital_do_formulario');
+      if(!REC){mostrar('passoFechado');return}
+      $('titulo').textContent=REC.nome;document.title=REC.nome+' — Confirmação';
+      const meta=[fmtData(REC.data,REC.hora)];if(REC.local)meta.push('📍 '+REC.local);
+      $('meta').innerHTML=meta.map(t=>`<span>${t.replace(/[<>&]/g,'')}</span>`).join('');
+      if(REC.recado){$('recado').textContent=REC.recado;$('recado').hidden=false}
+      $('prazo').textContent='Responda até '+curta(REC.prazo);$('prazo').hidden=false;
+      mostrar('passoAluno');
+    }catch(_){$('passoCarregando').innerHTML='Não conseguimos carregar agora. Confira a internet e recarregue a página.'}})();
+})();
+</script>
+</body>
+</html>
