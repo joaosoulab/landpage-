@@ -5,10 +5,11 @@ Landing page da Soulab Digital — sua escola de música online. Endereço: http
 ## Onde está cada coisa
 - `site/index.html` — a página inteira (HTML, CSS e JS, sem dependências).
 - `site/assets/` — imagens (logo).
-- `wrangler.jsonc` — publicação no Cloudflare (Workers com arquivos estáticos). Só a pasta `site` vai para o ar.
+- `.github/workflows/pages.yml` — publica a pasta `site` no GitHub Pages a cada mudança na `main`.
+- `wrangler.jsonc` — configuração alternativa para o Cloudflare (não usada no momento).
 
 ## Publicação
-O Cloudflare publica automaticamente a cada mudança na branch `main` deste repositório (projeto `soulab-site`).
+O GitHub Pages publica automaticamente a cada mudança na branch `main` (Settings → Pages → Source: GitHub Actions; domínio soulab.com.br). O DNS e o e-mail ficam na Hostinger.
 
 ## Formulário → CRM
 O formulário (`#lead`) grava na aba Interessados do CRM SOULAB pela função `receber_interessado_do_site` do Supabase (projeto crm-soulab). A chave usada na página é a chave pública (publishable) do Supabase: ela só permite essa função.
