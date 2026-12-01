@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soulab Digital — Sua Escola de Música Online</title>
-<meta name="description" content="Soulab Digital: sua escola de música online. Aulas de violão, teclado, bateria, canto, guitarra e flauta doce. Música • Arte • Experiência.">
+<meta name="description" content="Soulab Digital: sua escola de música online. Aulas de violão, teclado, bateria, canto, guitarra, flauta doce e ukulele. Música • Arte • Experiência.">
 <link rel="canonical" href="https://soulab.com.br/">
 <meta property="og:url" content="https://soulab.com.br/">
 <meta property="og:title" content="Soulab Digital — Sua Escola de Música Online">
-<meta property="og:description" content="Aulas ao vivo de violão, teclado, bateria, canto, guitarra e flauta doce. Música • Arte • Experiência.">
+<meta property="og:description" content="Aulas ao vivo de violão, teclado, bateria, canto, guitarra, flauta doce e ukulele. Música • Arte • Experiência.">
 <meta property="og:image" content="https://soulab.com.br/assets/logo-soulab.png">
 <link rel="icon" href="assets/logo-soulab.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -324,6 +324,55 @@ body.pre #heroTitle{visibility:hidden}
 @keyframes blink{50%{opacity:.35}}
 @media (max-width:620px){.i-sound{left:16px;right:120px}}
 
+/* ===== INSTRUMENTOS VIRTUAIS ===== */
+.inst-wrap{grid-column:1/-1;display:grid;gap:8px}
+.inst{position:relative;border-radius:16px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inst-hint{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;color:var(--gray)}
+.inst-hint b{color:var(--orange);font-weight:700}
+.inst-hint.nudge{animation:nudge .6s ease 2;color:var(--orange)}
+/* cordas (violão, ukulele, guitarra) */
+.strings{height:clamp(170px,22vw,210px);display:flex;flex-direction:column;padding:10px 0 10px 44px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.strings::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(11% - 3px),var(--fret) calc(11% - 3px) 11%)}
+.strings::after{content:"";position:absolute;left:44px;top:0;bottom:0;width:6px;background:var(--nut);pointer-events:none}
+.str{position:relative;flex:1;display:flex;align-items:center}
+.str::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--th);margin-top:calc(var(--th) / -2);background:var(--sc);box-shadow:0 2px 3px rgba(0,0,0,.45);transform-origin:center}
+.str span{position:absolute;left:-34px;width:24px;height:24px;margin-top:-12px;top:50%;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:.62rem;font-weight:700;display:grid;place-items:center}
+.str.hit::before{animation:vib .45s ease-out;background:var(--orange);box-shadow:0 0 12px var(--orange)}
+.str.hit span{background:var(--orange)}
+@keyframes vib{0%{transform:translateY(0)}15%{transform:translateY(-3px)}30%{transform:translateY(3px)}45%{transform:translateY(-2px)}60%{transform:translateY(2px)}80%{transform:translateY(-1px)}100%{transform:none}}
+.violao{--fret:rgba(230,210,170,.55);--nut:#efe6d2;--sc:linear-gradient(#f1f1f1,#9a9a9a);background:linear-gradient(180deg,#4a2c16,#2b170a)}
+.ukulele{--fret:rgba(255,240,210,.6);--nut:#fff6e6;--sc:linear-gradient(#fffaf0,#d9cdb5);background:linear-gradient(180deg,#c58a4e,#8e5a2a)}
+.guitarra{--fret:rgba(200,200,200,.45);--nut:#ddd;--sc:linear-gradient(#ffffff,#8d8d8d);background:linear-gradient(180deg,#1b1b1b,#0a0a0a)}
+.guitarra .str:nth-child(3)::after,.guitarra .str:nth-child(4)::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--orange);left:calc(27% - 4px);top:100%;opacity:.8}
+/* teclado */
+.keys{height:clamp(150px,20vw,190px);display:flex;background:#111;padding:10px 10px 12px;gap:3px}
+.key{position:relative;flex:1;background:linear-gradient(#fff,#ececec);border-radius:0 0 6px 6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:.6rem;font-weight:700;color:#888;transition:background .1s}
+.key.blk{position:absolute;top:10px;height:58%;background:linear-gradient(#333,#0c0c0c);border-radius:0 0 4px 4px;z-index:2;padding:0}
+.key.hit{background:linear-gradient(#ffd7c4,#ff9e6e);color:#5a1d00}
+.key.blk.hit{background:linear-gradient(#ff7a2e,#c23a00)}
+/* bateria */
+.drums{min-height:clamp(200px,24vw,240px);background:radial-gradient(120% 120% at 50% 0%,#2a0d02,#0b0b0b 70%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,18px);padding:16px}
+.pad{width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:transform .08s,box-shadow .15s}
+.pad.pele{background:radial-gradient(circle at 40% 35%,#ffffff,#e4e0d8 60%,#bdb6aa);color:#5a5246;box-shadow:0 0 0 5px #2b2b2b,0 0 0 7px var(--orange)}
+.pad.metal{background:radial-gradient(circle at 40% 35%,#fff1b8,#d8a733 55%,#8a6512);color:#4a3405;box-shadow:0 0 0 3px #1a1a1a}
+.pad.bumbo{background:radial-gradient(circle,#1f1f1f 0 55%,#111 56%);color:#fff;box-shadow:0 0 0 6px #2b2b2b,0 0 0 8px var(--orange)}
+.pad.hit{transform:scale(.9);box-shadow:0 0 0 5px #2b2b2b,0 0 0 7px var(--orange),0 0 30px 6px rgba(255,77,13,.55)}
+/* canto */
+.voice{height:clamp(170px,22vw,210px);background:radial-gradient(120% 120% at 50% 100%,#2a0d02,#0b0b0b 70%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.2vw,12px);padding:16px 16px 14px}
+.vb{flex:1;max-width:56px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.14);color:#fff;font-size:.62rem;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;transition:background .15s}
+.vb.hit{background:linear-gradient(180deg,#ff7a2e,#c23a00);box-shadow:0 0 24px rgba(255,77,13,.6);animation:sing .5s ease-out}
+@keyframes sing{30%{transform:scaleY(1.06)}}
+/* flauta doce */
+.recorder{height:clamp(140px,17vw,170px);background:radial-gradient(120% 140% at 50% 50%,#2a0d02,#0b0b0b 70%);display:flex;align-items:center;padding:0 14px}
+.rec-body{position:relative;flex:1;height:64px;display:flex;align-items:center;gap:clamp(4px,1vw,10px);padding:0 14px 0 64px;border-radius:12px 34px 34px 12px;background:linear-gradient(180deg,#fffaf0,#e9dcc3 60%,#cdb991);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.rec-body::before{content:"";position:absolute;left:-6px;top:6px;bottom:6px;width:58px;border-radius:30px 8px 8px 30px;background:linear-gradient(180deg,#fff6e3,#d9c59c);box-shadow:inset -3px 0 0 rgba(0,0,0,.08)}
+.rec-body::after{content:"";position:absolute;left:30px;top:22px;width:16px;height:8px;border-radius:2px;background:#5a4630}
+.hole{position:relative;flex:1;height:64px;display:grid;place-items:center}
+.hole i{width:clamp(16px,2.4vw,22px);height:clamp(16px,2.4vw,22px);border-radius:50%;background:radial-gradient(circle,#2b2116 0 45%,#5a4630 70%);box-shadow:inset 0 2px 3px rgba(0,0,0,.6);transition:background .1s}
+.hole span{position:absolute;bottom:-26px;font-size:.6rem;font-weight:800;color:#fff;opacity:.8}
+.hole.hit i{background:radial-gradient(circle,#ff7a2e 0 55%,#c23a00);box-shadow:0 0 16px rgba(255,77,13,.8)}
+@media (max-width:620px){.strings{padding-left:38px}.strings::after{left:38px}.str span{left:-31px;width:22px;height:22px;margin-top:-11px}.pad{--k:.78}.rec-body{padding-left:52px}.rec-body::before{width:48px}.rec-body::after{left:24px}}
+
 @media (max-width:960px){
   .nav .wrap{grid-template-columns:1fr auto}
   .burger{grid-column:2}
@@ -438,6 +487,8 @@ body.pre #heroTitle{visibility:hidden}
         <div class="acc-body"><div><div class="acc-inner"><p>Técnica, escalas, riffs e solos para tocar com confiança os estilos que você mais gosta.</p><ul><li>Técnica</li><li>Escalas</li><li>Riffs</li><li>Solos</li></ul></div></div></div></div>
       <div class="acc-item" data-sound="flauta"><button class="acc-btn"><h3><small>06</small>Flauta Doce<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
         <div class="acc-body"><div><div class="acc-inner"><p>Respiração, dedilhado e leitura de partitura de um jeito leve e divertido. Uma ótima porta de entrada para a música.</p><ul><li>Iniciante</li><li>Respiração</li><li>Leitura de partitura</li></ul></div></div></div></div>
+      <div class="acc-item" data-sound="ukulele"><button class="acc-btn"><h3><small>07</small>Ukulele<span class="eqm" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3><span class="plus">+</span></button>
+        <div class="acc-body"><div><div class="acc-inner"><p>Pequeno, leve e alegre: acordes, batidas e dedilhados para tocar suas músicas favoritas em pouco tempo.</p><ul><li>Iniciante</li><li>Acordes</li><li>Batidas</li></ul></div></div></div></div>
     </div>
   </div>
 </section>
@@ -472,7 +523,7 @@ body.pre #heroTitle{visibility:hidden}
       <div class="n"><strong data-count="10">0</strong><span>Anos de música</span></div>
       <div class="n"><strong><span data-count="250">0</span><sup>+</sup></strong><span>Alunos</span></div>
       <div class="n"><strong data-count="100" data-suf="%">0</strong><span>Aulas ao vivo com professor</span></div>
-      <div class="n"><strong data-count="6">0</strong><span>Cursos de instrumento e canto</span></div>
+      <div class="n"><strong data-count="7">0</strong><span>Cursos de instrumento e canto</span></div>
     </div>
     <div class="ntext reveal">
       <h2>Os números da <em>Soulab</em><br>até aqui</h2>
@@ -515,6 +566,7 @@ body.pre #heroTitle{visibility:hidden}
       <div class="teacher"><div class="ph">🎤</div><b>Nome do professor</b><small>Canto</small><em>PROFESSOR SOULAB</em></div>
       <div class="teacher"><div class="ph">🎸</div><b>Nome do professor</b><small>Guitarra</small><em>PROFESSOR SOULAB</em></div>
       <div class="teacher"><div class="ph">🎶</div><b>Nome do professor</b><small>Flauta Doce</small><em>PROFESSOR SOULAB</em></div>
+      <div class="teacher"><div class="ph">🪕</div><b>Nome do professor</b><small>Ukulele</small><em>PROFESSOR SOULAB</em></div>
     </div>
   </div>
 </section>
@@ -544,7 +596,7 @@ body.pre #heroTitle{visibility:hidden}
           <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="voce@email.com"></div>
           <div><label for="whats">WhatsApp</label><input id="whats" type="tel" required placeholder="(11) 99999-9999"></div>
         </div>
-        <div><label for="int">Interesse</label><select id="int" required><option value="">Selecione</option><option>Violão</option><option>Teclado</option><option>Bateria</option><option>Canto</option><option>Guitarra</option><option>Flauta Doce</option></select></div>
+        <div><label for="int">Interesse</label><select id="int" required><option value="">Selecione</option><option>Violão</option><option>Teclado</option><option>Bateria</option><option>Canto</option><option>Guitarra</option><option>Flauta Doce</option><option>Ukulele</option></select></div>
         <div class="hp" aria-hidden="true"><input id="site" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn btn-cta" type="submit" id="enviar">Quero minha vaga ↗</button>
@@ -560,7 +612,7 @@ body.pre #heroTitle{visibility:hidden}
   <div class="wrap faq-grid">
     <div><span class="kicker">Perguntas frequentes</span><h2>O que perguntam<br>sobre a <em>Soulab</em></h2></div>
     <div>
-      <details open><summary>O que é a Soulab Digital?</summary><p>A Soulab Digital é a sua escola de música online. Oferecemos aulas de violão, teclado, bateria, canto, guitarra e flauta doce, com professores que acompanham a sua evolução de perto.</p></details>
+      <details open><summary>O que é a Soulab Digital?</summary><p>A Soulab Digital é a sua escola de música online. Oferecemos aulas de violão, teclado, bateria, canto, guitarra, flauta doce e ukulele, com professores que acompanham a sua evolução de perto.</p></details>
       <details><summary>Preciso já saber tocar?</summary><p>Não. Os cursos partem do zero e evoluem no seu ritmo. Se você já toca, montamos um plano a partir do seu nível.</p></details>
       <details><summary>O que eu preciso para as aulas?</summary><p>Seu instrumento e um celular, tablet ou computador com internet. Se ainda não tem instrumento, nossa equipe ajuda você a escolher o ideal.</p></details>
       <details><summary>As aulas são gravadas?</summary><p>Não. Todas as aulas são ao vivo e online, com o professor acompanhando você em tempo real, corrigindo a técnica e tirando dúvidas na hora.</p></details>
@@ -581,7 +633,7 @@ body.pre #heroTitle{visibility:hidden}
         </a>
         <p class="tag">MÚSICA <span style="color:var(--orange)">•</span> ARTE <span style="color:var(--orange)">•</span> EXPERIÊNCIA</p>
       </div>
-      <div><h5>CURSOS</h5><ul><li><a href="#cursos">Violão</a></li><li><a href="#cursos">Teclado</a></li><li><a href="#cursos">Bateria</a></li><li><a href="#cursos">Canto</a></li><li><a href="#cursos">Guitarra</a></li><li><a href="#cursos">Flauta Doce</a></li></ul></div>
+      <div><h5>CURSOS</h5><ul><li><a href="#cursos">Violão</a></li><li><a href="#cursos">Teclado</a></li><li><a href="#cursos">Bateria</a></li><li><a href="#cursos">Canto</a></li><li><a href="#cursos">Guitarra</a></li><li><a href="#cursos">Flauta Doce</a></li><li><a href="#cursos">Ukulele</a></li></ul></div>
       <div><h5>ESCOLA</h5><ul><li><a href="#metodo">Como funciona</a></li><li><a href="#professores">Professores</a></li><li><a href="#depoimentos">Alunos</a></li></ul></div>
       <div><h5>SUPORTE</h5><ul><li><a href="#matricula">Atendimento</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h5>PRIVACIDADE</h5><ul><li><a href="#">Política de Privacidade</a></li><li><a href="#">Termos de Uso</a></li></ul></div>
@@ -718,6 +770,8 @@ const Sound=(()=>{
     violao(o,t){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.connect(o);
       [43,47,50,55,59,67].forEach((m,i)=>play(string(hz(m),2.6,.996,true),t+i*.028,lp,.42));
       [43,47,50,55,59,67].reverse().forEach((m,i)=>play(string(hz(m),2.2,.996,true),t+.62+i*.022,lp,.3))},
+    ukulele(o,t){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;lp.connect(o);
+      [[0,[67,60,64,72]],[.32,[72,64,60,67]],[.5,[67,60,64,72]],[.82,[67,60,64,72]]].forEach(([dt,ch],k)=>ch.forEach((m,i)=>play(string(hz(m),k===3?1.6:.9,.993,true),t+dt+i*.018,lp,k===3?.45:.34)))},
     guitarra(o,t){const ws=ctx.createWaveShaper(),n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=Math.tanh(x*9)}ws.curve=c;
       const pre=ctx.createGain();pre.gain.value=1.6;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const post=ctx.createGain();post.gain.value=.22;
       pre.connect(ws);ws.connect(lp);lp.connect(post);post.connect(o);
@@ -749,14 +803,53 @@ const Sound=(()=>{
         const n=ctx.createBufferSource();n.buffer=noise();const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.5;bp.Q.value=1.2;const ng=ctx.createGain();ng.gain.setValueAtTime(.12,tt);ng.gain.exponentialRampToValueAtTime(.015,tt+.06);ng.gain.setValueAtTime(.015,tt+len-.05);ng.gain.exponentialRampToValueAtTime(.0001,tt+len+.05);n.connect(bp);bp.connect(ng);ng.connect(o);
         [os,o2,vib].forEach(x=>{x.start(tt);x.stop(tt+len+.1)});n.start(tt,Math.random());n.stop(tt+len+.1)})}
   };
-  const DUR={violao:2.6,guitarra:2.6,teclado:2.5,bateria:3.4,canto:2.6,flauta:1.9};
+  // ---------- notas avulsas dos instrumentos virtuais (uma nota por corda, tecla, peça ou furo) ----------
+  let ibus=null,dist=null,duckT=0;
+  const instBus=()=>{if(!ibus){ibus=ctx.createGain();ibus.gain.value=.9;ibus.connect(master)}return ibus};
+  const lowpass=f=>{const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=f;lp.connect(instBus());return lp};
+  const distIn=()=>{if(dist)return dist;const ws=ctx.createWaveShaper(),n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=Math.tanh(x*8)}ws.curve=c;
+    const pre=ctx.createGain();pre.gain.value=1.5;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3400;const post=ctx.createGain();post.gain.value=.24;
+    pre.connect(ws);ws.connect(lp);lp.connect(post);post.connect(instBus());return dist=pre};
+  const noiseHit=(t,type,freq,q,v,len,dest)=>{const s=ctx.createBufferSource();s.buffer=noise();const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=ctx.createGain();
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random());s.stop(t+len+.05)};
+  const toneHit=(t,f0,f1,v,len,dest,type='sine')=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len*.4);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(dest);o.start(t);o.stop(t+len+.05)};
+  const NOTE={
+    violao(m,t){play(string(hz(m),2.4,.996,true),t,lowpass(2600),.55)},
+    ukulele(m,t){play(string(hz(m),1.3,.993,true),t,lowpass(3600),.5)},
+    guitarra(m,t){play(string(hz(m),1.8,.9985,false),t,distIn(),.8)},
+    teclado(m,t){const g=ctx.createGain();g.connect(instBus());
+      [[1,'sine',.5],[2,'sine',.16],[3,'triangle',.05],[4.01,'sine',.03]].forEach(([mul,type,a])=>{const os=ctx.createOscillator(),og=ctx.createGain();os.type=type;os.frequency.value=hz(m)*mul;og.gain.value=a;os.connect(og);og.connect(g);os.start(t);os.stop(t+1.8)});
+      env(g,t,.005,.42,1.6)},
+    bateria(p,t){const d=instBus();
+      ({bumbo:()=>toneHit(t,140,42,1,.45,d),
+        caixa:()=>{noiseHit(t,'highpass',1500,.7,.5,.22,d);toneHit(t,210,170,.35,.12,d,'triangle')},
+        chimbal:()=>noiseHit(t,'highpass',7500,.7,.28,.06,d),
+        chimbalAberto:()=>noiseHit(t,'highpass',7000,.7,.25,.4,d),
+        tom1:()=>{toneHit(t,240,170,.75,.38,d);noiseHit(t,'bandpass',900,1,.08,.08,d)},
+        tom2:()=>{toneHit(t,180,125,.8,.45,d);noiseHit(t,'bandpass',700,1,.08,.08,d)},
+        surdo:()=>{toneHit(t,120,80,.9,.6,d);noiseHit(t,'bandpass',500,1,.08,.1,d)},
+        prato:()=>{noiseHit(t,'highpass',5000,.5,.32,1.8,d);noiseHit(t,'bandpass',9000,1.5,.12,1.2,d)}})[p]?.()},
+    canto(m,t){const f=hz(m),os=ctx.createOscillator();os.type='sawtooth';os.frequency.value=f;const vib=ctx.createOscillator(),vg=ctx.createGain();vib.frequency.value=5.5;
+      vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.012,t+.45);vib.connect(vg);vg.connect(os.frequency);
+      const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.42,t+.07);g.gain.setValueAtTime(.42,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);
+      const sum=ctx.createGain();[[800,9,1],[1150,10,.55],[2900,12,.22],[3300,14,.12]].forEach(([ff,q,a])=>{const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=ff;bp.Q.value=q;const ag=ctx.createGain();ag.gain.value=a*3;os.connect(bp);bp.connect(ag);ag.connect(sum)});
+      sum.connect(g);g.connect(instBus());os.start(t);vib.start(t);os.stop(t+1.1);vib.stop(t+1.1)},
+    flauta(m,t){const f=hz(m),len=.6,os=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();os.type='sine';o2.type='sine';os.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.08;
+      const vib=ctx.createOscillator(),vg=ctx.createGain();vib.frequency.value=5;vg.gain.value=f*.005;vib.connect(vg);vg.connect(os.frequency);os.connect(g);o2.connect(g2);g2.connect(g);
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.34,t+.04);g.gain.setValueAtTime(.34,t+len-.08);g.gain.exponentialRampToValueAtTime(.0001,t+len+.1);g.connect(instBus());
+      noiseHit(t,'bandpass',f*1.5,1.2,.1,.08,instBus());[os,o2,vib].forEach(x=>{x.start(t);x.stop(t+len+.15)})}
+  };
+  const hit=(kind,arg)=>{if(!ready()||!NOTE[kind])return false;NOTE[kind](arg,ctx.currentTime+.005);
+    const now=performance.now();if(window.BGM&&now-duckT>500){duckT=now;BGM.duck(1.5)}return true};
+  const DUR={ukulele:2.4,violao:2.6,guitarra:2.6,teclado:2.5,bateria:3.4,canto:2.6,flauta:1.9};
   let last='',lastAt=0,timer;
   const trigger=(key,item)=>{if(!ready()||!I[key])return false;const now=performance.now();if(key===last&&now-lastAt<900)return true;last=key;lastAt=now;
     const o=newBus();o.gain.value=1;I[key](o,ctx.currentTime+.02);window.BGM&&BGM.duck(DUR[key]);
     document.querySelectorAll('.acc-item.playing').forEach(x=>x.classList.remove('playing'));item&&item.classList.add('playing');
     clearTimeout(timer);timer=setTimeout(()=>item&&item.classList.remove('playing'),DUR[key]*1000);return true};
   const stop=()=>{if(bus&&ctx){const t=ctx.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setValueAtTime(bus.gain.value,t);bus.gain.linearRampToValueAtTime(0,t+.15)}document.querySelectorAll('.acc-item.playing').forEach(x=>x.classList.remove('playing'));last=''};
-  return {get ctx(){return ctx},get master(){return master},get silent(){return silentEl},unlock,ready,trigger,stop,get enabled(){return enabled},set enabled(v){enabled=v;if(!v)stop()},supported:!!AC};
+  return {get ctx(){return ctx},get master(){return master},get silent(){return silentEl},unlock,ready,trigger,hit,stop,get enabled(){return enabled},set enabled(v){enabled=v;if(!v)stop()},supported:!!AC};
 })();
 (function(){
   const chip=document.getElementById('soundChip');
@@ -875,6 +968,52 @@ window.BGM=(()=>{
   return {start,stop,duck,get on(){return on}};
 })();
 
+
+// ===== INSTRUMENTOS VIRTUAIS (um por curso): passe o mouse ou deslize o dedo =====
+(function(){
+  const NOMES=['DÓ','RÉ','MI','FÁ','SOL','LÁ','SI','DÓ'];
+  const h=(tag,cls,attrs={})=>{const e=document.createElement(tag);if(cls)e.className=cls;Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e};
+  const cordas=(cls,lista)=>{const el=h('div','inst strings '+cls,{role:'group','aria-label':'Cordas: passe o mouse ou deslize o dedo'});
+    lista.forEach(([nome,midi,th])=>{const s=h('div','str',{'data-n':midi});s.style.setProperty('--th',th+'px');const l=h('span');l.textContent=nome;s.appendChild(l);el.appendChild(s)});return el};
+  const BUILD={
+    violao:()=>cordas('violao',[['MI',64,1.4],['SI',59,1.7],['SOL',55,2.1],['RÉ',50,2.6],['LÁ',45,3.1],['MI',40,3.6]]),
+    guitarra:()=>cordas('guitarra',[['MI',64,1.2],['SI',59,1.5],['SOL',55,1.9],['RÉ',50,2.4],['LÁ',45,2.9],['MI',40,3.4]]),
+    ukulele:()=>cordas('ukulele',[['LÁ',69,1.8],['MI',64,2.2],['DÓ',60,2.6],['SOL',67,2]]),
+    teclado:()=>{const el=h('div','inst keys',{role:'group','aria-label':'Teclado: passe o mouse ou deslize o dedo'});
+      const brancas=[60,62,64,65,67,69,71,72,74,76,77,79],nomes=['DÓ','RÉ','MI','FÁ','SOL','LÁ','SI','DÓ','RÉ','MI','FÁ','SOL'];
+      brancas.forEach((m,i)=>{const k=h('div','key',{'data-n':m});k.textContent=nomes[i];el.appendChild(k)});
+      const n=brancas.length;brancas.forEach((m,i)=>{if([0,1,3,4,5].includes(i%7)&&i<n-1){const b=h('div','key blk',{'data-n':m+1});
+        b.style.left=`calc(10px + (100% - 20px) * ${(i+1)/n} - (100% - 20px) / ${n} * .3)`;b.style.width=`calc((100% - 20px) / ${n} * .6)`;el.appendChild(b)}});
+      return el},
+    bateria:()=>{const el=h('div','inst drums',{role:'group','aria-label':'Bateria: passe o mouse ou toque nas peças'});
+      [['prato','Prato','metal',96],['chimbal','Chimbal','metal',76],['tom1','Tom 1','pele',74],['tom2','Tom 2','pele',80],['caixa','Caixa','pele',84],['surdo','Surdo','pele',96],['bumbo','Bumbo','bumbo',112]]
+        .forEach(([id,nome,tipo,sz])=>{const p=h('div','pad '+tipo,{'data-n':id});p.style.setProperty('--s',`calc(${sz}px * var(--k,1))`);p.textContent=nome;el.appendChild(p)});return el},
+    canto:()=>{const el=h('div','inst voice',{role:'group','aria-label':'Canto: passe o mouse ou deslize o dedo pelas notas'});
+      [60,62,64,65,67,69,71,72].forEach((m,i)=>{const b=h('div','vb',{'data-n':m});b.style.height=(38+i*8.5)+'%';b.textContent=NOMES[i];el.appendChild(b)});return el},
+    flauta:()=>{const el=h('div','inst recorder',{role:'group','aria-label':'Flauta doce: passe o mouse ou deslize o dedo pelos furos'}),body=h('div','rec-body');
+      [72,74,76,77,79,81,83,84].forEach((m,i)=>{const o=h('div','hole',{'data-n':m});o.appendChild(h('i'));const l=h('span');l.textContent=NOMES[i];o.appendChild(l);body.appendChild(o)});el.appendChild(body);return el}
+  };
+  const DICA={violao:'as cordas',guitarra:'as cordas',ukulele:'as cordas',teclado:'as teclas',bateria:'as peças da bateria',canto:'as notas',flauta:'os furos da flauta'};
+  const chip=document.getElementById('soundChip');
+  document.querySelectorAll('.acc-item[data-sound]').forEach(item=>{
+    const kind=item.dataset.sound;if(!BUILD[kind])return;
+    const wrap=h('div','inst-wrap'),inst=BUILD[kind](),hint=h('p','inst-hint');
+    hint.innerHTML=`🎵 <span>Instrumento virtual: passe o mouse ou deslize o dedo sobre <b>${DICA[kind]}</b></span>`;
+    wrap.appendChild(inst);wrap.appendChild(hint);item.querySelector('.acc-inner').appendChild(wrap);
+    let last=null;
+    const fire=el=>{const arg=kind==='bateria'?el.dataset.n:+el.dataset.n;
+      if(!Sound.hit(kind,arg)){if(Sound.enabled){hint.classList.remove('nudge');void hint.offsetWidth;hint.classList.add('nudge');
+        hint.querySelector('span').innerHTML='Toque ou clique uma vez no instrumento para ligar o som'}return}
+      el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('hit'),450)};
+    const at=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&inst.contains(el)?el.closest('[data-n]'):null};
+    inst.addEventListener('pointermove',e=>{const el=at(e.clientX,e.clientY);if(el&&el!==last){last=el;fire(el)}else if(!el)last=null});
+    inst.addEventListener('pointerdown',e=>{const el=at(e.clientX,e.clientY);
+      if(!Sound.ready()&&Sound.enabled){Sound.unlock().then(ok=>{if(ok){hint.querySelector('span').innerHTML=`Instrumento virtual: passe o mouse ou deslize o dedo sobre <b>${DICA[kind]}</b>`;if(el){last=el;fire(el)}}});return}
+      if(el){last=el;fire(el)}});
+    inst.addEventListener('pointerup',()=>{if(!Sound.ready()&&Sound.enabled)Sound.unlock()});
+    inst.addEventListener('pointerleave',()=>{last=null});
+  });
+})();
 
 // Accordion
 document.querySelectorAll('.acc-btn').forEach(btn=>btn.onclick=()=>{const it=btn.parentElement,open=it.classList.contains('open');document.querySelectorAll('.acc-item').forEach(x=>x.classList.remove('open'));if(!open)it.classList.add('open')});
