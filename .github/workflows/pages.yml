@@ -1,4 +1,6 @@
 # Publica a pasta "site" no GitHub Pages (soulab.com.br) sempre que a main muda.
+# Duas etapas separadas: primeiro envia os arquivos, depois publica. Assim a publicação
+# só começa quando o envio já terminou e o GitHub já enxerga os arquivos.
 name: Publicar site
 
 on:
@@ -13,19 +15,24 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  publicar:
+  enviar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  publicar:
+    needs: enviar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
