@@ -199,7 +199,7 @@ section{padding:110px 0}
 .hint{text-align:center;color:#aaa;font-size:.75rem;margin-top:16px}
 
 /* FORM */
-.form-sec{background:#0b0b0b;color:#fff;position:relative;overflow:hidden}
+.form-sec{border-top:1px solid #1f1f1f;background:#0b0b0b;color:#fff;position:relative;overflow:hidden}
 .form-sec::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-250px;background:radial-gradient(circle,rgba(255,77,13,.35),transparent 65%)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
 .form-grid .kicker{color:#aaa;border-color:#333}
@@ -373,6 +373,21 @@ body.pre #heroTitle{visibility:hidden}
 .hole.hit i{background:radial-gradient(circle,#ff7a2e 0 55%,#c23a00);box-shadow:0 0 16px rgba(255,77,13,.8)}
 @media (max-width:620px){.strings{padding-left:38px}.strings::after{left:38px}.str span{left:-31px;width:22px;height:22px;margin-top:-11px}.pad{--k:.78}.rec-body{padding-left:52px}.rec-body::before{width:48px}.rec-body::after{left:24px}}
 
+/* ===== SEÇÕES PRETAS (alternam com as brancas: o preto da marca ao longo da página) ===== */
+section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff;
+  background:radial-gradient(55% 70% at var(--gx,100%) var(--gy,0%),rgba(255,77,13,.16),transparent 70%),#000}
+.dark-sec h2,.dark-sec h3{color:#fff}
+.dark-sec .plist li{color:#6f6f6f}
+.dark-sec .plist li.on,.dark-sec .plist li:hover{color:#fff}
+.dark-sec .genre{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dark-sec .step{background:#111;border-color:#262626;color:#fff}
+.dark-sec .step b{background:#fff;color:#000}
+.dark-sec .step:hover b{background:var(--orange);color:#fff}
+.dark-sec .test{background:#111;border-color:#262626;box-shadow:none}
+.dark-sec .test p{color:#a6a6a6}
+.dark-sec .hint{color:#666}
+.dark-sec .btn-line{color:#fff!important}
+
 @media (max-width:960px){
   .nav .wrap{grid-template-columns:1fr auto}
   .burger{grid-column:2}
@@ -494,7 +509,7 @@ body.pre #heroTitle{visibility:hidden}
 </section>
 
 <!-- PROFILES -->
-<section style="padding-top:20px">
+<section class="dark-sec" style="--gx:0%;--gy:100%">
   <div class="wrap profiles">
     <div class="reveal">
       <span class="kicker">Para quem é</span>
@@ -517,7 +532,7 @@ body.pre #heroTitle{visibility:hidden}
 </section>
 
 <!-- NUMBERS (substitua pelos números reais) -->
-<section style="padding-top:40px">
+<section>
   <div class="wrap numbers">
     <div class="ngrid reveal">
       <div class="n"><strong data-count="10">0</strong><span>Anos de música</span></div>
@@ -533,7 +548,7 @@ body.pre #heroTitle{visibility:hidden}
 </section>
 
 <!-- STEPS -->
-<section id="metodo" class="steps-sec">
+<section id="metodo" class="steps-sec dark-sec" style="--gx:50%;--gy:0%">
   <div class="wrap center">
     <h2 class="reveal">Dê o próximo passo<br>na sua <em>música</em></h2>
     <div class="steps" style="text-align:left">
@@ -553,7 +568,7 @@ body.pre #heroTitle{visibility:hidden}
 </div></div>
 
 <!-- TEACHERS (substitua por fotos e nomes reais) -->
-<section id="professores" style="padding-top:20px">
+<section id="professores">
   <div class="wrap">
     <div class="courses-head">
       <div><span class="kicker">Quem ensina na Soulab</span><h2>Professores apaixonados por <em>ensinar</em></h2></div>
@@ -572,7 +587,7 @@ body.pre #heroTitle{visibility:hidden}
 </section>
 
 <!-- TESTIMONIALS (substitua por depoimentos reais) -->
-<section id="depoimentos" style="padding-top:40px">
+<section id="depoimentos" class="dark-sec" style="--gx:100%;--gy:100%">
   <div class="wrap center" style="margin-bottom:40px">
     <span class="kicker">Depoimentos</span>
     <h2>O que dizem sobre a <em>Soulab?</em></h2>
