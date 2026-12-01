@@ -82,12 +82,12 @@ section{padding:110px 0}
 .hero{min-height:100vh;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 56px;
   background:radial-gradient(55% 55% at 50% 36%,rgba(255,77,13,.42) 0%,rgba(255,77,13,.12) 45%,transparent 75%),radial-gradient(130% 100% at 50% 0%,#2b0c00 0%,#0d0300 55%,#000 100%)}
 .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px);pointer-events:none}
-.hero-logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
-.hero-logo .wave{--g:clamp(10px,1.6vw,18px);--w:clamp(14px,2vw,24px);height:clamp(150px,24vw,280px)}
+.hero-logo{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px);width:100%;padding:0 0 clamp(20px,4vh,44px)}
+.hero-logo .wave{--g:clamp(10px,1.6vw,18px);--w:clamp(14px,2vw,24px);height:clamp(110px,min(24vw,27vh),280px)}
 .hero-logo .wave i{animation:pulse 1.3s ease-in-out infinite alternate;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .hero-logo .wave i.o{background:var(--orange);box-shadow:0 0 40px rgba(255,77,13,.75),0 10px 40px rgba(0,0,0,.25)}
 @keyframes pulse{from{transform:scaleY(.75)}to{transform:scaleY(1)}}
-.hero-logo .word{font-size:clamp(2.4rem,7vw,5.6rem);font-weight:400;letter-spacing:.32em;margin-right:-.32em}
+.hero-logo .word{font-size:clamp(2rem,min(7vw,8.5vh),5.6rem);font-weight:400;letter-spacing:.32em;margin-right:-.32em}
 .hero-logo .word b{font-weight:400;color:var(--orange)}
 .hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
 .proof{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;margin-bottom:14px}
@@ -277,7 +277,7 @@ footer .foot a:hover{color:var(--orange);text-decoration:none}
 body.intro-on{overflow:hidden}
 .nav,.hero-bottom > *,.hero-logo{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 body.pre .nav{opacity:0;transform:translateY(-30px)}
-body.pre .hero-logo{opacity:0;transform:translate(-50%,-50%) scale(.85)}
+body.pre .hero-logo{opacity:0;transform:scale(.85)}
 body.pre .hero-bottom > *{opacity:0;transform:translateY(30px)}
 body.pre #heroTitle{visibility:hidden}
 .hero-bottom > *:nth-child(2){transition-delay:.15s}
@@ -388,6 +388,11 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
 .dark-sec .hint{color:#666}
 .dark-sec .btn-line{color:#fff!important}
 
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.step-top b{margin-bottom:0!important}
+.step .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--orange);background:rgba(255,77,13,.12);border:1px solid rgba(255,77,13,.28);transition:transform .25s,background .25s,color .25s}
+.step:hover .ic{transform:rotate(-6deg) scale(1.06);background:var(--orange);color:#fff}
+.step .se{color:var(--orange);font-weight:800;letter-spacing:.02em;white-space:nowrap}
 @media (max-width:960px){
   .nav .wrap{grid-template-columns:1fr auto}
   .burger{grid-column:2}
@@ -406,7 +411,6 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
 @media (max-width:620px){
   .wrap{padding:0 16px}
   section{padding:80px 0}
-  .hero-logo{top:34%}
   .hero{padding-bottom:104px}
   .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px}
   .steps,.row{grid-template-columns:1fr}
@@ -447,7 +451,6 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
       <a href="#cursos">CURSOS</a>
       <a href="#metodo">COMO FUNCIONA</a>
       <a href="#professores">PROFESSORES</a>
-      <a href="#depoimentos">ALUNOS</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a href="#matricula" class="btn btn-cta">Quero estudar <span class="arr">↗</span></a>
@@ -465,7 +468,7 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
   </div>
   <div class="wrap hero-bottom">
     <div>
-      <div class="proof"><div class="avatars"><span></span><span></span><span></span></div>+ de 250 alunos</div>
+      <div class="proof"><div class="avatars"><span></span><span></span><span></span></div>+ de 150 alunos</div>
       <h1 id="heroTitle">Música, arte e experiência para você <em>aprender a tocar</em></h1>
     </div>
     <div class="hero-right">
@@ -535,8 +538,8 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
 <section>
   <div class="wrap numbers">
     <div class="ngrid reveal">
-      <div class="n"><strong data-count="10">0</strong><span>Anos de música</span></div>
-      <div class="n"><strong><span data-count="250">0</span><sup>+</sup></strong><span>Alunos</span></div>
+      <div class="n"><strong data-count="7">0</strong><span>Anos de música</span></div>
+      <div class="n"><strong><span data-count="150">0</span><sup>+</sup></strong><span>Alunos</span></div>
       <div class="n"><strong data-count="100" data-suf="%">0</strong><span>Aulas ao vivo com professor</span></div>
       <div class="n"><strong data-count="7">0</strong><span>Cursos de instrumento e canto</span></div>
     </div>
@@ -552,10 +555,10 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
   <div class="wrap center">
     <h2 class="reveal">Dê o próximo passo<br>na sua <em>música</em></h2>
     <div class="steps" style="text-align:left">
-      <div class="step reveal"><b>01</b><p>Clique em qualquer botão laranja da página</p></div>
-      <div class="step reveal"><b>02</b><p>Preencha o formulário com seu nível e interesse</p></div>
-      <div class="step reveal"><b>03</b><p>Converse com um especialista da Soulab</p></div>
-      <div class="step reveal"><b>04</b><p>Comece com uma aula experimental gratuita</p></div>
+      <div class="step reveal"><div class="step-top"><b>01</b><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="m5.1 8-2.9-.8"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></svg></span></div><p>Clique em qualquer botão laranja da página</p></div>
+      <div class="step reveal"><div class="step-top"><b>02</b><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span></div><p>Preencha o formulário com seu nome e curso de interesse</p></div>
+      <div class="step reveal"><div class="step-top"><b>03</b><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg></span></div><p>Converse com um especialista da Soulab</p></div>
+      <div class="step reveal"><div class="step-top"><b>04</b><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span></div><p>Comece com uma <span class="se">SOUL EXPERIENCE</span> gratuita</p></div>
     </div>
     <a href="#matricula" class="btn btn-cta">Quero estudar <span class="arr">↗</span></a>
   </div>
@@ -587,7 +590,8 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
 </section>
 
 <!-- TESTIMONIALS (substitua por depoimentos reais) -->
-<section id="depoimentos" class="dark-sec" style="--gx:100%;--gy:100%">
+<!-- Depoimentos escondidos até chegarem depoimentos reais de alunos (tirar o "hidden" para mostrar) -->
+<section id="depoimentos" hidden class="dark-sec" style="--gx:100%;--gy:100%">
   <div class="wrap center" style="margin-bottom:40px">
     <span class="kicker">Depoimentos</span>
     <h2>O que dizem sobre a <em>Soulab?</em></h2>
@@ -649,20 +653,20 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
         <p class="tag">MÚSICA <span style="color:var(--orange)">•</span> ARTE <span style="color:var(--orange)">•</span> EXPERIÊNCIA</p>
       </div>
       <div><h5>CURSOS</h5><ul><li><a href="#cursos">Violão</a></li><li><a href="#cursos">Teclado</a></li><li><a href="#cursos">Bateria</a></li><li><a href="#cursos">Canto</a></li><li><a href="#cursos">Guitarra</a></li><li><a href="#cursos">Flauta Doce</a></li><li><a href="#cursos">Ukulele</a></li></ul></div>
-      <div><h5>ESCOLA</h5><ul><li><a href="#metodo">Como funciona</a></li><li><a href="#professores">Professores</a></li><li><a href="#depoimentos">Alunos</a></li></ul></div>
+      <div><h5>ESCOLA</h5><ul><li><a href="#metodo">Como funciona</a></li><li><a href="#professores">Professores</a></li></ul></div>
       <div><h5>SUPORTE</h5><ul><li><a href="#matricula">Atendimento</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h5>PRIVACIDADE</h5><ul><li><a href="#">Política de Privacidade</a></li><li><a href="#">Termos de Uso</a></li></ul></div>
+      <div><h5>PRIVACIDADE</h5><ul><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="termos.html">Termos de Uso</a></li></ul></div>
     </div>
     <div class="copy">
       <span>© <span id="y"></span> Soulab Digital. Todos os direitos reservados.</span>
-      <div class="social"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a></div>
+      <div class="social"><a href="https://www.instagram.com/soulab_edu/" target="_blank" rel="noopener">Instagram @soulab_edu</a></div>
     </div>
   </div>
 </footer>
 
 <button class="music" id="music" type="button" aria-pressed="false" aria-label="Ligar ou desligar a música lo-fi"><span class="record" aria-hidden="true"><span class="disc"><span class="vinyl"></span></span><span class="sleeve"><span class="wave"><i style="height:5px"></i><i style="height:9px"></i><i style="height:13px"></i><i class="o" style="height:18px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:5px"></i></span><span class="sw">SOUL<b>AB</b></span></span></span><span class="lbl">LIGAR</span></button>
 
-<a class="fab" href="#matricula" aria-label="Fale conosco">
+<a class="fab" href="https://wa.me/5511972464632?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Soulab%20Digital%20e%20quero%20saber%20mais%20sobre%20as%20aulas." target="_blank" rel="noopener" aria-label="Falar com a Soulab no WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
 </a>
 
