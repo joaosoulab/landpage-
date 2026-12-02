@@ -476,7 +476,7 @@ footer{background:var(--brown-3);color:var(--cream);padding:80px 0 60px}
     <div class="ship" id="shipTxt"></div>
     <div class="bar"><i id="shipBar"></i></div>
     <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
-    <button class="btn btn-dark" id="checkout">Finalizar pelo WhatsApp <span class="arr">↗</span></button>
+    <a class="btn btn-dark" id="checkout" target="_blank" rel="noopener">Finalizar pelo WhatsApp <span class="arr">↗</span></a>
     <p class="small" style="text-align:center">Você confirma pagamento e entrega com a nossa equipe.</p>
   </footer>
 </aside>
@@ -600,8 +600,8 @@ $('#mAdd').onclick=()=>{
 };
 
 // Sacola (guardada no navegador)
-let cart = JSON.parse(localStorage.getItem('gratia-cart')||'[]');
-function save(){localStorage.setItem('gratia-cart',JSON.stringify(cart)); renderCart();}
+let cart = []; try{cart = JSON.parse(localStorage.getItem('gratia-cart')||'[]');}catch(e){}
+function save(){try{localStorage.setItem('gratia-cart',JSON.stringify(cart));}catch(e){} renderCart();}
 function addToCart(id,color,size,qty){
   const k=`${id}|${color}|${size}`; const it=cart.find(i=>i.k===k);
   if(it) it.qty+=qty; else cart.push({k,id,color,size,qty});
@@ -623,18 +623,19 @@ function renderCart(){
   const falta = FRETE_GRATIS-total;
   $('#shipTxt').innerHTML = falta>0 ? `Faltam <b>${money(falta)}</b> para frete grátis` : '<b>Você ganhou frete grátis!</b>';
   $('#shipBar').style.width = Math.min(100,total/FRETE_GRATIS*100)+'%';
+  checkoutLink();
 }
 $('#items').addEventListener('click',e=>{
   const q=e.target.closest('[data-q]'), r=e.target.closest('[data-rm]');
   if(q){const i=cart[+q.dataset.q]; i.qty+= +q.dataset.d; if(i.qty<1) cart.splice(+q.dataset.q,1); save();}
   if(r){cart.splice(+r.dataset.rm,1); save();}
 });
-$('#checkout').onclick=()=>{
+function checkoutLink(){
   const lines = cart.map(i=>{const p=PRODUCTS.find(p=>p.id===i.id); return `• ${i.qty}x ${p.name} (${FITS[p.fit]}, ${COLORS[i.color].n}, tam. ${i.size}) — ${money(p.price*i.qty)}`;});
   const total = cart.reduce((a,i)=>a+i.qty*PRODUCTS.find(p=>p.id===i.id).price,0);
   const msg = `Olá, Gratia! ✝\nQuero fazer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${money(total)}`;
-  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,'_blank');
-};
+  $('#checkout').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+}
 $('#footWhats').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Gratia! Tenho uma dúvida.')}`;
 renderCart();
 
