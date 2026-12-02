@@ -148,6 +148,17 @@ body.no3d .fig3d,body.no3d .spin,body.no3d .room canvas{display:none}
 .cur.turn .t3{transform:scale(1);opacity:1}
 .cur.turn .dot{transform:scale(0)}
 
+/* Fotos reais: peça e giro 360° por sequência de fotos */
+.tee.foto img{width:100%;height:auto;display:block}
+.th .tee.foto{display:grid;place-items:center}
+.pv{position:fixed;left:50%;bottom:0;height:var(--MH);aspect-ratio:3/4;transform:translateX(-50%);z-index:51;pointer-events:none;opacity:0;transition:opacity .3s}
+body.photo .pv,.pv.busy{opacity:1}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%}
+.pv .pgrid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.22) 5px 6px);mix-blend-mode:screen;clip-path:inset(0 0 100% 0)}
+.pv .pscan{position:absolute;left:-14%;right:-14%;top:0;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#fff 18%,#fff 82%,transparent);box-shadow:0 0 18px 4px rgba(255,255,255,.75),0 0 60px 10px rgba(190,225,255,.45)}
+.pv .pscan::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(var(--MH)*.12);background:linear-gradient(to top,rgba(220,238,255,.32),transparent)}
+body.photo .fig3d,body.photo .model{opacity:0;transition:opacity .3s}
+
 /* Celular */
 @media (max-width:767px){
   .tabs{top:2.6vh;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
@@ -234,6 +245,7 @@ body.no3d .fig3d,body.no3d .spin,body.no3d .room canvas{display:none}
   <div class="scan" id="scan"></div>
 </div>
 
+<div class="pv" id="pv"><canvas id="pvA"></canvas><canvas id="pvB"></canvas><div class="pgrid" id="pgrid"></div><div class="pscan" id="pscan"></div></div>
 <canvas class="fig3d" id="fig3d" aria-label="Modelo 3D vestindo a camiseta escolhida"></canvas>
 
 <div class="spin glass" id="spin">
@@ -309,7 +321,7 @@ const arc=$('#arc'), cards=[];
 for(let i=0;i<TOT;i++){
   const it=PRODUCTS[i%N], el=document.createElement('div');
   el.className='card glass'; el.dataset.i=i;
-  el.innerHTML=`<div class="g">${tee(it.colors[0],it.art)}</div><div class="nm">${it.name}</div><div class="pr">${money(it.price)}</div><div class="sheen"></div>`;
+  el.innerHTML=`<div class="g">${pic(it,it.colors[0],'../')}</div><div class="nm">${it.name}</div><div class="pr">${money(it.price)}</div><div class="sheen"></div>`;
   if(!RM) el.addEventListener('pointerenter',()=>el.querySelector('.sheen').animate([{transform:'translateX(-120%)'},{transform:'translateX(120%)'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'}));
   arc.appendChild(el); cards.push({el,seed:i*1.7});
 }
@@ -349,9 +361,59 @@ function tryOn2D(k){
   a1.finished.then(()=>{mCur.innerHTML=mNext.innerHTML;mCur.className=mNext.className;run.forEach(a=>a.cancel());run=[];}).catch(()=>{});
 }
 
+// ---------- Giro 360° com fotos reais ----------
+const PV={
+  imgs:{},a:$('#pvA'),b:$('#pvB'),frames:[],idx:0,idxT:0,auto:false,drag:false,r0:0,key:'',dirty:true,
+  f(k){return fotosDe(PRODUCTS[k],sel[k].color);},
+  has(k){const f=this.f(k);return !!(f&&f.giro);},
+  load(k){const key=k+'|'+sel[k].color;if(this.imgs[key])return this.imgs[key];
+    return this.imgs[key]=Promise.all(giroUrls(this.f(k),'../').map(u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u;}))).then(a=>{a=a.filter(Boolean);a.box=this.trim(a);return a;});},
+  // recorte comum a todas as fotos (tira as sobras transparentes sem a pessoa "pular" de tamanho)
+  trim(imgs){let x0=1e9,y0=1e9,x1=0,y1=0;
+    for(const im of imgs){const w=Math.min(400,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;
+      const g=c.getContext('2d');g.drawImage(im,0,0,w,h);let d;try{d=g.getImageData(0,0,w,h).data;}catch(e){return null;}
+      let bx0=w,by0=h,bx1=0,by1=0;for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>16){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y;}
+      if(bx1<=bx0)continue;const s=im.width/w;x0=Math.min(x0,bx0*s);y0=Math.min(y0,by0*s);x1=Math.max(x1,(bx1+2)*s);y1=Math.max(y1,(by1+2)*s);}
+    if(x1<=x0)return null;const iw=imgs[0].width,ih=imgs[0].height;
+    if(x0<2&&y0<2&&x1>iw-2&&y1>ih-2)return null; // foto sem transparência: usa inteira
+    return{x:x0,y:y0,w:x1-x0,h:Math.min(ih,y1)-y0};},
+  size(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h;}},
+  draw(c,frames,idx){this.size(c);const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);const n=frames.length;if(!n)return;
+    const fi=Math.floor(idx),f=idx-fi,i=mod(fi,n);
+    const B=frames.box;
+    const put=(im,al)=>{const sx=B?B.x:0,sy=B?B.y:0,sw=B?B.w:im.width,sh=B?B.h:im.height;
+      const s=Math.min(c.width/sw,c.height/sh),w=sw*s,h=sh*s;g.globalAlpha=al;g.drawImage(im,sx,sy,sw,sh,(c.width-w)/2,c.height-h,w,h);};
+    put(frames[i],1);if(n<16&&f>.01)put(frames[mod(i+1,n)],f);g.globalAlpha=1;},
+  async show(k){const frames=await this.load(k);if(!frames.length){document.body.classList.remove('photo');if(mode3d===true)window.G3D.show(k,sel[k].color);else tryOn2D(k);return;}
+    const nx=this.b;this.frames=frames;this.idx=this.idxT=0;this.draw(nx,frames,0);
+    const pv=$('#pv');pv.classList.add('busy');
+    if(RM){this.swap();document.body.classList.add('photo');return;}
+    const E='cubic-bezier(.65,0,.35,1)';nx.style.zIndex=2;this.a.style.zIndex=1;
+    const a1=nx.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:950,easing:E,fill:'forwards'});
+    $('#pgrid').animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)',offset:.5},{clipPath:'inset(100% 0 0 0)'}],{duration:1092,easing:E});
+    $('#pscan').animate([{top:'0%',transform:'scaleX(.2)',opacity:0},{top:'6%',transform:'scaleX(1)',opacity:1,offset:.08},{top:'94%',transform:'scaleX(1)',opacity:1,offset:.92},{top:'100%',transform:'scaleX(.2)',opacity:0}],{duration:950,easing:E});
+    a1.finished.then(()=>{document.body.classList.add('photo');a1.cancel();this.swap();}).catch(()=>{});},
+  swap(){const t=this.a;this.a=this.b;this.b=t;this.a.style.zIndex=1;this.b.style.zIndex=0;this.b.getContext('2d').clearRect(0,0,this.b.width,this.b.height);this.dirty=true;$('#pv').classList.remove('busy');},
+  step(dt){if(!document.body.classList.contains('photo'))return;const n=this.frames.length;if(!n)return;
+    if(this.auto&&!RM)this.idxT+=dt*n/6;
+    const prev=this.idx;this.idx=RM?this.idxT:this.idx+(this.idxT-this.idx)*k60(this.drag?.35:.14,dt);
+    if(this.dirty||Math.abs(this.idx-prev)>.002){this.dirty=false;this.draw(this.a,this.frames,this.idx);}},
+  hit(x,y){const mh=parseFloat(getComputedStyle($('#pv')).height);return y>innerHeight-mh&&Math.abs(x-innerWidth/2)<mh*.34;},
+  rotStart(){this.drag=true;this.r0=this.idxT=this.idx;if(this.auto){this.auto=false;spinUI('');}},
+  rotMove(dx){this.idxT=this.r0-dx/(innerWidth*.5)*this.frames.length;},
+  rotEnd(v){this.drag=false;this.idxT-=v*260/(innerWidth*.5)*this.frames.length;},
+  view(v){const n=this.frames.length;if(v==='auto'){this.auto=!this.auto;spinUI(this.auto?'auto':'');return;}
+    this.auto=false;const off=v==='back'?n/2:0;this.idxT=Math.round((this.idx-off)/n)*n+off;spinUI(v);}
+};
+const photoOn=()=>document.body.classList.contains('photo');
+const ROT=()=>photoOn()?PV:window.G3D;
+addEventListener('resize',()=>PV.dirty=true);
+
 // Ponte com o modelo 3D (módulo abaixo). Sem WebGL, usa o modelo 2D.
 let mode3d=null,pendingK=null;
 function tryOn(k){
+  if(PV.has(k)){PV.show(k);return;}
+  if(document.body.classList.contains('photo'))document.body.classList.remove('photo');
   if(mode3d===true)window.G3D.show(k,sel[k].color);
   else if(mode3d===false)tryOn2D(k);
   else pendingK=k;
@@ -379,7 +441,7 @@ function updateBuy(k){
   roll($('#bName'),it.name);
   roll($('#bPrice'),`${money(it.price)} · ${FITS[it.fit]}`);
   roll($('#bColor'),'Cor · '+COLORS[s.color].n);
-  $('#th').innerHTML=tee(s.color,it.art);
+  $('#th').innerHTML=pic(it,s.color,'../');
   if(!RM&&cur!==k)$('#th').firstElementChild.animate([{transform:'translateY(70%) scale(.8)'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
   $('#sizes').innerHTML=SIZES[it.fit].map(z=>`<button class="${z===s.size?'on':''}" data-z="${z}">${z}</button>`).join('');
   $('#dots').innerHTML=it.colors.map(ck=>`<button class="${ck===s.color?'on':''}" data-c="${ck}" style="background:${COLORS[ck].c}" aria-label="${COLORS[ck].n}"></button>`).join('');
@@ -396,8 +458,8 @@ $('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||sel[cur].color===b.dataset.c)return;
   sel[cur].color=b.dataset.c;$('#dots').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   roll($('#bColor'),'Cor · '+COLORS[b.dataset.c].n);
-  $('#th').innerHTML=tee(b.dataset.c,PRODUCTS[cur].art);
-  cards.forEach((c,i)=>{if(i%N===cur)c.el.querySelector('.g').innerHTML=tee(b.dataset.c,PRODUCTS[cur].art);});
+  $('#th').innerHTML=pic(PRODUCTS[cur],b.dataset.c,'../');
+  cards.forEach((c,i)=>{if(i%N===cur)c.el.querySelector('.g').innerHTML=pic(PRODUCTS[cur],b.dataset.c,'../');});
   link();tryOn(cur);});
 
 // ---------- Abas ----------
@@ -417,18 +479,18 @@ const stage=$('#stage');
 let x0=0,p0=0,moved=0,lastX=0,lastT=0,vel=0,downCard=null;
 let rotating=false;
 stage.addEventListener('pointerdown',e=>{
-  if(mode3d&&!e.target.closest('.card')&&window.G3D.hit(e.clientX,e.clientY)){
-    rotating=true;x0=lastX=e.clientX;lastT=performance.now();vel=0;window.G3D.rotStart();
+  if((photoOn()||mode3d)&&!e.target.closest('.card')&&ROT().hit(e.clientX,e.clientY)){
+    rotating=true;x0=lastX=e.clientX;lastT=performance.now();vel=0;ROT().rotStart();
     stage.setPointerCapture(e.pointerId);curEl.classList.add('down');return;}
   dragging=true;x0=lastX=e.clientX;lastT=performance.now();p0=pos;moved=0;vel=0;
   downCard=e.target.closest('.card');stage.setPointerCapture(e.pointerId);curEl.classList.add('down');});
 stage.addEventListener('pointermove',e=>{
-  if(rotating){const now=performance.now(),dt=Math.max(1,now-lastT);vel=vel*.6+((e.clientX-lastX)/dt)*.4;lastX=e.clientX;lastT=now;window.G3D.rotMove(e.clientX-x0);return;}
+  if(rotating){const now=performance.now(),dt=Math.max(1,now-lastT);vel=vel*.6+((e.clientX-lastX)/dt)*.4;lastX=e.clientX;lastT=now;ROT().rotMove(e.clientX-x0);return;}
   if(!dragging)return;const dx=e.clientX-x0;moved=Math.max(moved,Math.abs(dx));
   pos=p0-dx/XS[1];const now=performance.now(),dt=Math.max(1,now-lastT);
   vel=vel*.6+((e.clientX-lastX)/dt)*.4;lastX=e.clientX;lastT=now;});
 const endDrag=e=>{
-  if(rotating){rotating=false;curEl.classList.remove('down');window.G3D.rotEnd(performance.now()-lastT>80?0:vel);return;}
+  if(rotating){rotating=false;curEl.classList.remove('down');ROT().rotEnd(performance.now()-lastT>80?0:vel);return;}
   if(!dragging)return;dragging=false;curEl.classList.remove('down');
   if(moved<6){ if(downCard){const i=+downCard.dataset.i;const u=mod(i-pos+N,TOT)-N;target=Math.round(pos+u);} else target=Math.round(pos);}
   else{const fl=performance.now()-lastT>80?0:vel;target=Math.round(pos-fl*3.2);}};
@@ -444,13 +506,13 @@ const curEl=$('#cur');let cx=W/2,cy=H/2,tx=cx,ty=cy;
 addEventListener('pointermove',e=>{if(!curEl.classList.contains('seen')){curEl.classList.add('seen');cx=e.clientX;cy=e.clientY;}tx=e.clientX;ty=e.clientY;px=e.clientX/W-.5;py=e.clientY/H-.5;
   const t=e.target;curEl.classList.toggle('try',!!t.closest('.card')&&!dragging);
   curEl.classList.toggle('btn',!!t.closest('button,a')&&!t.closest('.card'));
-  const turn=!dragging&&(rotating||(mode3d&&(t===stage||t===arc)&&window.G3D.hit(e.clientX,e.clientY)));
+  const turn=!dragging&&(rotating||((photoOn()||mode3d)&&(t===stage||t===arc)&&ROT().hit(e.clientX,e.clientY)));
   curEl.classList.toggle('turn',turn);
   curEl.classList.toggle('drag',!turn&&(dragging||(t===stage||t===arc)));});
 // Frente / Costas / 360°
-$('#spin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.G3D)return;
-  window.G3D.view(b.dataset.v);});
-window.spinUI=v=>document.querySelectorAll('#spin button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+$('#spin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ROT())return;
+  ROT().view(b.dataset.v);});
+const spinUI=window.spinUI=v=>document.querySelectorAll('#spin button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
 addEventListener('pointerdown',()=>curEl.classList.add('down'));addEventListener('pointerup',()=>curEl.classList.remove('down'));
 
 // ---------- Quadro a quadro ----------
@@ -481,6 +543,7 @@ function frame(ts){
     el.style.filter=bl?`blur(${bl.toFixed(2)}px)`:'none';
     el.style.transform=`translate(${x}px,${y}px) perspective(1300px) translateZ(${z}px) rotateY(${ry}deg) rotateX(${-sy*6}deg) scale(${s*(.6+.4*ie)})`;
   }
+  PV.step(dt);
   room.style.transform=`translate3d(${-sx*22}px,${-sy*14}px,0) scale(${1.08-.03*ie})`;
   ghost.style.transform=`translate(calc(-50% - ${sx*40}px),${-sy*16}px)`;
   letters.forEach((l,i)=>l.style.transform=`translateY(${(1-ie)*(60+30*i)}px)`);

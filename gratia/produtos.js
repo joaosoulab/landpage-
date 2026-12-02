@@ -52,3 +52,25 @@ function tee(colorKey, art){
     <path d="M64 108v-10M236 108v-10" stroke="rgba(0,0,0,.08)" stroke-width="2"/></svg>
     <div class="print">${art}</div></div>`;
 }
+
+// ===== FOTOS REAIS (opcional, por camiseta e por cor) =====
+// Quando uma camiseta tem fotos numa cor, a loja e o provador usam as fotos em vez do desenho/3D.
+//   peca: foto da camiseta sozinha (PNG com fundo transparente, de preferência)
+//   giro: sequência de fotos da pessoa vestindo a camiseta, girando no lugar (01, 02, 03...),
+//         numa pasta, com a quantidade de fotos. 4 fotos já funcionam; 24 a 36 ficam bem suaves.
+// Exemplo (dentro do produto, ao lado de colors):
+//   fotos:{ marrom:{ peca:'fotos/gratia-plena/marrom/peca.png',
+//                    giro:{pasta:'fotos/gratia-plena/marrom/giro', qtd:24, ext:'png'} } }
+function fotosDe(p, ck){ return (p.fotos && p.fotos[ck]) || null; }
+function giroUrls(f, base=''){
+  if(!f || !f.giro) return [];
+  if(Array.isArray(f.giro)) return f.giro.map(u=>base+u);
+  const {pasta, qtd, ext='png'} = f.giro;
+  return Array.from({length:qtd}, (_,i)=>`${base}${pasta}/${String(i+1).padStart(2,'0')}.${ext}`);
+}
+// Foto da peça, se houver; senão, o desenho da camiseta
+function pic(p, ck, base=''){
+  const f = fotosDe(p, ck);
+  if(f && f.peca) return `<div class="tee foto"><img src="${base}${f.peca}" alt="${p.name}" loading="lazy" draggable="false"></div>`;
+  return tee(ck, p.art);
+}

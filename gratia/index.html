@@ -244,6 +244,7 @@ footer{background:var(--brown-3);color:var(--cream);padding:80px 0 60px}
 body.intro-on{overflow:hidden}
 body.intro-on .big-mark *,body.intro-on .hero-bottom{animation-play-state:paused!important}
 .i-skip{position:absolute;right:24px;bottom:24px;z-index:2;background:rgba(31,20,20,.35);backdrop-filter:blur(6px);border:1px solid rgba(238,238,238,.25);color:#eeeeee;font-size:.7rem;font-weight:700;letter-spacing:.2em;padding:10px 16px;border-radius:999px;cursor:pointer}
+.tee.foto img{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
 [hidden]{display:none!important}
 
 @media (max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.feats,.steps{grid-template-columns:1fr 1fr}}
@@ -581,7 +582,7 @@ function renderGrid(f='todas'){
   const list = PRODUCTS.filter(p=>f==='todas'||p.fit===f);
   $('#grid').innerHTML = list.map(p=>`
     <article class="card reveal in" data-id="${p.id}" tabindex="0" aria-label="${p.name}">
-      <div class="pic">${p.tag?`<span class="tag">${p.tag}</span>`:''}${tee(p.colors[0],p.art)}</div>
+      <div class="pic">${p.tag?`<span class="tag">${p.tag}</span>`:''}${pic(p,p.colors[0])}</div>
       <div class="info">
         <h3>${p.name}</h3><small>${FITS[p.fit]}</small>
         <div class="row"><span class="price">${money(p.price)}</span>
@@ -617,7 +618,7 @@ function openProduct(id){
   open('#modal');
 }
 function updModal(){
-  $('#mPic').innerHTML = tee(sel.color,cur.art);
+  $('#mPic').innerHTML = pic(cur,sel.color);
   $('#mColorName').textContent = COLORS[sel.color].n;
   document.querySelectorAll('#mColors .cl').forEach(b=>b.classList.toggle('on',b.dataset.c===sel.color));
   document.querySelectorAll('#mSizes .sz').forEach(b=>b.classList.toggle('on',b.dataset.s===sel.size));
@@ -647,7 +648,7 @@ function renderCart(){
   $('#cartCount').textContent = n;
   $('#cartFoot').hidden = !cart.length;
   $('#items').innerHTML = cart.length ? cart.map((i,x)=>{const p=PRODUCTS.find(p=>p.id===i.id); return `
-    <div class="item"><div class="mini">${tee(i.color,p.art)}</div>
+    <div class="item"><div class="mini">${pic(p,i.color)}</div>
       <div><b>${p.name}</b><small>${FITS[p.fit]} · ${COLORS[i.color].n} · ${i.size}</small><br><button class="rm" data-rm="${x}">Remover</button></div>
       <div style="text-align:right"><div class="price" style="margin-bottom:6px">${money(p.price*i.qty)}</div>
         <div class="qty"><button data-q="${x}" data-d="-1" aria-label="Menos">−</button><span>${i.qty}</span><button data-q="${x}" data-d="1" aria-label="Mais">+</button></div></div>
