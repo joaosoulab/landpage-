@@ -362,6 +362,7 @@ body.intro-on .big-mark *,body.intro-on .hero-bottom{animation-play-state:paused
     <nav class="pill" id="menu">
       <a href="#">INÍCIO</a>
       <a href="#colecao">COLEÇÃO</a>
+      <a href="provador/index.html">PROVADOR</a>
       <a href="#sobre">A MARCA</a>
       <a href="#comprar">COMO COMPRAR</a>
       <a href="#faq">FAQ</a>
@@ -415,6 +416,7 @@ body.intro-on .big-mark *,body.intro-on .hero-bottom{animation-play-state:paused
           <p>Cada estampa nasce de uma oração, de um santo ou de um versículo. Escolha a sua, o tamanho e a cor.</p>
         </div>
         <div class="filters" id="filters">
+          <a class="chip" href="provador/index.html" style="background:var(--brown);color:var(--cream);border-color:var(--brown)">Provador virtual ↗</a>
           <button class="chip on" data-f="todas">Todas</button>
           <button class="chip" data-f="classica">Clássica</button>
           <button class="chip" data-f="oversized">Oversized</button>
@@ -546,6 +548,7 @@ body.intro-on .big-mark *,body.intro-on .hero-bottom{animation-play-state:paused
     <div class="opt"><label>Tamanho</label><div class="chips" id="mSizes"></div></div>
     <div class="opt"><label>Quantidade</label><div class="qty"><button id="mMinus" aria-label="Menos">−</button><span id="mQty">1</span><button id="mPlus" aria-label="Mais">+</button></div></div>
     <button class="btn btn-dark" id="mAdd">Adicionar à sacola <span class="arr">+</span></button>
+    <a class="btn btn-line" id="mTry" href="provador/index.html" style="justify-content:center;padding:14px">Provar no provador virtual ↗</a>
     <p class="small">Frete grátis acima de R$ 299 · Primeira troca grátis</p>
   </div>
 </div>
@@ -565,61 +568,9 @@ body.intro-on .big-mark *,body.intro-on .hero-bottom{animation-play-state:paused
 
 <div class="toast" id="toast"></div>
 
+<script src="produtos.js"></script>
 <script>
-// ===== CONFIGURAÇÃO =====
-// Troque pelo número do WhatsApp da Gratia (DDI + DDD + número, só dígitos)
-const WHATS = '5500000000000';
-const FRETE_GRATIS = 299;
-
-const COLORS = {
-  marrom:{n:'Marrom Gratia',c:'#322020',p:'#eeeeee'},
-  off:{n:'Off-white',c:'#efede8',p:'#322020'},
-  preto:{n:'Preto',c:'#171212',p:'#eeeeee'},
-  areia:{n:'Areia',c:'#d8c9b2',p:'#322020'},
-  verde:{n:'Verde oliva',c:'#4b4f37',p:'#eeeeee'}
-};
-const FITS = {classica:'Clássica',oversized:'Oversized',feminina:'Feminina'};
-
-// Estampas: HTML do texto que vai no peito da camiseta
-const PRODUCTS = [
-  {id:'gratia-plena',name:'Gratia Plena',fit:'classica',price:119.9,colors:['marrom','off','preto'],tag:'Mais vendida',
-    art:'<span class="p-big" style="--fs:30cqw">Gratia</span><span class="p-big p-it" style="--fs:30cqw">plena</span><span class="p-sm">Lc 1,28</span>',
-    desc:'"Ave, cheia de graça." A saudação do anjo a Maria, em latim, com a tipografia da marca.'},
-  {id:'totus-tuus',name:'Totus Tuus',fit:'oversized',price:139.9,colors:['off','marrom','areia'],tag:'Novo',
-    art:'<span class="p-big" style="--fs:34cqw">Totus</span><span class="p-big" style="--fs:34cqw">Tuus</span><span class="p-sm">S. João Paulo II</span>',
-    desc:'"Todo teu, Maria." O lema de São João Paulo II em uma oversized de caimento amplo.'},
-  {id:'fiat',name:'Fiat',fit:'classica',price:119.9,colors:['areia','marrom','off'],
-    art:'<span class="p-big" style="--fs:52cqw">Fiat</span><span class="p-sm">faça-se em mim</span>',
-    desc:'O "sim" de Maria em uma única palavra. Minimalista e cheia de sentido.'},
-  {id:'sursum-corda',name:'Sursum Corda',fit:'feminina',price:114.9,colors:['off','areia','marrom'],
-    art:'<span class="p-big p-it" style="--fs:28cqw">Sursum</span><span class="p-big" style="--fs:30cqw">Corda</span><span class="p-sm">corações ao alto</span>',
-    desc:'"Corações ao alto." O convite do Prefácio da Missa, em modelagem feminina baby look.'},
-  {id:'ora-et-labora',name:'Ora et Labora',fit:'oversized',price:139.9,colors:['preto','marrom','verde'],
-    art:'<span class="p-big" style="--fs:28cqw">Ora</span><span class="p-big p-it" style="--fs:20cqw">et</span><span class="p-big" style="--fs:28cqw">Labora</span>',
-    desc:'O lema beneditino que une oração e trabalho. Para a rotina de quem santifica o dia.'},
-  {id:'pax-et-bonum',name:'Pax et Bonum',fit:'classica',price:119.9,colors:['verde','off','areia'],
-    art:'<span class="p-cross">✝</span><span class="p-big" style="--fs:24cqw">Pax et</span><span class="p-big" style="--fs:24cqw">Bonum</span>',
-    desc:'A saudação franciscana: paz e bem. Uma camiseta para levar serenidade por onde passar.'},
-  {id:'amdg',name:'A.M.D.G.',fit:'oversized',price:139.9,colors:['marrom','preto','off'],tag:'Edição MMXXVI',
-    art:'<span class="p-big" style="--fs:26cqw">A.M.</span><span class="p-big" style="--fs:26cqw">D.G.</span><span class="p-sm">ad maiorem Dei gloriam</span>',
-    desc:'Para a maior glória de Deus. O lema de Santo Inácio de Loyola em edição de lançamento.'},
-  {id:'utere-gratia',name:'Utere Gratia',fit:'feminina',price:114.9,colors:['marrom','areia','off'],
-    art:'<span class="p-sm" style="margin:0 0 4cqw">UTERE</span><span class="p-big" style="--fs:36cqw">Gra</span><span class="p-big" style="--fs:36cqw;padding-left:14cqw">tia</span>',
-    desc:'A assinatura da marca no peito. Use a graça, todos os dias.'}
-];
-const SIZES = {classica:['P','M','G','GG','XG'],oversized:['P','M','G','GG'],feminina:['P','M','G','GG']};
-
 const $ = s => document.querySelector(s);
-const money = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-
-function tee(colorKey, art){
-  const c = COLORS[colorKey];
-  return `<div class="tee" style="--pc:${c.p}">
-    <svg viewBox="0 0 300 320" aria-hidden="true"><path d="M104 18c12 16 28 24 46 24s34-8 46-24l62 26 40 70-46 24-16-30v202H64V108l-16 30L2 114l40-70z" fill="${c.c}" stroke="rgba(0,0,0,.12)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M104 18c12 16 28 24 46 24s34-8 46-24" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="6" stroke-linecap="round"/>
-    <path d="M64 108v-10M236 108v-10" stroke="rgba(0,0,0,.08)" stroke-width="2"/></svg>
-    <div class="print">${art}</div></div>`;
-}
 
 // Faixa de frases
 const PHRASES = ['Utere <em>gratia</em>','Ave <em>Maria</em>','Totus <em>tuus</em>','Pax et <em>bonum</em>','Sursum <em>corda</em>','Ora et <em>labora</em>','Fiat <em>voluntas tua</em>'];
@@ -641,10 +592,10 @@ function renderGrid(f='todas'){
 }
 renderGrid();
 function setFilter(f){
-  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));
+  document.querySelectorAll('#filters button.chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));
   renderGrid(f);
 }
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setFilter(b.dataset.f);});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button.chip'); if(b) setFilter(b.dataset.f);});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.go)));
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id);});
 $('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id);}});
@@ -658,6 +609,7 @@ function openProduct(id){
   $('#mFit').textContent = FITS[cur.fit];
   $('#mRef').textContent = 'Ref. GRT-'+cur.id.toUpperCase();
   $('#mDesc').textContent = cur.desc;
+  $('#mTry').href = 'provador/index.html#'+cur.id;
   $('#mPrice').innerHTML = `<span class="price">${money(cur.price)}</span> <span class="small">ou 3x de ${money(cur.price/3)} · ${money(cur.price*.95)} no Pix</span>`;
   $('#mColors').innerHTML = cur.colors.map(k=>`<button class="cl" data-c="${k}" style="background:${COLORS[k].c}" aria-label="${COLORS[k].n}"></button>`).join('');
   $('#mSizes').innerHTML = SIZES[cur.fit].map(s=>`<button class="sz" data-s="${s}">${s}</button>`).join('');
