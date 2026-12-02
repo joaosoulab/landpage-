@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratia — Camisetas Católicas · Utere Gratia</title>
+<meta name="description" content="Gratia: camisetas católicas com tipografia forte e frases da tradição da Igreja. Algodão premium, envio para todo o Brasil. Utere Gratia — use a graça.">
+<meta property="og:title" content="Gratia — Camisetas Católicas">
+<meta property="og:description" content="Utere Gratia — use a graça. Camisetas católicas em algodão premium.">
+<meta property="og:image" content="assets/logo-instagram.jpg">
+<meta name="theme-color" content="#322020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23322020'/%3E%3Ctext x='50' y='68' font-family='Arial Black,Arial' font-weight='900' font-size='52' fill='%23eeeeee' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#322020; --brown-2:#4a3434; --brown-3:#1f1414; --cream:#eeeeee; --paper:#f6f3ef;
+  --ink:#221616; --gray:#7a6d6d; --line:#e4dddd; --soft:#efebe7; --white:#fff; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800}
+h2 em{font-style:italic;font-weight:500}
+section{padding:110px 0}
+.kicker{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:.9rem;border:0;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-cta{background:var(--cream);color:var(--brown)}
+.btn-cta .arr{width:26px;height:26px;border-radius:50%;background:var(--brown);color:var(--cream);display:grid;place-items:center;font-size:.85rem}
+.btn-dark{background:var(--brown);color:var(--cream)}
+.btn-dark .arr{width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--brown);display:grid;place-items:center;font-size:.85rem}
+.btn-line{border:1px solid currentColor;background:transparent}
+.btn-line:hover{background:rgba(238,238,238,.1)}
+
+/* Selo (logo circular) */
+.seal{position:relative;border-radius:50%;background:var(--brown);color:var(--cream);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;container-type:inline-size}
+.seal .mark{position:relative;display:grid;line-height:.78;font-weight:900;letter-spacing:-.06em;font-size:34cqw;text-align:left;margin-left:-4cqw}
+.seal .mark span:last-child{margin-left:12cqw}
+.seal .ut{position:absolute;top:14%;left:43%;font-style:italic;font-weight:500;font-size:4.6cqw;letter-spacing:.02em}
+.seal .cum{position:absolute;left:20%;top:63%;transform:rotate(-90deg);transform-origin:left top;font-size:3.2cqw;font-weight:500;letter-spacing:.06em;line-height:1}
+.seal .cum b{display:block;font-size:4.2cqw;font-weight:600}
+
+/* NAV */
+.nav{position:fixed;top:16px;left:0;right:0;z-index:50;pointer-events:none}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.nav .brand,.nav .pill,.nav .acts{pointer-events:auto}
+.brand{justify-self:start;display:flex;align-items:center;gap:10px;color:var(--cream);font-weight:900;font-size:1.25rem;letter-spacing:-.04em;background:rgba(50,32,32,.7);backdrop-filter:blur(12px);padding:8px 16px 8px 8px;border-radius:999px;border:1px solid rgba(238,238,238,.12);opacity:0;transition:opacity .3s}
+.brand .seal{width:30px}
+.nav.scrolled .brand{opacity:1}
+.pill{display:flex;gap:4px;background:rgba(31,20,20,.6);backdrop-filter:blur(12px);border:1px solid rgba(238,238,238,.12);padding:6px;border-radius:999px}
+.pill a{color:var(--cream);font-size:.72rem;font-weight:700;letter-spacing:.1em;padding:9px 16px;border-radius:999px;transition:background .2s;text-align:center}
+.pill a:hover{background:rgba(238,238,238,.12)}
+.acts{justify-self:end;display:flex;gap:8px;align-items:center}
+.cart-btn{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,238,238,.18);background:rgba(31,20,20,.6);backdrop-filter:blur(12px);color:var(--cream);display:grid;place-items:center;cursor:pointer}
+.cart-btn .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--cream);color:var(--brown);font-size:.68rem;font-weight:800;display:grid;place-items:center;transition:transform .3s}
+.cart-btn .count.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.4)}}
+.burger{display:none;width:48px;height:48px;border-radius:50%;background:rgba(31,20,20,.6);color:var(--cream);border:1px solid rgba(238,238,238,.18);font-size:1.2rem;cursor:pointer}
+
+/* HERO */
+.hero{position:sticky;top:0;z-index:0;min-height:100vh;color:var(--cream);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 0 56px;
+  background:radial-gradient(60% 60% at 50% 38%,#4b3131 0%,#322020 45%,#1c1212 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(238,238,238,.03) 0 1px,transparent 1px 120px);pointer-events:none}
+.hero-mark{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding-bottom:clamp(16px,4vh,40px)}
+.big-mark{position:relative;display:grid;line-height:.8;font-weight:900;letter-spacing:-.065em;font-size:clamp(7rem,min(26vw,30vh),17rem)}
+.big-mark .l2{margin-left:.36em}
+.big-mark .ut{position:absolute;top:-.34em;left:47%;font-size:.14em;font-style:italic;font-weight:500;letter-spacing:.02em}
+.big-mark .cum{position:absolute;left:8%;top:93%;transform:rotate(-90deg);transform-origin:left top;font-size:.09em;letter-spacing:.06em;font-weight:500;line-height:1.05}
+.big-mark .cum b{display:block;font-size:1.3em;font-weight:600}
+.big-mark .ln{display:block;overflow:hidden;padding:0 .06em .04em 0}
+.big-mark .ln span{display:inline-block;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.big-mark .l2 span{animation-delay:.15s}
+.big-mark .ut,.big-mark .cum{animation:fade 1s .7s both}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0}}
+.hero-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;animation:fade 1s .9s both}
+.hero h1{font-size:clamp(1.8rem,3.4vw,2.9rem);font-weight:800;max-width:560px}
+.hero h1 em{font-weight:400;font-style:italic}
+.hero-right{max-width:360px}
+.hero-right p{margin-bottom:18px;opacity:.85}
+.hero-right .btns{display:flex;gap:10px;flex-wrap:wrap}
+.tagline{display:flex;gap:10px;align-items:center;font-size:.72rem;letter-spacing:.24em;font-weight:600;margin-bottom:14px;opacity:.75}
+.tagline i{width:28px;height:1px;background:currentColor}
+
+.sheet{position:relative;z-index:1;background:var(--paper);border-radius:32px 32px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.3)}
+
+/* MARQUEE */
+.band{overflow:hidden;background:var(--brown);color:var(--cream);padding:22px 0;border-radius:32px 32px 0 0}
+.band .track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.band span{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;padding:0 .7em;white-space:nowrap;display:flex;align-items:center;gap:1.4em}
+.band span em{font-weight:400;font-style:italic}
+.band span::after{content:"✝";font-size:.6em;opacity:.6}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* COLEÇÃO */
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--gray);max-width:420px;margin-top:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--brown)}
+.chip.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(50,32,32,.12)}
+.card .pic{position:relative;aspect-ratio:1/1.05;display:grid;place-items:center;background:var(--soft);overflow:hidden}
+.card .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--brown);color:var(--cream);padding:6px 10px;border-radius:999px}
+.card .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:1.05rem;font-weight:800;letter-spacing:-.02em}
+.card small{color:var(--gray);font-size:.8rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-weight:800}
+.price s{font-weight:400;color:var(--gray);font-size:.8rem;margin-right:6px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.card .add{width:38px;height:38px;border-radius:50%;background:var(--brown);color:var(--cream);border:0;display:grid;place-items:center;cursor:pointer;font-size:1.1rem;transition:transform .2s}
+.card:hover .add{transform:rotate(90deg)}
+
+/* Camiseta desenhada */
+.tee{position:relative;width:78%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .tee{transform:scale(1.05) rotate(-2deg)}
+.tee svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
+.tee .print{position:absolute;left:50%;top:24%;transform:translateX(-50%);width:42%;text-align:center;color:var(--pc);font-weight:900;letter-spacing:-.05em;line-height:.82;container-type:inline-size}
+.print .p-big{font-size:var(--fs,34cqw);display:block}
+.print .p-sm{display:block;font-size:9cqw;font-style:italic;font-weight:500;letter-spacing:.02em;margin-top:8cqw}
+.print .p-it{font-style:italic;font-weight:500}
+.print .p-cross{font-size:30cqw;font-weight:300;display:block;margin-bottom:4cqw}
+
+/* SOBRE */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.about .seal{width:min(100%,460px);margin:auto;box-shadow:0 40px 80px rgba(50,32,32,.3)}
+.about p{color:var(--gray);margin-top:18px;font-size:1.05rem}
+.latin{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.latin div{padding:20px 16px 0 0}
+.latin b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.latin b i{font-weight:400}
+.latin span{color:var(--gray);font-size:.85rem}
+
+/* DIFERENCIAIS (seção escura) */
+.dark{background:var(--brown);color:var(--cream);--line:rgba(238,238,238,.14);--gray:rgba(238,238,238,.65)}
+.dark .kicker{color:var(--gray);border-color:var(--line)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.feat{border:1px solid var(--line);border-radius:20px;padding:28px;transition:background .3s,transform .3s}
+.feat:hover{background:rgba(238,238,238,.05);transform:translateY(-4px)}
+.feat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--cream);color:var(--brown);margin-bottom:46px}
+.feat h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+.feat p{color:var(--gray);font-size:.92rem}
+
+/* COMO COMPRAR */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-4px);border-color:var(--brown)}
+.step b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brown);color:var(--cream);font-size:.85rem;margin-bottom:40px}
+.step p{font-weight:600}
+.step small{display:block;color:var(--gray);font-weight:400;margin-top:6px;font-size:.85rem}
+
+/* COMUNIDADE */
+.comm{position:relative;overflow:hidden;background:var(--brown-3);color:var(--cream);text-align:center}
+.comm h2{font-size:clamp(2.6rem,8vw,6.4rem);font-weight:900;letter-spacing:-.05em}
+.comm h2 em{font-weight:400}
+.comm p{opacity:.75;max-width:520px;margin:18px auto 30px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--gray);margin-top:12px}
+
+/* FOOTER */
+footer{background:var(--brown-3);color:var(--cream);padding:80px 0 60px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px;margin-bottom:60px}
+.foot .seal{width:110px;margin-bottom:18px}
+.foot h5{font-size:.68rem;letter-spacing:.2em;opacity:.6;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:9px;font-size:.9rem}
+.foot a{opacity:.85}.foot a:hover{opacity:1;text-decoration:underline}
+.foot p{opacity:.65;font-size:.9rem;max-width:280px}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(238,238,238,.15);padding-top:24px;font-size:.78rem;opacity:.7}
+
+/* MODAL PRODUTO */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(20,12,12,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:90;left:50%;top:50%;width:min(960px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border-radius:24px;display:grid;grid-template-columns:1fr 1fr;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .pic{background:var(--soft);display:grid;place-items:center;padding:40px;min-height:420px}
+.modal .pic .tee{width:90%}
+.modal .body{padding:36px;display:flex;flex-direction:column;gap:18px}
+.modal h3{font-size:2rem;font-weight:900}
+.modal .desc{color:var(--gray)}
+.modal .price{font-size:1.5rem}
+.opt label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
+.opt .chips{display:flex;gap:8px;flex-wrap:wrap}
+.sz{min-width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.sz.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.cl{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.cl.on{box-shadow:0 0 0 2px var(--brown)}
+.close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1.1rem;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff}
+.qty button{width:38px;height:38px;border:0;background:none;cursor:pointer;font-size:1rem}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.modal .btn{justify-content:center;padding:16px}
+.small{font-size:.8rem;color:var(--gray)}
+
+/* CARRINHO */
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(420px,100%);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:1.4rem;font-weight:900}
+.drawer .close{position:static}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.item .mini{width:72px;height:72px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.item .mini .tee{width:80%}
+.item b{display:block;font-size:.95rem}
+.item small{color:var(--gray);font-size:.78rem}
+.item .qty button{width:30px;height:30px}
+.item .rm{background:none;border:0;color:var(--gray);font-size:.75rem;cursor:pointer;text-decoration:underline;margin-top:6px}
+.empty{text-align:center;color:var(--gray);padding:60px 10px}
+.empty .seal{width:90px;margin:0 auto 18px;opacity:.9}
+.drawer footer{background:none;color:var(--ink);padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem}
+.ship{font-size:.8rem;color:var(--gray)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brown);transition:width .4s}
+.drawer .btn{justify-content:center;padding:16px}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;transform:translate(-50%,120px);background:var(--brown);color:var(--cream);padding:14px 20px;border-radius:999px;font-weight:700;font-size:.88rem;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+[hidden]{display:none!important}
+
+@media (max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.feats,.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .nav .wrap{grid-template-columns:1fr auto}
+  .pill{display:none;position:absolute;top:62px;left:16px;right:16px;flex-direction:column;border-radius:20px;padding:10px;background:rgba(31,20,20,.92)}
+  .pill.open{display:flex}
+  .pill a{padding:14px}
+  .burger{display:block}
+  .brand{opacity:1}
+  .about,.faq-grid{grid-template-columns:1fr;gap:40px}
+  .grid{grid-template-columns:1fr 1fr}
+  .modal{grid-template-columns:1fr}
+  .modal .pic{min-height:300px;padding:24px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot > div:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  section{padding:80px 0}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px}
+  .grid{gap:12px}
+  .card .info{padding:12px 14px 14px}
+  .card h3{font-size:.95rem}
+  .dots{display:none}
+  .feats,.steps{grid-template-columns:1fr}
+  .latin{grid-template-columns:1fr}
+  .modal .body{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand" aria-label="Gratia — início">
+      <span class="seal" aria-hidden="true"><span class="mark"><span>G</span></span></span>
+      Gratia
+    </a>
+    <nav class="pill" id="menu">
+      <a href="#">INÍCIO</a>
+      <a href="#colecao">COLEÇÃO</a>
+      <a href="#sobre">A MARCA</a>
+      <a href="#comprar">COMO COMPRAR</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="acts">
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir sacola">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-mark">
+    <div class="big-mark" aria-label="Utere Gratia, cum MMXXVI">
+      <span class="ut">UTERE</span>
+      <span class="ln"><span>Gra</span></span>
+      <span class="ln l2"><span>tia</span></span>
+      <span class="cum">CUM<b>MMXXVI</b></span>
+    </div>
+  </div>
+  <div class="wrap hero-bottom">
+    <div>
+      <div class="tagline"><i></i>CAMISETAS CATÓLICAS</div>
+      <h1>Vista a fé que você <em>professa.</em></h1>
+    </div>
+    <div class="hero-right">
+      <p>Tipografia forte, frases da tradição da Igreja e algodão premium. Peças feitas para durar e para lembrar, a cada dia, de quem você é.</p>
+      <div class="btns">
+        <a href="#colecao" class="btn btn-cta">Ver coleção <span class="arr">↓</span></a>
+        <a href="#sobre" class="btn btn-line">A marca</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
+  <div class="band" aria-hidden="true"><div class="track" id="band"></div></div>
+
+  <!-- COLEÇÃO -->
+  <section id="colecao">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="kicker">Coleção MMXXVI</span>
+          <h2>Palavras que <em>atravessam</em> séculos.</h2>
+          <p>Cada estampa nasce de uma oração, de um santo ou de um versículo. Escolha a sua, o tamanho e a cor.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="chip on" data-f="todas">Todas</button>
+          <button class="chip" data-f="classica">Clássica</button>
+          <button class="chip" data-f="oversized">Oversized</button>
+          <button class="chip" data-f="feminina">Feminina</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" style="padding-top:40px">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="seal" aria-hidden="true">
+          <span class="ut">UTERE</span>
+          <span class="mark"><span>Gra</span><span>tia</span></span>
+          <span class="cum">CUM<b>MMXXVI</b></span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="kicker">A marca</span>
+        <h2>Utere <em>gratia.</em><br>Use a graça.</h2>
+        <p>Gratia nasceu de uma convicção simples: a graça não é para ser guardada, é para ser usada. Por isso criamos peças que levam a fé para a rua, para o trabalho, para a faculdade, com estética contemporânea e raízes na tradição católica.</p>
+        <p>Cada camiseta é um convite à conversa e um lembrete pessoal. Sem exagero, sem vergonha: só a verdade bem escrita.</p>
+        <div class="latin">
+          <div><b>Utere</b><span>use, faça uso</span></div>
+          <div><b>Gratia</b><span>graça, dom gratuito de Deus</span></div>
+          <div><b>Cum MMXXVI</b><span>desde 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="dark">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Por que Gratia</span>
+        <h2>Feita com <em>cuidado,</em><br>do fio à estampa.</h2>
+      </div>
+      <div class="feats">
+        <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9Z"/></svg></div><h3>Algodão premium</h3><p>100% algodão penteado fio 30.1, toque macio e caimento que não deforma.</p></div>
+        <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16V8l5-4 5 4v8"/></svg></div><h3>Estampa durável</h3><p>Silk de alta qualidade que resiste a lavagens sem rachar nem desbotar.</p></div>
+        <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Envio para o Brasil</h3><p>Enviamos para todo o país, com código de rastreio. Frete grátis acima de R$ 299.</p></div>
+        <div class="feat reveal"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 9h14"/></svg></div><h3>Com propósito</h3><p>Parte de cada venda apoia obras de caridade e evangelização.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO COMPRAR -->
+  <section id="comprar">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Como comprar</span>
+        <h2>Simples como <em>um Amém.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>01</b><p>Escolha sua peça<small>Navegue pela coleção e abra a camiseta que tocou você.</small></p></div>
+        <div class="step reveal"><b>02</b><p>Tamanho e cor<small>Selecione o tamanho, a cor e a quantidade.</small></p></div>
+        <div class="step reveal"><b>03</b><p>Finalize no WhatsApp<small>Sua sacola vira uma mensagem pronta para nossa equipe.</small></p></div>
+        <div class="step reveal"><b>04</b><p>Receba em casa<small>Pagamento via Pix ou cartão e envio com rastreio.</small></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMUNIDADE -->
+  <section class="comm">
+    <div class="wrap reveal">
+      <span class="kicker" style="color:rgba(238,238,238,.6);border-color:rgba(238,238,238,.15)">Comunidade</span>
+      <h2>#Utere<em>Gratia</em></h2>
+      <p>Poste sua foto com a Gratia e marque a gente. As melhores aparecem no nosso perfil.</p>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="btn btn-cta">Seguir no Instagram <span class="arr">↗</span></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="kicker">Dúvidas</span>
+        <h2>Perguntas <em>frequentes.</em></h2>
+      </div>
+      <div class="reveal">
+        <details open><summary>Como escolho o tamanho certo?</summary><p>A modelagem clássica tem caimento tradicional; a oversized é mais larga e comprida. Na dúvida, chame a gente no WhatsApp com sua altura e peso que indicamos o tamanho ideal.</p></details>
+        <details><summary>Quais as formas de pagamento?</summary><p>Pix (com desconto) e cartão de crédito em até 3x sem juros. O link de pagamento é enviado no WhatsApp ao finalizar o pedido.</p></details>
+        <details><summary>Qual o prazo de entrega?</summary><p>Produção em até 3 dias úteis, mais o prazo dos Correios para a sua região. Você recebe o código de rastreio assim que o pedido é postado.</p></details>
+        <details><summary>Posso trocar?</summary><p>Sim. A primeira troca por tamanho é por nossa conta, em até 30 dias após o recebimento, com a peça sem uso.</p></details>
+        <details><summary>Como lavar para a estampa durar?</summary><p>Lave do avesso, em água fria, sem alvejante. Não passe o ferro sobre a estampa e evite secadora.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <div class="seal" aria-hidden="true">
+            <span class="ut">UTERE</span>
+            <span class="mark"><span>Gra</span><span>tia</span></span>
+            <span class="cum">CUM<b>MMXXVI</b></span>
+          </div>
+          <p>Camisetas católicas. Utere gratia: use a graça.</p>
+        </div>
+        <div><h5>LOJA</h5><ul><li><a href="#colecao">Coleção</a></li><li><a href="#colecao" data-go="oversized">Oversized</a></li><li><a href="#colecao" data-go="feminina">Feminina</a></li></ul></div>
+        <div><h5>AJUDA</h5><ul><li><a href="#comprar">Como comprar</a></li><li><a href="#faq">Trocas e entregas</a></li><li><a href="#" id="footWhats">WhatsApp</a></li></ul></div>
+        <div><h5>SIGA</h5><ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#sobre">A marca</a></li></ul></div>
+      </div>
+      <div class="copy"><span>© MMXXVI Gratia. Todos os direitos reservados.</span><span>Ad maiorem Dei gloriam ✝</span></div>
+    </div>
+  </footer>
+</div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="close" data-close aria-label="Fechar">✕</button>
+  <div class="pic" id="mPic"></div>
+  <div class="body">
+    <div>
+      <span class="kicker" id="mFit" style="margin-bottom:12px"></span>
+      <h3 id="mTitle"></h3>
+      <p class="small" id="mRef" style="margin-top:6px"></p>
+    </div>
+    <p class="desc" id="mDesc"></p>
+    <div class="price" id="mPrice"></div>
+    <div class="opt"><label>Cor: <span id="mColorName" style="color:var(--ink)"></span></label><div class="chips" id="mColors"></div></div>
+    <div class="opt"><label>Tamanho</label><div class="chips" id="mSizes"></div></div>
+    <div class="opt"><label>Quantidade</label><div class="qty"><button id="mMinus" aria-label="Menos">−</button><span id="mQty">1</span><button id="mPlus" aria-label="Mais">+</button></div></div>
+    <button class="btn btn-dark" id="mAdd">Adicionar à sacola <span class="arr">+</span></button>
+    <p class="small">Frete grátis acima de R$ 299 · Primeira troca grátis</p>
+  </div>
+</div>
+
+<!-- SACOLA -->
+<aside class="drawer" id="drawer" aria-label="Sacola">
+  <header><h3>Sua sacola</h3><button class="close" data-close aria-label="Fechar">✕</button></header>
+  <div class="items" id="items"></div>
+  <footer id="cartFoot">
+    <div class="ship" id="shipTxt"></div>
+    <div class="bar"><i id="shipBar"></i></div>
+    <div class="tot"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button class="btn btn-dark" id="checkout">Finalizar pelo WhatsApp <span class="arr">↗</span></button>
+    <p class="small" style="text-align:center">Você confirma pagamento e entrega com a nossa equipe.</p>
+  </footer>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+// Troque pelo número do WhatsApp da Gratia (DDI + DDD + número, só dígitos)
+const WHATS = '5500000000000';
+const FRETE_GRATIS = 299;
+
+const COLORS = {
+  marrom:{n:'Marrom Gratia',c:'#322020',p:'#eeeeee'},
+  off:{n:'Off-white',c:'#efede8',p:'#322020'},
+  preto:{n:'Preto',c:'#171212',p:'#eeeeee'},
+  areia:{n:'Areia',c:'#d8c9b2',p:'#322020'},
+  verde:{n:'Verde oliva',c:'#4b4f37',p:'#eeeeee'}
+};
+const FITS = {classica:'Clássica',oversized:'Oversized',feminina:'Feminina'};
+
+// Estampas: HTML do texto que vai no peito da camiseta
+const PRODUCTS = [
+  {id:'gratia-plena',name:'Gratia Plena',fit:'classica',price:119.9,colors:['marrom','off','preto'],tag:'Mais vendida',
+    art:'<span class="p-big" style="--fs:30cqw">Gratia</span><span class="p-big p-it" style="--fs:30cqw">plena</span><span class="p-sm">Lc 1,28</span>',
+    desc:'"Ave, cheia de graça." A saudação do anjo a Maria, em latim, com a tipografia da marca.'},
+  {id:'totus-tuus',name:'Totus Tuus',fit:'oversized',price:139.9,colors:['off','marrom','areia'],tag:'Novo',
+    art:'<span class="p-big" style="--fs:34cqw">Totus</span><span class="p-big" style="--fs:34cqw">Tuus</span><span class="p-sm">S. João Paulo II</span>',
+    desc:'"Todo teu, Maria." O lema de São João Paulo II em uma oversized de caimento amplo.'},
+  {id:'fiat',name:'Fiat',fit:'classica',price:119.9,colors:['areia','marrom','off'],
+    art:'<span class="p-big" style="--fs:52cqw">Fiat</span><span class="p-sm">faça-se em mim</span>',
+    desc:'O "sim" de Maria em uma única palavra. Minimalista e cheia de sentido.'},
+  {id:'sursum-corda',name:'Sursum Corda',fit:'feminina',price:114.9,colors:['off','areia','marrom'],
+    art:'<span class="p-big p-it" style="--fs:28cqw">Sursum</span><span class="p-big" style="--fs:30cqw">Corda</span><span class="p-sm">corações ao alto</span>',
+    desc:'"Corações ao alto." O convite do Prefácio da Missa, em modelagem feminina baby look.'},
+  {id:'ora-et-labora',name:'Ora et Labora',fit:'oversized',price:139.9,colors:['preto','marrom','verde'],
+    art:'<span class="p-big" style="--fs:28cqw">Ora</span><span class="p-big p-it" style="--fs:20cqw">et</span><span class="p-big" style="--fs:28cqw">Labora</span>',
+    desc:'O lema beneditino que une oração e trabalho. Para a rotina de quem santifica o dia.'},
+  {id:'pax-et-bonum',name:'Pax et Bonum',fit:'classica',price:119.9,colors:['verde','off','areia'],
+    art:'<span class="p-cross">✝</span><span class="p-big" style="--fs:24cqw">Pax et</span><span class="p-big" style="--fs:24cqw">Bonum</span>',
+    desc:'A saudação franciscana: paz e bem. Uma camiseta para levar serenidade por onde passar.'},
+  {id:'amdg',name:'A.M.D.G.',fit:'oversized',price:139.9,colors:['marrom','preto','off'],tag:'Edição MMXXVI',
+    art:'<span class="p-big" style="--fs:26cqw">A.M.</span><span class="p-big" style="--fs:26cqw">D.G.</span><span class="p-sm">ad maiorem Dei gloriam</span>',
+    desc:'Para a maior glória de Deus. O lema de Santo Inácio de Loyola em edição de lançamento.'},
+  {id:'utere-gratia',name:'Utere Gratia',fit:'feminina',price:114.9,colors:['marrom','areia','off'],
+    art:'<span class="p-sm" style="margin:0 0 4cqw">UTERE</span><span class="p-big" style="--fs:36cqw">Gra</span><span class="p-big" style="--fs:36cqw;padding-left:14cqw">tia</span>',
+    desc:'A assinatura da marca no peito. Use a graça, todos os dias.'}
+];
+const SIZES = {classica:['P','M','G','GG','XG'],oversized:['P','M','G','GG'],feminina:['P','M','G','GG']};
+
+const $ = s => document.querySelector(s);
+const money = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function tee(colorKey, art){
+  const c = COLORS[colorKey];
+  return `<div class="tee" style="--pc:${c.p}">
+    <svg viewBox="0 0 300 320" aria-hidden="true"><path d="M104 18c12 16 28 24 46 24s34-8 46-24l62 26 40 70-46 24-16-30v202H64V108l-16 30L2 114l40-70z" fill="${c.c}" stroke="rgba(0,0,0,.12)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M104 18c12 16 28 24 46 24s34-8 46-24" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M64 108v-10M236 108v-10" stroke="rgba(0,0,0,.08)" stroke-width="2"/></svg>
+    <div class="print">${art}</div></div>`;
+}
+
+// Faixa de frases
+const PHRASES = ['Utere <em>gratia</em>','Ave <em>Maria</em>','Totus <em>tuus</em>','Pax et <em>bonum</em>','Sursum <em>corda</em>','Ora et <em>labora</em>','Fiat <em>voluntas tua</em>'];
+$('#band').innerHTML = [...PHRASES,...PHRASES].map(p=>`<span>${p}</span>`).join('');
+
+// Grade de produtos
+function renderGrid(f='todas'){
+  const list = PRODUCTS.filter(p=>f==='todas'||p.fit===f);
+  $('#grid').innerHTML = list.map(p=>`
+    <article class="card reveal in" data-id="${p.id}" tabindex="0" aria-label="${p.name}">
+      <div class="pic">${p.tag?`<span class="tag">${p.tag}</span>`:''}${tee(p.colors[0],p.art)}</div>
+      <div class="info">
+        <h3>${p.name}</h3><small>${FITS[p.fit]}</small>
+        <div class="row"><span class="price">${money(p.price)}</span>
+          <span class="dots">${p.colors.map(k=>`<i style="background:${COLORS[k].c}" title="${COLORS[k].n}"></i>`).join('')}</span>
+          <button class="add" aria-label="Escolher ${p.name}">+</button></div>
+      </div>
+    </article>`).join('');
+}
+renderGrid();
+function setFilter(f){
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));
+  renderGrid(f);
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setFilter(b.dataset.f);});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.go)));
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id);});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id);}});
+
+// Modal
+let cur=null, sel={};
+function openProduct(id){
+  cur = PRODUCTS.find(p=>p.id===id);
+  sel = {color:cur.colors[0], size:null, qty:1};
+  $('#mTitle').textContent = cur.name;
+  $('#mFit').textContent = FITS[cur.fit];
+  $('#mRef').textContent = 'Ref. GRT-'+cur.id.toUpperCase();
+  $('#mDesc').textContent = cur.desc;
+  $('#mPrice').innerHTML = `<span class="price">${money(cur.price)}</span> <span class="small">ou 3x de ${money(cur.price/3)} · ${money(cur.price*.95)} no Pix</span>`;
+  $('#mColors').innerHTML = cur.colors.map(k=>`<button class="cl" data-c="${k}" style="background:${COLORS[k].c}" aria-label="${COLORS[k].n}"></button>`).join('');
+  $('#mSizes').innerHTML = SIZES[cur.fit].map(s=>`<button class="sz" data-s="${s}">${s}</button>`).join('');
+  updModal();
+  open('#modal');
+}
+function updModal(){
+  $('#mPic').innerHTML = tee(sel.color,cur.art);
+  $('#mColorName').textContent = COLORS[sel.color].n;
+  document.querySelectorAll('#mColors .cl').forEach(b=>b.classList.toggle('on',b.dataset.c===sel.color));
+  document.querySelectorAll('#mSizes .sz').forEach(b=>b.classList.toggle('on',b.dataset.s===sel.size));
+  $('#mQty').textContent = sel.qty;
+}
+$('#mColors').addEventListener('click',e=>{const b=e.target.closest('.cl'); if(b){sel.color=b.dataset.c; updModal();}});
+$('#mSizes').addEventListener('click',e=>{const b=e.target.closest('.sz'); if(b){sel.size=b.dataset.s; updModal();}});
+$('#mMinus').onclick=()=>{sel.qty=Math.max(1,sel.qty-1); updModal();};
+$('#mPlus').onclick=()=>{sel.qty=Math.min(20,sel.qty+1); updModal();};
+$('#mAdd').onclick=()=>{
+  if(!sel.size){toast('Escolha um tamanho'); $('#mSizes').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300}); return;}
+  addToCart(cur.id,sel.color,sel.size,sel.qty);
+  closeAll(); toast(`${cur.name} adicionada à sacola ✝`);
+};
+
+// Sacola (guardada no navegador)
+let cart = JSON.parse(localStorage.getItem('gratia-cart')||'[]');
+function save(){localStorage.setItem('gratia-cart',JSON.stringify(cart)); renderCart();}
+function addToCart(id,color,size,qty){
+  const k=`${id}|${color}|${size}`; const it=cart.find(i=>i.k===k);
+  if(it) it.qty+=qty; else cart.push({k,id,color,size,qty});
+  save(); const c=$('#cartCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+}
+function renderCart(){
+  const n = cart.reduce((a,i)=>a+i.qty,0);
+  const total = cart.reduce((a,i)=>a+i.qty*PRODUCTS.find(p=>p.id===i.id).price,0);
+  $('#cartCount').textContent = n;
+  $('#cartFoot').hidden = !cart.length;
+  $('#items').innerHTML = cart.length ? cart.map((i,x)=>{const p=PRODUCTS.find(p=>p.id===i.id); return `
+    <div class="item"><div class="mini">${tee(i.color,p.art)}</div>
+      <div><b>${p.name}</b><small>${FITS[p.fit]} · ${COLORS[i.color].n} · ${i.size}</small><br><button class="rm" data-rm="${x}">Remover</button></div>
+      <div style="text-align:right"><div class="price" style="margin-bottom:6px">${money(p.price*i.qty)}</div>
+        <div class="qty"><button data-q="${x}" data-d="-1" aria-label="Menos">−</button><span>${i.qty}</span><button data-q="${x}" data-d="1" aria-label="Mais">+</button></div></div>
+    </div>`}).join('')
+    : `<div class="empty"><div class="seal" aria-hidden="true"><span class="mark"><span>G</span></span></div><p>Sua sacola está vazia.</p><br><a href="#colecao" class="btn btn-dark" data-close>Ver coleção <span class="arr">↓</span></a></div>`;
+  $('#total').textContent = money(total);
+  const falta = FRETE_GRATIS-total;
+  $('#shipTxt').innerHTML = falta>0 ? `Faltam <b>${money(falta)}</b> para frete grátis` : '<b>Você ganhou frete grátis!</b>';
+  $('#shipBar').style.width = Math.min(100,total/FRETE_GRATIS*100)+'%';
+}
+$('#items').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]'), r=e.target.closest('[data-rm]');
+  if(q){const i=cart[+q.dataset.q]; i.qty+= +q.dataset.d; if(i.qty<1) cart.splice(+q.dataset.q,1); save();}
+  if(r){cart.splice(+r.dataset.rm,1); save();}
+});
+$('#checkout').onclick=()=>{
+  const lines = cart.map(i=>{const p=PRODUCTS.find(p=>p.id===i.id); return `• ${i.qty}x ${p.name} (${FITS[p.fit]}, ${COLORS[i.color].n}, tam. ${i.size}) — ${money(p.price*i.qty)}`;});
+  const total = cart.reduce((a,i)=>a+i.qty*PRODUCTS.find(p=>p.id===i.id).price,0);
+  const msg = `Olá, Gratia! ✝\nQuero fazer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${money(total)}`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,'_blank');
+};
+$('#footWhats').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Gratia! Tenho uma dúvida.')}`;
+renderCart();
+
+// Abrir/fechar
+function open(sel){$(sel).classList.add('on'); $('#overlay').classList.add('on'); document.body.style.overflow='hidden';}
+function closeAll(){['#modal','#drawer','#overlay'].forEach(s=>$(s).classList.remove('on')); document.body.style.overflow='';}
+$('#cartBtn').onclick=()=>open('#drawer');
+$('#overlay').onclick=closeAll;
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')) closeAll();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeAll();});
+
+let tt; function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200);}
+
+// Menu
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+$('#menu').addEventListener('click',e=>{if(e.target.tagName==='A') $('#menu').classList.remove('open');});
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>innerHeight*.6),{passive:true});
+
+// Revelar ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
