@@ -193,7 +193,7 @@ section{padding:110px 0}
 .test h4{color:var(--orange);font-size:1.05rem;font-weight:600;margin:8px 0}
 .test p{color:var(--gray);font-size:.9rem}
 .who{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:16px}
-.who i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#7a1d00)}
+.who i{display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.95rem;color:#fff;flex-shrink:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#7a1d00)}
 .who b{font-size:.85rem;display:block}
 .who small{color:var(--gray);font-size:.72rem}
 .hint{text-align:center;color:#aaa;font-size:.75rem;margin-top:16px}
@@ -598,7 +598,7 @@ section.dark-sec{--ink:#fff;--gray:#a6a6a6;--line:#262626;--soft:#111;color:#fff
   </div>
 </section>
 
-<!-- TESTIMONIALS (substitua por depoimentos reais) -->
+<!-- DEPOIMENTOS: avaliações reais do Google -->
 <section id="depoimentos" class="dark-sec" style="--gx:100%;--gy:100%">
   <div class="wrap center" style="margin-bottom:40px">
     <span class="kicker">Depoimentos</span>
@@ -1051,16 +1051,15 @@ document.querySelectorAll('#plist li').forEach(li=>li.onmouseenter=()=>{document
 // Carousel
 const car=document.getElementById('car');
 
-// Testimonials (exemplos — substitua por depoimentos reais)
+// Depoimentos reais (avaliações 5 estrelas no Google), com o texto como foi publicado.
 const T=[
- ['Toquei minha primeira música','[Depoimento do aluno] Conte a emoção de tocar a primeira música completa no instrumento.','Nome do aluno','Violão'],
- ['Aula ao vivo sem sair de casa','[Depoimento do aluno] Fale sobre a praticidade de ter aula ao vivo com o professor, de onde estiver.','Nome do aluno','Teclado'],
- ['Minha voz mudou','[Depoimento do aluno] Destaque a evolução na afinação e na confiança para cantar.','Nome do aluno','Canto'],
- ['Professores atenciosos','[Depoimento do aluno] Fale sobre o acompanhamento e a paciência dos professores.','Nome do aluno','Guitarra'],
- ['Realizei um sonho antigo','[Depoimento do aluno] Conte como foi finalmente aprender o instrumento que sempre quis.','Nome do aluno','Bateria'],
+ ['A música começou a fazer sentido','Tentei aprender com CifraClub, vídeos online e nada deu certo. Entrei em contato com a escola e desde de Outubro/2025 faço às aulas com o professor João, achei que não tinha salvação mas o João fez milagre e música começou a fazer sentido na minha cabeça. Recomendo ;)','Hugo Shitsuka'],
+ ['A escola preza a identidade de cada aluno','encontrei a escola “por acaso” mas acredito que foi direção de Deus, que lugar abençoado! o professor João é incrível, as aulas são dinâmicas, sem imitar nossos cantores preferidos mas sim cantar as músicas que gostamos do nosso jeito, a escola preza muito a identidade musical de cada aluno, recomendo d+ 😁','Letícia Macedo'],
+ ['Aprendendo de forma prática e online','Muito satisfeito com a escola, meus 2 filhos estão aprendendo de forma prática e online.','Pablo Cesar'],
 ];
 const tt=document.getElementById('tests');
-[...T,...T].forEach(([h,p,n,c])=>{tt.insertAdjacentHTML('beforeend',`<div class="test"><div><div class="stars">★★★★★</div><h4>${h}</h4><p>“${p}”</p></div><div class="who"><i></i><div><b>${n}</b><small>Aluno · ${c}</small></div></div></div>`)});
+// 4 voltas (2 metades iguais) para a faixa não ter buraco em telas largas.
+[...T,...T,...T,...T].forEach(([h,p,n])=>{tt.insertAdjacentHTML('beforeend',`<div class="test"><div><div class="stars" aria-label="5 estrelas">★★★★★</div><h4>${h}</h4><p>“${p}”</p></div><div class="who"><i aria-hidden="true">${n.charAt(0)}</i><div><b>${n}</b><small>Avaliação no Google</small></div></div></div>`)});
 
 // Reveal + counters
 const count=el=>{const t=+el.dataset.count,s=el.dataset.suf||'',st=performance.now();const f=n=>{const p=Math.min((n-st)/1500,1);el.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString('pt-BR')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
